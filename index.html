@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÉLAN® — Digital Journalism & Editorial</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond, Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#FAF9F6',
+                        ink: '#111111',
+                        hairline: '#E2E0DC',
+                        muted: '#6B6862',
+                        burgundy: '#7A1C2E',
+                        'burgundy-dark': '#5E1523',
+                        surface: '#F2F0EB'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+                        display: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+            background-color: #FAF9F6;
+            color: #111111;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            background-image: radial-gradient(rgba(17, 17, 17, 0.03) 0.5px, transparent 0.5px);
+            background-size: 20px 20px;
+        }
+        .editorial-fade { animation: editorialFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes editorialFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .ticker-wrap { width: 100%; overflow: hidden; white-space: nowrap; }
+        .ticker-track { display: inline-block; white-space: nowrap; animation: tickerScroll 42s linear infinite; }
+        .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
+        @keyframes tickerScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .nav-link { position: relative; }
+        .nav-link::after { content: ''; position: absolute; bottom: -1px; left: 0; width: 0; height: 2px; background-color: #7A1C2E; transition: width 0.3s ease; }
+        .nav-link.active::after, .nav-link:hover::after { width: 100%; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #FAF9F6; }
+        ::-webkit-scrollbar-thumb { background: #D1CEC7; }
+        ::-webkit-scrollbar-thumb:hover { background: #7A1C2E; }
+        .drop-cap::first-letter { font-family: 'Playfair Display', Georgia, serif; font-size: 4.1rem; float: left; line-height: 0.78; padding-right: 0.7rem; padding-top: 0.2rem; color: #7A1C2E; font-weight: 600; font-style: italic; }
+        .editorial-photo { transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease; }
+        .group:hover .editorial-photo { transform: scale(1.02); }
+        #toast { transition: opacity 0.28s ease, transform 0.28s ease; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .nav-dropdown-menu { opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease; }
+        .nav-dropdown-group:hover .nav-dropdown-menu, .nav-dropdown-group.open .nav-dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        html.noir { background-color: #121211; color: #F2F0EB; }
+        html.noir body { background-color: #121211; color: #F2F0EB; }
+        html.noir .bg-paper { background-color: #171715 !important; }
+        html.noir .bg-surface, html.noir .bg-surface\/40, html.noir .bg-surface\/50, html.noir .bg-surface\/60 { background-color: #20201d !important; }
+        html.noir .text-ink, html.noir .text-ink\/90, html.noir .text-ink\/85 { color: #F2F0EB !important; }
+        html.noir .text-muted { color: #B4B0A8 !important; }
+        html.noir .border-hairline, html.noir .border-ink\/15, html.noir .border-ink\/20 { border-color: rgba(242, 240, 235, 0.16) !important; }
+        .glossary-term { border-bottom: 1px dotted #7A1C2E; cursor: help; position: relative; font-weight: 400; }
+        .glossary-term::after { content: attr(data-def); position: absolute; bottom: 135%; left: 50%; transform: translateX(-50%) translateY(4px); width: 230px; background: #111111; color: #FAF9F6; font-family: 'Inter', sans-serif; font-size: 11px; line-height: 1.45; font-style: normal; font-weight: 400; padding: 8px 11px; border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; z-index: 60; }
+        .glossary-term:hover::after, .glossary-term:focus::after { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+        body.focus-mode header, body.focus-mode .ticker-wrap, body.focus-mode footer, body.focus-mode #floatingToc { opacity: 0.15; pointer-events: none; transition: opacity 0.35s ease; }
+        body.focus-mode header:hover { opacity: 1; pointer-events: auto; }
+        article blockquote { cursor: pointer; transition: border-color 0.25s ease, background-color 0.25s ease; }
+        article blockquote:hover { border-left-color: #111111; background-color: rgba(122, 28, 46, 0.06); }
+        @media print {
+            body { background: #ffffff !important; color: #000000 !important; }
+            .no-print { display: none !important; }
+            main { max-width: 100% !important; padding: 0 !important; }
+            article { max-width: 100% !important; }
+            .drop-cap::first-letter { color: #000000 !important; }
+        }
+    </style>
+</head>
+<body class="bg-paper text-ink min-h-screen flex flex-col">
+
+    <!-- 3px Fixed Burgundy Reading Progress Bar -->
+    <div id="readingProgress" class="no-print fixed top-0 left-0 h-[3px] bg-burgundy z-50 transition-[width] duration-75" style="width: 0%;"></div>
+    <div id="readTimeLeft" class="no-print hidden fixed top-2 right-3 z-50 bg-ink text-paper text-[9px] uppercase tracking-[0.18em] px-2.5 py-1 shadow-md pointer-events-none"></div>
+
+    <!-- 1. Top Editorial News Ticker -->
+    <div class="no-print bg-ink text-paper text-[10px] sm:text-[11px] uppercase tracking-[0.22em] py-2 border-b border-white/10">
+        <div class="ticker-wrap">
+            <div class="ticker-track">
+                <span class="mx-6">LATEST ISSUE • ISTANBUL, TR</span><span class="text-burgundy">•</span>
+                <span class="mx-6">4 ORIGINAL FIELD REPORTS</span><span class="text-burgundy">•</span>
+                <span class="mx-6">ALL INTERVIEWS, PHOTOGRAPHY &amp; REPORTING BY ÉLAN®</span><span class="text-burgundy">•</span>
+                <span class="mx-6">02 FASHION</span><span class="text-burgundy">•</span>
+                <span class="mx-6">03 POP CULTURE</span><span class="text-burgundy">•</span>
+                <span class="mx-6">04 ASTROLOGY</span><span class="text-burgundy">•</span>
+                <span class="mx-6">05 CINEMA</span><span class="text-burgundy">•</span>
+                <span class="mx-6">LATEST ISSUE • ISTANBUL, TR</span><span class="text-burgundy">•</span>
+                <span class="mx-6">4 ORIGINAL FIELD REPORTS</span><span class="text-burgundy">•</span>
+                <span class="mx-6">ALL INTERVIEWS, PHOTOGRAPHY &amp; REPORTING BY ÉLAN®</span><span class="text-burgundy">•</span>
+                <span class="mx-6">02 FASHION</span><span class="text-burgundy">•</span>
+                <span class="mx-6">03 POP CULTURE</span><span class="text-burgundy">•</span>
+                <span class="mx-6">04 ASTROLOGY</span><span class="text-burgundy">•</span>
+                <span class="mx-6">05 CINEMA</span><span class="text-burgundy">•</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Single Inline Sticky Header -->
+    <header class="no-print sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-ink/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 shrink-0">
+                <button onclick="toggleMobileMenu()" class="md:hidden p-1.5 -ml-1.5 text-ink hover:text-burgundy transition-colors cursor-pointer" aria-label="Open Navigation Menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h10"></path></svg>
+                </button>
+                <button onclick="navigate('home')" class="group cursor-pointer focus:outline-none flex items-baseline">
+                    <span class="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-ink leading-none select-none">ÉLAN<span class="text-burgundy align-top text-xs sm:text-sm font-serif font-normal ml-0.5">®</span></span>
+                </button>
+            </div>
+            <nav class="hidden md:flex items-center gap-5 lg:gap-7 h-full">
+                <button onclick="navigate('home')" data-nav="home" class="nav-link active h-full inline-flex items-center text-[10px] lg:text-[11px] uppercase tracking-[0.2em] text-burgundy font-medium whitespace-nowrap cursor-pointer transition-colors hover:text-burgundy">01 — Home</button>
+                <button onclick="navigate('fashion')" data-nav="fashion" class="nav-link h-full inline-flex items-center text-[10px] lg:text-[11px] uppercase tracking-[0.2em] text-ink font-medium whitespace-nowrap cursor-pointer transition-colors hover:text-burgundy">02 — Fashion</button>
+                <div id="popDropdownGroup" class="nav-dropdown-group relative h-full inline-flex items-center">
+                    <button onclick="togglePopDropdown(event)" data-nav="digital" class="nav-link h-full inline-flex items-center gap-1.5 text-[10px] lg:text-[11px] uppercase tracking-[0.2em] text-ink font-medium whitespace-nowrap cursor-pointer transition-colors hover:text-burgundy">
+                        <span>03 — Pop Culture</span>
+                        <svg class="w-3 h-3 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="nav-dropdown-menu absolute top-full left-0 w-56 bg-paper border border-ink/15 shadow-xl py-2 z-50">
+                        <button onclick="navigate('digital'); closePopDropdown();" class="w-full text-left px-4 py-2.5 text-[10px] uppercase tracking-[0.2em] text-ink hover:bg-surface hover:text-burgundy cursor-pointer block">Pop Culture Lead</button>
+                        <button onclick="navigate('reads'); closePopDropdown();" class="w-full text-left px-4 py-2.5 text-[10px] uppercase tracking-[0.2em] text-burgundy font-semibold hover:bg-surface cursor-pointer flex items-center justify-between"><span>ÉLAN READS</span><span>→</span></button>
+                    </div>
+                </div>
+                <button onclick="navigate('astrology')" data-nav="astrology" class="nav-link h-full inline-flex items-center text-[10px] lg:text-[11px] uppercase tracking-[0.2em] text-ink font-medium whitespace-nowrap cursor-pointer transition-colors hover:text-burgundy">04 — Astrology</button>
+                <button onclick="navigate('cinema')" data-nav="cinema" class="nav-link h-full inline-flex items-center text-[10px] lg:text-[11px] uppercase tracking-[0.2em] text-ink font-medium whitespace-nowrap cursor-pointer transition-colors hover:text-burgundy">05 — Cinema</button>
+            </nav>
+            <div class="shrink-0 flex items-center gap-2 sm:gap-3">
+                <button onclick="openSearch()" class="inline-flex items-center gap-1.5 border border-ink/20 hover:border-ink px-2.5 sm:px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] text-ink hover:text-burgundy transition-colors cursor-pointer whitespace-nowrap" aria-label="Open Search">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    <span class="hidden sm:inline">Search</span>
+                </button>
+                <button onclick="toggleTheme()" id="themeToggleBtn" class="inline-flex items-center gap-1.5 border border-ink/20 hover:border-ink px-2.5 py-1.5 text-[10px] uppercase tracking-[0.16em] text-ink hover:text-burgundy transition-colors cursor-pointer whitespace-nowrap" aria-label="Toggle Editorial Noir Mode">
+                    <span id="themeToggleLabel">Noir</span>
+                </button>
+                <div class="hidden xl:flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-ink">
+                    <span class="w-1.5 h-1.5 rounded-full bg-burgundy inline-block animate-pulse"></span>
+                    <span id="istanbulClock">ISTANBUL --:--:--</span>
+                </div>
+                <button onclick="window.print()" class="inline-flex items-center gap-1.5 border border-ink bg-ink text-paper hover:bg-burgundy hover:border-burgundy px-2.5 sm:px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] transition-colors cursor-pointer whitespace-nowrap">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                    <span class="hidden sm:inline">Print View</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Slide-Over Mobile Navigation Drawer -->
+    <div id="mobileDrawer" class="no-print fixed inset-0 z-50 hidden">
+        <div onclick="toggleMobileMenu()" class="absolute inset-0 bg-ink/60 backdrop-blur-sm"></div>
+        <aside class="relative w-80 max-w-[85vw] h-full bg-paper border-r border-ink/15 p-8 flex flex-col justify-between shadow-2xl">
+            <div>
+                <div class="flex items-center justify-between border-b border-hairline pb-5 mb-8">
+                    <span class="font-display text-2xl font-semibold tracking-tight text-ink">ÉLAN<span class="text-burgundy text-xs align-top">®</span></span>
+                    <button onclick="toggleMobileMenu()" class="text-xs uppercase tracking-[0.2em] text-muted hover:text-burgundy cursor-pointer">Close ×</button>
+                </div>
+                <nav class="flex flex-col space-y-5">
+                    <button onclick="navigate('home'); toggleMobileMenu();" class="text-left font-serif text-2xl text-ink hover:text-burgundy transition-colors cursor-pointer">01 — Home</button>
+                    <button onclick="navigate('fashion'); toggleMobileMenu();" class="text-left font-serif text-2xl text-ink hover:text-burgundy transition-colors cursor-pointer">02 — Fashion</button>
+                    <button onclick="navigate('digital'); toggleMobileMenu();" class="text-left font-serif text-2xl text-ink hover:text-burgundy transition-colors cursor-pointer">03 — Pop Culture</button>
+                    <button onclick="navigate('reads'); toggleMobileMenu();" class="text-left font-serif text-lg text-burgundy hover:text-ink transition-colors cursor-pointer pl-4 -mt-3">↳ ÉLAN READS</button>
+                    <button onclick="navigate('astrology'); toggleMobileMenu();" class="text-left font-serif text-2xl text-ink hover:text-burgundy transition-colors cursor-pointer">04 — Astrology</button>
+                    <button onclick="navigate('cinema'); toggleMobileMenu();" class="text-left font-serif text-2xl text-ink hover:text-burgundy transition-colors cursor-pointer">05 — Cinema</button>
+                    <button onclick="navigate('archive'); toggleMobileMenu();" class="text-left font-serif text-xl text-burgundy hover:text-ink transition-colors cursor-pointer pt-2 border-t border-hairline">Visual Archive</button>
+                </nav>
+            </div>
+            <div class="border-t border-hairline pt-5 text-[10px] uppercase tracking-[0.2em] text-muted">
+                <p>Istanbul, TR • Digital Journalism</p>
+                <p class="mt-1">By Okan Ürkmez</p>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Main Dynamic Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+
+        <!-- ================= VIEW 01: HOME ================= -->
+        <section id="view-home" class="view-section editorial-fade">
+            <div class="border-b-2 border-ink pb-8 mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                    <div class="flex flex-wrap items-center gap-3 mb-3">
+                        <span class="inline-flex items-center gap-1.5 bg-burgundy text-paper px-2.5 py-0.5 text-[9px] uppercase tracking-[0.22em] font-semibold">
+                            <span class="w-1.5 h-1.5 rounded-full bg-paper animate-pulse"></span>
+                            LIVE • ISTANBUL
+                        </span>
+                        <p class="text-[10px] uppercase tracking-[0.35em] text-burgundy font-semibold">Issue 01 — Winter 2026 • Independent Journal</p>
+                    </div>
+                    <h2 class="font-display text-5xl sm:text-6xl lg:text-8xl font-medium tracking-tight text-ink leading-[0.92]">
+                        Style, Screen <span class="italic font-serif font-normal text-burgundy">&amp;</span> Subtext
+                    </h2>
+                </div>
+                <div class="md:text-right border-l-2 md:border-l-0 md:border-r-2 border-burgundy pl-4 md:pl-0 md:pr-4 max-w-xs">
+                    <p class="font-serif italic text-lg sm:text-xl text-ink leading-snug">“Long-form field journalism, intimate interviews, and high-contrast visual storytelling.”</p>
+                </div>
+            </div>
+
+            <!-- Asymmetric Magazine Hero Grid -->
+            <div class="border border-ink/15 bg-paper mb-14 overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <div class="lg:col-span-7 bg-surface border-b lg:border-b-0 lg:border-r border-ink/15 relative min-h-[380px] sm:min-h-[520px] flex flex-col items-center justify-center p-8 text-center group overflow-hidden">
+                        <img id="preview-img-home-hero" src="images/IMG_9970.jpg" alt="Ayşegül Yılmaz — Behind the Runway Cover" class="editorial-photo absolute inset-0 w-full h-full object-cover object-center z-10 cursor-zoom-in" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')">
+                        <div class="border border-dashed border-muted/40 w-full h-full flex flex-col items-center justify-center p-6 sm:p-10 transition-colors group-hover:border-burgundy/50">
+                            <svg class="w-9 h-9 text-muted/60 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            <span class="text-[11px] uppercase tracking-[0.26em] text-ink font-medium mb-1.5">Cover Story Visual Slot</span>
+                            <span class="text-xs text-muted max-w-xs mb-5">Photo: Okan Ürkmez • Upload your own field photograph to preview it in the editorial frame.</span>
+                            <label class="no-print cursor-pointer inline-flex items-center gap-2 border border-ink px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-ink hover:bg-ink hover:text-paper transition-colors">
+                                <span>+ Upload Cover Photo</span>
+                                <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'preview-img-home-hero')">
+                            </label>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 p-8 sm:p-11 lg:p-14 flex flex-col justify-between bg-paper">
+                        <div>
+                            <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.26em] mb-8 pb-4 border-b border-hairline">
+                                <span class="text-burgundy font-semibold">02 — FASHION • COVER</span>
+                                <span class="text-muted">8 MIN READ</span>
+                            </div>
+                            <h3 class="font-serif text-4xl sm:text-5xl font-medium leading-[1.03] text-ink mb-6">Behind the Runway: The Reality of Young Models</h3>
+                            <p class="text-sm sm:text-base text-muted leading-relaxed font-light mb-8">
+                                Rejection, last-minute cancellations and delayed payments reveal a less visible side of modelling. Through an interview with model Ayşegül Yılmaz and first-hand observations, Okan Ürkmez examines the challenges young models face behind the industry’s glamorous image.
+                            </p>
+                        </div>
+                        <div class="pt-6 border-t border-hairline flex items-center justify-between">
+                            <div>
+                                <p class="text-[11px] uppercase tracking-[0.18em] text-ink font-medium">By Okan Ürkmez</p>
+                                <p class="text-xs text-muted">Istanbul, TR • October 2026</p>
+                            </div>
+                            <button onclick="navigate('fashion')" class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] font-semibold text-burgundy hover:text-ink transition-colors cursor-pointer">
+                                <span>Read Cover</span>
+                                <span>→</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-y border-ink py-10 sm:py-12 mb-16 text-center px-4">
+                <p class="text-[10px] uppercase tracking-[0.32em] text-burgundy font-semibold mb-3">The Editorial Manifesto</p>
+                <p class="font-serif italic text-2xl sm:text-4xl text-ink max-w-4xl mx-auto leading-snug">
+                    “Fashion is never just fabric; cinema is never just nostalgia. <span class="text-burgundy">ÉLAN®</span> documents the quiet realities behind the images we consume.”
+                </p>
+            </div>
+
+            <div class="flex items-center justify-between border-b-2 border-ink pb-3 mb-2">
+                <h3 class="text-xs uppercase tracking-[0.3em] font-semibold text-ink">In This Issue — Table of Contents</h3>
+                <span class="text-[11px] uppercase tracking-[0.2em] text-muted hidden sm:inline">04 Curated Sections</span>
+            </div>
+
+            <div class="divide-y divide-hairline border-b border-hairline mb-16">
+                <button onclick="navigate('fashion')" class="w-full text-left py-8 sm:py-9 group flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-surface/40 px-2 sm:px-5 transition-colors cursor-pointer">
+                    <div class="flex items-baseline gap-6 sm:gap-12">
+                        <span class="font-serif italic text-4xl sm:text-5xl text-burgundy/85 shrink-0">02</span>
+                        <div>
+                            <span class="text-[10px] uppercase tracking-[0.26em] text-muted block mb-1">Fashion • Cover Report</span>
+                            <h4 class="font-serif text-2xl sm:text-4xl text-ink group-hover:text-burgundy transition-colors leading-tight">Behind the Runway: The Reality of Young Models</h4>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-6 pl-14 sm:pl-0 shrink-0">
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-muted">8 MIN READ</span>
+                        <span class="font-serif text-3xl text-burgundy group-hover:translate-x-1.5 transition-transform">→</span>
+                    </div>
+                </button>
+                <button onclick="navigate('digital')" class="w-full text-left py-8 sm:py-9 group flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-surface/40 px-2 sm:px-5 transition-colors cursor-pointer">
+                    <div class="flex items-baseline gap-6 sm:gap-12">
+                        <span class="font-serif italic text-4xl sm:text-5xl text-burgundy/85 shrink-0">03</span>
+                        <div>
+                            <span class="text-[10px] uppercase tracking-[0.26em] text-muted block mb-1">Music &amp; Digital Culture • Feature</span>
+                            <h4 class="font-serif text-2xl sm:text-4xl text-ink group-hover:text-burgundy transition-colors leading-tight">Behind the Decks: A DJ’s First Year (Hakan Ürkmez)</h4>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-6 pl-14 sm:pl-0 shrink-0">
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-muted">6 MIN READ</span>
+                        <span class="font-serif text-3xl text-burgundy group-hover:translate-x-1.5 transition-transform">→</span>
+                    </div>
+                </button>
+                <button onclick="navigate('astrology')" class="w-full text-left py-8 sm:py-9 group flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-surface/40 px-2 sm:px-5 transition-colors cursor-pointer">
+                    <div class="flex items-baseline gap-6 sm:gap-12">
+                        <span class="font-serif italic text-4xl sm:text-5xl text-burgundy/85 shrink-0">04</span>
+                        <div>
+                            <span class="text-[10px] uppercase tracking-[0.26em] text-muted block mb-1">Astrology • Culture</span>
+                            <h4 class="font-serif text-2xl sm:text-4xl text-ink group-hover:text-burgundy transition-colors leading-tight">The New Language of Symbols: Why Gen Z Turns to Astrology &amp; Archetypes</h4>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-6 pl-14 sm:pl-0 shrink-0">
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-muted">4 MIN READ</span>
+                        <span class="font-serif text-3xl text-burgundy group-hover:translate-x-1.5 transition-transform">→</span>
+                    </div>
+                </button>
+                <button onclick="navigate('cinema')" class="w-full text-left py-8 sm:py-9 group flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-surface/40 px-2 sm:px-5 transition-colors cursor-pointer">
+                    <div class="flex items-baseline gap-6 sm:gap-12">
+                        <span class="font-serif italic text-4xl sm:text-5xl text-burgundy/85 shrink-0">05</span>
+                        <div>
+                            <span class="text-[10px] uppercase tracking-[0.26em] text-muted block mb-1">Cinema &amp; Culture • Feature Report</span>
+                            <h4 class="font-serif text-2xl sm:text-4xl text-ink group-hover:text-burgundy transition-colors leading-tight">Why Is Hollywood Bringing Back Familiar Stories?</h4>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-6 pl-14 sm:pl-0 shrink-0">
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-muted">7 MIN READ</span>
+                        <span class="font-serif text-3xl text-burgundy group-hover:translate-x-1.5 transition-transform">→</span>
+                    </div>
+                </button>
+            </div>
+
+            <div class="mb-10">
+                <div class="flex items-center justify-between border-b border-ink/15 pb-3 mb-6">
+                    <h3 class="text-xs uppercase tracking-[0.28em] font-semibold text-ink">Editors’ Picks — Trending Now</h3>
+                    <div class="flex items-center gap-4">
+                        <button onclick="navigate('archive')" class="text-[10px] uppercase tracking-[0.2em] text-muted hover:text-burgundy cursor-pointer transition-colors">Visual Archive →</button>
+                        <button onclick="openSavedDrawer()" class="text-[10px] uppercase tracking-[0.2em] text-burgundy hover:text-ink cursor-pointer transition-colors">Saved Articles: <strong id="savedArticlesBadge">0</strong></button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <button onclick="navigate('fashion')" class="text-left border border-hairline bg-surface/40 hover:border-burgundy/60 p-6 transition-colors cursor-pointer group">
+                        <span class="font-serif italic text-3xl text-burgundy/80 block mb-2">01</span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-muted block mb-1">Fashion</span>
+                        <h4 class="font-serif text-xl text-ink group-hover:text-burgundy transition-colors leading-snug">Behind the Runway: What the Camera Does Not Show</h4>
+                    </button>
+                    <button onclick="navigate('digital')" class="text-left border border-hairline bg-surface/40 hover:border-burgundy/60 p-6 transition-colors cursor-pointer group">
+                        <span class="font-serif italic text-3xl text-burgundy/80 block mb-2">02</span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-muted block mb-1">Pop Culture</span>
+                        <h4 class="font-serif text-xl text-ink group-hover:text-burgundy transition-colors leading-snug">Behind the Decks: Hakan Ürkmez’s First Year</h4>
+                    </button>
+                    <button onclick="navigate('cinema')" class="text-left border border-hairline bg-surface/40 hover:border-burgundy/60 p-6 transition-colors cursor-pointer group">
+                        <span class="font-serif italic text-3xl text-burgundy/80 block mb-2">03</span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-muted block mb-1">Cinema &amp; Culture</span>
+                        <h4 class="font-serif text-xl text-ink group-hover:text-burgundy transition-colors leading-snug">Why Sequels &amp; Reboots Dominated the Global Box Office</h4>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= VIEW 02: FASHION ================= -->
+        <article id="view-fashion" class="view-section hidden editorial-fade max-w-4xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="inline-block text-[11px] uppercase tracking-[0.25em] text-burgundy font-semibold border-b border-burgundy pb-1 mb-6">
+                    02 — FASHION • ÉLAN COVER REPORT
+                </span>
+                <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl font-medium leading-[1.08] text-ink mb-6">
+                    Behind the Runway: The Reality of Young Models
+                </h2>
+                <p class="text-base sm:text-lg text-ink/85 italic leading-relaxed font-normal max-w-3xl mx-auto mb-6">
+                    Rejection, last-minute cancellations and delayed payments reveal a less visible side of modelling. Through an interview with model Ayşegül Yılmaz and first-hand observations, Okan Ürkmez examines the challenges young models face behind the industry’s glamorous image.
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] uppercase tracking-[0.18em] text-muted border-y border-hairline py-3.5">
+                    <span>By <strong class="text-ink font-medium">Okan Ürkmez</strong></span>
+                    <span class="text-burgundy">•</span>
+                    <span>Istanbul, TR</span>
+                    <span class="text-burgundy">•</span>
+                    <span>October 2026</span>
+                    <span class="text-burgundy">•</span>
+                    <span>8 MIN READ</span>
+                </div>
+                <div class="no-print mt-4 flex flex-wrap items-center justify-center gap-2.5">
+                    <button onclick="toggleStoryAudio(this, 'fashion')" class="inline-flex items-center gap-2.5 border border-hairline bg-surface/60 hover:border-burgundy px-4 py-2 text-[10px] uppercase tracking-[0.2em] text-ink transition-colors cursor-pointer">
+                        <span class="audio-icon text-burgundy">▶</span>
+                        <span class="audio-label">Listen to Briefing • ~0:30</span>
+                    </button>
+                    <div class="inline-flex items-center border border-hairline bg-paper">
+                        <button onclick="adjustFontSize(-1)" class="px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-ink hover:text-burgundy cursor-pointer border-r border-hairline" title="Decrease font size">A−</button>
+                        <button onclick="adjustFontSize(1)" class="px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-ink hover:text-burgundy cursor-pointer border-r border-hairline" title="Increase font size">A+</button>
+                        <button onclick="toggleFocusMode(this)" class="focus-mode-btn px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-ink hover:text-burgundy cursor-pointer">Focus</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Takeaways (TL;DR) -->
+            <div class="mb-10 border border-hairline border-l-[3px] border-l-burgundy bg-surface/50 p-5 sm:p-6">
+                <p class="text-[10px] uppercase tracking-[0.24em] text-burgundy font-semibold mb-3">Key Takeaways</p>
+                <ul class="space-y-2 text-sm text-ink/85 font-light">
+                    <li><strong class="font-medium text-ink">Financial Uncertainty:</strong> In a 2020 Model Alliance &amp; Cornell survey, 55% of models said clients owed them money and 30% waited over 90 days.</li>
+                    <li><strong class="font-medium text-ink">Working Conditions:</strong> A 2020 NYFW study found 54% skipped meals and 45% lacked privacy when changing clothes.</li>
+                    <li><strong class="font-medium text-ink">Unpaid Labour:</strong> A 2024 Bectu survey reported 79% of UK fashion creatives felt pressured to work for free.</li>
+                </ul>
+            </div>
+
+            <!-- Field Photography Slot -->
+            <figure class="mb-12">
+                <div class="relative bg-surface border border-hairline aspect-[4/3] sm:aspect-[16/10] w-full flex flex-col items-center justify-center overflow-hidden p-6 text-center">
+                    <img id="preview-img-fashion" src="images/IMG_9970.jpg" alt="Ayşegül Yılmaz editorial portrait" class="absolute inset-0 w-full h-full object-cover object-center z-10 cursor-zoom-in" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')">
+                    <div class="border border-dashed border-muted/40 w-full h-full flex flex-col items-center justify-center p-6">
+                        <span class="text-[11px] uppercase tracking-[0.22em] text-ink font-medium mb-1">Photo 01 / 05 • images/IMG_9970.jpg</span>
+                        <p class="text-xs text-muted max-w-md mb-4">Ayşegül Yılmaz — Studio portrait</p>
+                        <label class="no-print cursor-pointer border border-ink px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-ink hover:bg-burgundy hover:border-burgundy hover:text-paper transition-colors">
+                            <span>+ Upload Photo</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'preview-img-fashion')">
+                        </label>
+                    </div>
+                </div>
+                <figcaption class="mt-2.5 text-xs text-muted italic">Ayşegül Yılmaz — Studio portrait (images/IMG_9970.jpg)</figcaption>
+            </figure>
+
+            <!-- Article Body -->
+            <div class="space-y-6 text-[16px] sm:text-[17px] leading-[1.82] text-ink/90 font-light">
+                <p class="drop-cap">
+                    The modelling industry is often associated with glamorous fashion shows, professional photoshoots and the promise of visibility. Runway presentations, editorial campaigns and carefully produced photographs contribute to an image of a profession built around creativity and opportunity. However, the work behind these images also involves casting processes, preparation, long working hours and uncertain employment arrangements.
+                </p>
+                <p>For young models entering the industry, the experience can differ considerably from what audiences see. Rejection, last-minute cancellations, delayed payments and expectations surrounding physical appearance are among the challenges that can shape their professional lives.</p>
+                <p>Model Ayşegül Yılmaz, who began dreaming of becoming a model at the age of 14, has experienced both the opportunities and difficulties of the profession. In an interview with ÉLAN, she discusses her first steps into modelling, the challenges she has encountered and aspects of the industry that are rarely visible to audiences.</p>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">A Dream That Began at 14</h3>
+                <p>Yılmaz says her interest in modelling began when she was young. She spent her childhood watching fashion shows and reading magazines, gradually developing an interest in the industry.</p>
+                <p>Around two and a half years ago, she moved from Edirne to Istanbul for university. After arriving in the city, she took her first <span class="glossary-term" tabindex="0" data-def="Unedited, natural-light photos used by modelling agencies to evaluate a model's natural look.">polaroid photographs</span> and contacted agencies she had been following.</p>
+                <p>Her first <span class="glossary-term" tabindex="0" data-def="An audition or interview where models are evaluated by designers, casting directors, or clients for a job.">casting</span> was far from comfortable. Surrounded by a large group of experienced models, she found herself in an unfamiliar professional environment.</p>
+                <blockquote class="my-8 border-l-[3px] border-burgundy pl-6 sm:pl-8 py-4 bg-surface/50">
+                    <p class="font-serif text-2xl sm:text-3xl italic text-ink leading-snug mb-2">“It was quite stressful because it was crowded and I was in the same environment as many experienced models.”</p>
+                    <footer class="text-xs uppercase tracking-[0.18em] text-muted not-italic">— Ayşegül Yılmaz</footer>
+                </blockquote>
+                <p>Her first photoshoot took place in Nişantaşı with a photographer who was also new to the field. Yılmaz remembers feeling excited, particularly because the shoot was outdoors and attracted the attention of people passing by.</p>
+                <p>For many aspiring models, the first steps into the industry involve introducing themselves to agencies, preparing portfolios and attending castings. These processes can provide opportunities to gain experience, but they do not necessarily lead to immediate or consistent employment.</p>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">Rejection and Uncertainty</h3>
+                <p>Casting is an important part of the modelling profession, but attending an audition does not guarantee that a model will be selected. Decisions can depend on the requirements of a particular project, the brand’s creative direction and the client’s preferences.</p>
+
+                <figure class="my-8">
+                    <div class="relative bg-surface border border-hairline aspect-[4/5] max-w-md mx-auto w-full flex flex-col items-center justify-center overflow-hidden p-4 text-center">
+                        <img id="preview-img-fashion-2" src="images/IMG_9971.jpg" alt="Ayşegül Yılmaz outdoor editorial" class="absolute inset-0 w-full h-full object-cover z-10 cursor-zoom-in" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')">
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-muted">images/IMG_9971.jpg</span>
+                    </div>
+                    <figcaption class="mt-2 text-center text-xs text-muted italic">Ayşegül Yılmaz — Editorial shoot (images/IMG_9971.jpg)</figcaption>
+                </figure>
+
+                <p>For Yılmaz, rejection is one of the most difficult aspects of the profession. Although it is a regular part of the industry, receiving negative responses can be challenging, particularly when she feels excited about a project.</p>
+                <blockquote class="my-8 border-l-[3px] border-burgundy pl-6 sm:pl-8 py-4 bg-surface/50">
+                    <p class="font-serif text-2xl sm:text-3xl italic text-ink leading-snug mb-2">“Even when it is a job I really want and feel excited about, being rejected can be difficult for me.”</p>
+                    <footer class="text-xs uppercase tracking-[0.18em] text-muted not-italic">— Ayşegül Yılmaz</footer>
+                </blockquote>
+                <p>The uncertainty does not end with castings. Yılmaz has also experienced last-minute cancellations, with two or three jobs being cancelled shortly before they were due to take place. Payments are generally made after a period of time rather than in advance.</p>
+                <p>These experiences illustrate how unpredictable modelling work can be. A project may require preparation and create expectations, yet there is no guarantee that it will take place as planned or that payment will be immediate.</p>
+
+                <div class="my-10 grid grid-cols-1 sm:grid-cols-3 gap-4 border-y border-hairline py-6 bg-surface/40 px-5">
+                    <div class="border-l-2 border-burgundy pl-4">
+                        <p class="font-display text-3xl text-ink font-semibold leading-none mb-1.5">55%</p>
+                        <p class="text-xs text-muted leading-relaxed">Reported clients owed them money (Model Alliance &amp; Cornell, 2020).</p>
+                    </div>
+                    <div class="border-l-2 border-burgundy pl-4">
+                        <p class="font-display text-3xl text-ink font-semibold leading-none mb-1.5">54%</p>
+                        <p class="text-xs text-muted leading-relaxed">Reported skipping meals during NYFW (<em>Int. J. Eating Disorders</em>, 2020).</p>
+                    </div>
+                    <div class="border-l-2 border-burgundy pl-4">
+                        <p class="font-display text-3xl text-ink font-semibold leading-none mb-1.5">79%</p>
+                        <p class="text-xs text-muted leading-relaxed">Of UK fashion creatives pressured to work for free (Bectu, 2024).</p>
+                    </div>
+                </div>
+
+                <p>The financial challenges faced by models were also documented during the COVID-19 pandemic. In April 2020, the Model Alliance and Cornell University’s Worker Institute published findings from a survey of 212 working models. More than half of the respondents, 55%, reported that clients owed them money, while 49% said their agencies owed them money. Additionally, 30% reported waiting more than 90 days for outstanding payments. The survey was conducted between March 20 and April 1, 2020, during the early stages of the pandemic, and should be understood within that specific context.</p>
+                <p>These findings provide an indication of the payment difficulties reported by the models who participated in the research. They also offer context for the financial uncertainty described by Yılmaz.</p>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">What the Camera Does Not Show</h3>
+                <p>From the outside, modelling may appear to be a straightforward way to earn money through appearance. However, the work involves responsibilities and demands that are not necessarily visible in the final photographs.</p>
+                <p>Preparation, waiting periods, repeated takes, wardrobe changes and long hours on set can all form part of a working day. Depending on the project, models may also need to adapt to changing schedules and different creative requirements.</p>
+                <p>Research has documented some of the working conditions experienced by professional models. A study published in the <em>International Journal of Eating Disorders</em> in December 2020 examined the experiences of 76 models who participated in New York Fashion Week in February 2018. The participants completed an online survey about their experiences during the event.</p>
+                <p>According to the findings, 54% reported skipping meals, while 45% said they had experienced a lack of privacy when changing clothes. The research also documented other unhealthy weight-control behaviours among participants.</p>
+                <p>The findings relate to a specific group of models who participated in one fashion week. They do not represent every model or every fashion event. Nevertheless, the study demonstrates why working conditions, access to appropriate facilities and health-related pressures have become subjects of discussion within the industry.</p>
+                <p>Yılmaz also describes the physical and mental demands of modelling. She says the profession involves discipline, sleepless days, tiring hours on set and pressure. Although she has developed friendships and professional connections through her work, she identifies a difference between the public image of modelling and the experience of working in the industry.</p>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">The Pressure to Fit the Image</h3>
+                <p>Physical appearance is closely connected to the work of fashion models. Brands, designers and casting teams may look for particular characteristics depending on the concept of a campaign, runway show or editorial production.</p>
+                <p>Yılmaz says appearance-related expectations are a significant part of the profession, particularly for women. Different brands may have different preferences, but models regularly encounter expectations concerning their physical appearance.</p>
+                <p>The subject has also been examined in academic research. The 2020 New York Fashion Week study documented eating-related behaviours and experiences among its participants, highlighting the relationship between professional modelling environments and appearance-related pressures.</p>
+                <p>Such findings do not establish that every model experiences the same expectations. They do, however, show why discussions about health, professional standards and working environments remain relevant to the fashion industry.</p>
+                <p>For young people entering modelling, navigating these expectations can become part of their professional experience. The distinction between a brand’s creative requirements and the potential effects of appearance-related pressure is therefore an important issue in discussions about the industry’s working conditions.</p>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">The Cost of “Exposure”</h3>
+                <p>Another issue raised by Yılmaz concerns unpaid work and the use of exposure or portfolio opportunities as reasons for models to participate in projects without payment.</p>
+                <p>She says models are sometimes told that a job will benefit their portfolios or help them gain recognition, even when the work is unpaid.</p>
+                <p>The issue of unpaid work is not limited to models. In November 2024, the British trade union Bectu published findings from a survey of more than 500 fashion creatives working in the United Kingdom. The respondents included photographers, stylists, designers, assistants and other professionals in the fashion industry.</p>
+                <p>The survey found that 79% had felt pressured to work for free, while only 14% said they were paid on time. These figures concern fashion creatives across several professions and should not be interpreted as statistics specifically about models. However, they provide a wider picture of payment concerns within the fashion workforce.</p>
+                <p>Yılmaz also raises concerns about images being used commercially without a written agreement. She says a model’s face and body may be used by third parties or brands without a formal contract being signed.</p>
+                <p>Image usage agreements are an important part of professional production because they establish how photographs and videos may be used, including the scope and duration of their use. Without clear agreements, questions can arise over the model’s awareness of how their image will be distributed or used commercially.</p>
+                <p>The issue highlights the importance of understanding project conditions before participating in a photoshoot or campaign. Payment arrangements, image rights and the intended use of photographs are among the details that can affect a model’s professional relationship with a client or production team.</p>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">The Work Behind the Runway</h3>
+                <p>The demands of modelling are not limited to photoshoots. Fashion shows also require preparation, rehearsals, coordination and time spent backstage before models appear on the runway.</p>
+                <p>My own experience in the modelling industry has provided a first-hand perspective on this process. Last summer, I participated in a runway show at Istanbul Bilgi University. The preparation involved hours of rehearsal and coordination before the final presentation.</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 my-8">
+                    <figure>
+                        <div class="relative bg-surface border border-hairline aspect-[3/4] w-full flex flex-col items-center justify-center overflow-hidden p-4 text-center">
+                            <img id="preview-img-fashion-3" src="images/IMG_9973.jpg" alt="Runway group editorial at concrete wall" class="absolute inset-0 w-full h-full object-cover z-10 cursor-zoom-in" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')">
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-muted">images/IMG_9973.jpg</span>
+                        </div>
+                        <figcaption class="mt-2 text-xs text-muted italic">Istanbul Bilgi University runway lookbook (images/IMG_9973.jpg)</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="relative bg-surface border border-hairline aspect-[3/4] w-full flex flex-col items-center justify-center overflow-hidden p-4 text-center">
+                            <img id="preview-img-fashion-4" src="images/AD611154-1417-4051-A652-73CCEF67B67A.JPG" alt="Industrial staircase editorial shoot" class="absolute inset-0 w-full h-full object-cover z-10 cursor-zoom-in" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')">
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-muted">images/AD611154-1417-4051-A652-73CCEF67B67A.JPG</span>
+                        </div>
+                        <figcaption class="mt-2 text-xs text-muted italic">Santralistanbul industrial shoot (images/AD611154-1417-4051-A652-73CCEF67B67A.JPG)</figcaption>
+                    </figure>
+                </div>
+
+                <figure class="my-8">
+                    <div class="relative bg-surface border border-hairline aspect-[3/4] max-w-md mx-auto w-full flex flex-col items-center justify-center overflow-hidden p-4 text-center">
+                        <img id="preview-img-fashion-5" src="images/IMG_9974.jpg" alt="Backstage at santralistanbul" class="absolute inset-0 w-full h-full object-cover z-10 cursor-zoom-in" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')">
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-muted">images/IMG_9974.jpg</span>
+                    </div>
+                    <figcaption class="mt-2 text-center text-xs text-muted italic">Backstage moment at santralistanbul (images/IMG_9974.jpg)</figcaption>
+                </figure>
+
+                <p>The experience offered an opportunity to observe the work required behind a runway performance. While the audience sees the final walk, the preparation and organisation leading up to it take place away from the spotlight.</p>
+                <p>Such experiences form part of the wider working environment of fashion events, where the final presentation represents only one stage of a longer production process.</p>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">Beyond the Glamour</h3>
+                <p>Yılmaz’s experiences highlight several aspects of modelling that are not immediately visible in finished photographs or fashion shows. Rejection, last-minute cancellations, delayed payments and appearance-related expectations can all influence the professional lives of young models.</p>
+                <p>Research conducted by Cornell University’s Worker Institute and the Model Alliance, academic researchers studying New York Fashion Week, and the British trade union Bectu has also examined payment difficulties, working conditions and unpaid labour across different parts of the fashion industry.</p>
+                <p>Although these studies cover different countries, periods and professional groups, they demonstrate that the working conditions behind fashion productions are an important subject of industry research.</p>
+                <p>Modelling can provide creative opportunities, professional connections and access to the fashion world. At the same time, the experiences described by Yılmaz and documented in these studies show that the profession also involves practical and financial challenges.</p>
+                <p>Behind the runway, the work extends beyond the final image. Castings, preparation, agreements, working conditions and payment arrangements remain important parts of a model’s professional experience.</p>
+
+                <div class="mt-12 border border-hairline bg-surface/60 p-6 sm:p-8">
+                    <h4 class="text-[11px] uppercase tracking-[0.24em] text-burgundy font-semibold mb-4">Sources &amp; References</h4>
+                    <ol class="list-decimal list-inside space-y-2.5 text-xs text-muted leading-relaxed">
+                        <li>Model Alliance &amp; Cornell University, Worker Institute (2020). <em>Fashioning a Response: Results from the Model Alliance COVID-19 Survey and a Call to Action.</em> <a href="https://www.ilr.cornell.edu/worker-institute/blog/publications/fashioning-response-results-model-alliance-covid-19-survey" target="_blank" rel="noopener noreferrer" class="underline hover:text-burgundy break-all">ilr.cornell.edu</a></li>
+                        <li>Rodgers, R. F., Ziff, S., Lowy, A. S., &amp; Austin, S. B. (2020). <em>Disordered eating behaviors and sexual objectification during New York Fashion Week: Implementation of industry policies and legislation.</em> International Journal of Eating Disorders. <a href="https://doi.org/10.1002/eat.23432" target="_blank" rel="noopener noreferrer" class="underline hover:text-burgundy break-all">doi.org/10.1002/eat.23432</a></li>
+                        <li>Bectu (2024). <em>Eight in ten UK fashion creatives pressured to work for free: Bectu research.</em> <a href="https://bectu.org.uk/news/eight-in-ten-uk-fashion-creatives-pressured-to-work-for-free-bectu-research" target="_blank" rel="noopener noreferrer" class="underline hover:text-burgundy break-all">bectu.org.uk</a></li>
+                    </ol>
+                </div>
+
+                <div class="no-print mt-8 border border-ink/15 bg-paper p-6 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+                    <div class="w-16 h-16 shrink-0 bg-ink text-paper flex items-center justify-center font-display text-2xl italic">OÜ</div>
+                    <div class="flex-grow">
+                        <p class="text-[10px] uppercase tracking-[0.22em] text-burgundy font-semibold mb-1">About the Author</p>
+                        <h4 class="font-serif text-2xl text-ink leading-tight">Okan Ürkmez</h4>
+                        <p class="text-xs text-muted leading-relaxed mt-1">Digital Journalism student &amp; editor of <strong>ÉLAN®</strong> in Istanbul. Reporting on fashion labour, youth culture, and contemporary cinema.</p>
+                    </div>
+                    <button onclick="openPitchModal()" class="shrink-0 border border-ink px-4 py-2 text-[10px] uppercase tracking-[0.18em] text-ink hover:bg-burgundy hover:border-burgundy hover:text-paper transition-colors cursor-pointer">Contact</button>
+                </div>
+            </div>
+
+            <div class="no-print mt-12 pt-6 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-3">
+                    <button onclick="toggleSaveArticle(this, 'fashion')" data-save-id="fashion" class="save-article-btn inline-flex items-center gap-2 border border-hairline bg-paper px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-ink hover:border-burgundy transition-colors cursor-pointer"><span class="save-icon">＋</span><span class="save-label">Save for Later</span></button>
+                    <button onclick="copyArticleLink('fashion')" class="inline-flex items-center gap-2 border border-hairline bg-paper px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-ink hover:border-ink transition-colors cursor-pointer"><span>Copy Link</span></button>
+                    <button onclick="window.print()" class="inline-flex items-center gap-2 border border-ink bg-ink px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-paper hover:bg-burgundy hover:border-burgundy transition-colors cursor-pointer"><span>Print / Word Format</span></button>
+                </div>
+                <span class="text-[11px] uppercase tracking-[0.18em] text-muted">ÉLAN® • Report 02/05</span>
+            </div>
+
+            <button onclick="navigate('digital')" class="no-print group mt-10 w-full text-left border border-hairline bg-surface/40 hover:border-burgundy/60 p-6 sm:p-8 flex items-center justify-between gap-6 transition-colors cursor-pointer">
+                <div>
+                    <span class="text-[10px] uppercase tracking-[0.24em] text-burgundy font-semibold block mb-1.5">Next Story • 03 — POP CULTURE</span>
+                    <h3 class="font-serif text-2xl sm:text-3xl text-ink group-hover:text-burgundy transition-colors">Behind the Decks: A DJ’s First Year (Hakan Ürkmez)</h3>
+                </div>
+                <span class="font-serif text-3xl text-burgundy group-hover:translate-x-1 transition-transform shrink-0">→</span>
+            </button>
+        </article>
+
+        <!-- ================= VIEW 03: POP CULTURE (HAKAN ÜRKMEZ) ================= -->
+        <article id="view-digital" class="view-section hidden editorial-fade max-w-4xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="inline-block text-[11px] uppercase tracking-[0.25em] text-burgundy font-semibold border-b border-burgundy pb-1 mb-6">
+                    03 — MUSIC &amp; DIGITAL CULTURE • ÉLAN
+                </span>
+                <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl font-medium leading-[1.08] text-ink mb-6">
+                    Behind the Decks: A DJ’s First Year
+                </h2>
+                <p class="text-base sm:text-lg text-ink/85 italic leading-relaxed font-normal max-w-3xl mx-auto mb-6">
+                    From an unexpected career decision to his first performance on his birthday, Hakan Ürkmez reflects on his first year as a DJ, discovering his musical identity and the connection between music and people.
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] uppercase tracking-[0.18em] text-muted border-y border-hairline py-3.5">
+                    <span>By <strong class="text-ink font-medium">Okan Ürkmez</strong></span>
+                    <span class="text-burgundy">•</span>
+                    <span>Istanbul, TR</span>
+                    <span class="text-burgundy">•</span>
+                    <span>December 2026</span>
+                    <span class="text-burgundy">•</span>
+                    <span>6 MIN READ</span>
+                </div>
+                <div class="no-print mt-4 flex flex-wrap items-center justify-center gap-2.5">
+                    <button onclick="toggleStoryAudio(this, 'digital')" class="inline-flex items-center gap-2.5 border border-hairline bg-surface/60 hover:border-burgundy px-4 py-2 text-[10px] uppercase tracking-[0.2em] text-ink transition-colors cursor-pointer">
+                        <span class="audio-icon text-burgundy">▶</span>
+                        <span class="audio-label">Listen to Briefing • ~0:30</span>
+                    </button>
+                    <div class="inline-flex items-center border border-hairline bg-paper">
+                        <button onclick="adjustFontSize(-1)" class="px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-ink hover:text-burgundy cursor-pointer border-r border-hairline">A−</button>
+                        <button onclick="adjustFontSize(1)" class="px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-ink hover:text-burgundy cursor-pointer border-r border-hairline">A+</button>
+                        <button onclick="toggleFocusMode(this)" class="focus-mode-btn px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-ink hover:text-burgundy cursor-pointer">Focus</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Photo: IMG_9958.jpg -->
+            <figure class="mb-12">
+                <div class="relative bg-surface border border-hairline aspect-[4/3] sm:aspect-[16/10] w-full flex flex-col items-center justify-center overflow-hidden p-6 text-center">
+                    <img id="preview-img-dj-1" src="images/IMG_9958.jpg" alt="Hakan Ürkmez live performance" class="absolute inset-0 w-full h-full object-cover object-top z-10 cursor-zoom-in" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')">
+                    <div class="border border-dashed border-muted/40 w-full h-full flex flex-col items-center justify-center p-6">
+                        <span class="text-[11px] uppercase tracking-[0.22em] text-ink font-medium mb-1">Photo 01 / 04 • images/IMG_9958.jpg</span>
+                        <label class="no-print cursor-pointer border border-ink px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-ink hover:bg-burgundy hover:border-burgundy hover:text-paper transition-colors">
+                            <span>+ Upload Photo</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'preview-img-dj-1')">
+                        </label>
+                    </div>
+                </div>
+                <figcaption class="mt-2.5 text-xs text-muted italic">Hakan Ürkmez performing live behind the decks — Photo via archive</figcaption>
+            </figure>
+
+            <div class="space-y-6 text-[16px] sm:text-[17px] leading-[1.82] text-ink/90 font-light">
+                <p class="drop-cap">For many people, becoming a DJ begins with a lifelong passion for music. For Hakan Ürkmez, however, it started with a rather unexpected decision. What began as a new direction in life gradually turned into a growing passion for music, performance and connecting with people.</p>
+                <p>After approximately one year in the industry, Ürkmez has already experienced the excitement of performing in front of a live audience, the challenges of working with professional equipment and the process of developing his own musical identity.</p>
+                <p>His journey is still at an early stage, but his first year behind the decks has taught him that being a DJ is about much more than simply playing songs.</p>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">A New Beginning</h3>
+                <p>Ürkmez describes his decision to become a DJ as something that happened quite suddenly. At a certain point in his life, he felt the need to build a more professional relationship with music. The encouragement of people around him, who recognised his potential, also played an important role in his decision.</p>
+                <p>However, getting started was not as easy as he initially imagined.</p>
+                <blockquote class="my-8 border-l-[3px] border-burgundy pl-6 sm:pl-8 py-4 bg-surface/50">
+                    <p class="font-serif text-2xl sm:text-3xl italic text-ink leading-snug mb-2">“When I first stood behind the DJ decks, I thought, ‘I’m never going to be able to do this.’ The equipment looked like a spaceship to me.”</p>
+                    <footer class="text-xs uppercase tracking-[0.18em] text-muted not-italic">— Hakan Ürkmez</footer>
+                </blockquote>
+                <p>After five months of training, he gradually became familiar with the equipment and developed his technical skills. He spent considerable time practising for his first performance, believing that preparation and hard work were the foundations of confidence.</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 my-8">
+                    <figure>
+                        <div class="relative bg-surface border border-hairline aspect-[4/5] w-full flex flex-col items-center justify-center overflow-hidden p-4 text-center">
+                            <img id="preview-img-dj-2" src="images/IMG_9959.jpg" alt="Hakan Ürkmez editorial portrait" class="absolute inset-0 w-full h-full object-cover z-10 cursor-zoom-in" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')">
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-muted">images/IMG_9959.jpg</span>
+                        </div>
+                    </figure>
+                    <figure>
+                        <div class="relative bg-surface border border-hairline aspect-[4/5] w-full flex flex-col items-center justify-center overflow-hidden p-4 text-center">
+                            <img id="preview-img-dj-3" src="images/IMG_9960.jpg" alt="Hakan Ürkmez studio portrait" class="absolute inset-0 w-full h-full object-cover z-10 cursor-zoom-in" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')">
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-muted">images/IMG_9960.jpg</span>
+                        </div>
+                    </figure>
+                </div>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">His First Night Behind the Decks</h3>
+                <p>Some first experiences stay with us forever. For Ürkmez, that moment came on November 8, 2025, when he performed for the first time at Boaz Middle — on his birthday.</p>
+                <p>Surrounded by friends and performing in front of a large crowd, the night was filled with excitement and anticipation.</p>
+                <blockquote class="my-8 border-l-[3px] border-burgundy pl-6 sm:pl-8 py-4 bg-surface/50">
+                    <p class="font-serif text-2xl sm:text-3xl italic text-ink leading-snug mb-2">“I was incredibly nervous. My mouth was dry, and my body was shaking because it was my first time performing live in front of people.”</p>
+                    <footer class="text-xs uppercase tracking-[0.18em] text-muted not-italic">— Hakan Ürkmez</footer>
+                </blockquote>
+                <p>Despite the pressure, he delivered a performance that left him feeling satisfied. The positive reactions and phone calls he received afterwards reassured him that he was moving in the right direction.</p>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">Finding His Own Sound</h3>
+                <p>For Ürkmez, music selection is about finding the right balance between personal taste and the energy of the audience.</p>
+                <p>He particularly enjoys creating a nostalgic atmosphere through Turkish and international hits from the 2000s. However, he believes that a DJ must also be able to observe the crowd and understand its mood.</p>
+                <blockquote class="my-8 border-l-[3px] border-burgundy pl-6 sm:pl-8 py-4 bg-surface/50">
+                    <p class="font-serif text-2xl sm:text-3xl italic text-ink leading-snug mb-2">“I try to find a balance between my own musical taste and the energy of the audience. I think a good DJ should be able to read the crowd and shape the flow of the set according to people’s reactions.”</p>
+                    <footer class="text-xs uppercase tracking-[0.18em] text-muted not-italic">— Hakan Ürkmez</footer>
+                </blockquote>
+                <p>This balance is also an important part of how he defines a successful performance.</p>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">More Than Just Playing Music</h3>
+                <p>According to Ürkmez, DJing is not simply about playing songs one after another. It is about creating a connection with people through music.</p>
+                <p>He believes that a DJ’s energy behind the decks directly influences the atmosphere of the room. Enjoying the music and being genuinely engaged with the performance can encourage the audience to share that same feeling.</p>
+                <blockquote class="my-8 border-l-[3px] border-burgundy pl-6 sm:pl-8 py-4 bg-surface/50">
+                    <p class="font-serif text-2xl sm:text-3xl italic text-ink leading-snug mb-2">“For me, a successful performance means creating an experience where both I and the audience can enjoy the moment together.”</p>
+                    <footer class="text-xs uppercase tracking-[0.18em] text-muted not-italic">— Hakan Ürkmez</footer>
+                </blockquote>
+                <p>Yet, not every performance comes without challenges. Technical issues, older DJ equipment, sound system problems and organisational difficulties can sometimes affect the experience. Ürkmez sees these situations as opportunities to develop problem-solving skills and learn how to adapt to different working conditions.</p>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">The Digital Side of DJ Culture</h3>
+                <p>In today’s music industry, social media and digital platforms have become important tools for building visibility and reaching new audiences.</p>
+                <p>Ürkmez believes that his existing presence on social media before entering the DJ industry helped him become more visible and receive more performance offers. However, he also emphasises that online popularity alone is not enough to build a sustainable career.</p>
+                <blockquote class="my-8 border-l-[3px] border-burgundy pl-6 sm:pl-8 py-4 bg-surface/50">
+                    <p class="font-serif text-2xl sm:text-3xl italic text-ink leading-snug mb-2">“Visibility needs to be supported by talent, discipline and a strong stage performance if it is going to turn into long-term success.”</p>
+                    <footer class="text-xs uppercase tracking-[0.18em] text-muted not-italic">— Hakan Ürkmez</footer>
+                </blockquote>
+                <p>His perspective reflects a wider shift in DJ culture, where an artist’s identity is increasingly shaped by both their presence online and their ability to perform in front of a live audience.</p>
+
+                <!-- Live Performance Video: Avalon Ankara -->
+                <figure class="my-10">
+                    <div class="relative bg-ink border border-hairline w-full max-w-md mx-auto overflow-hidden aspect-[9/16] flex flex-col items-center justify-center text-center">
+                        <video id="preview-video-dj" controls playsinline preload="metadata" class="w-full h-full object-cover">
+                            <source src="video/hakan-avalon.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <figcaption class="mt-3 text-center text-xs text-muted italic">
+                        Hakan Ürkmez live behind the decks at Avalon Ankara — Video archive (<code>video/hakan-avalon.mp4</code>)
+                    </figcaption>
+                    <div class="no-print mt-2.5 text-center">
+                        <label class="cursor-pointer inline-flex items-center gap-2 border border-hairline hover:border-burgundy bg-paper px-3.5 py-1.5 text-[10px] uppercase tracking-[0.18em] text-ink transition-colors">
+                            <span>+ Upload / Preview Local Video</span>
+                            <input type="file" accept="video/*" class="hidden" onchange="handleVideoUpload(event, 'preview-video-dj')">
+                        </label>
+                    </div>
+                </figure>
+
+                <figure class="my-8">
+                    <div class="relative bg-surface border border-hairline aspect-[4/3] sm:aspect-[16/10] w-full flex flex-col items-center justify-center overflow-hidden p-4 text-center">
+                        <img id="preview-img-dj-4" src="images/IMG_9961.jpg" alt="Hakan Ürkmez behind the scenes" class="absolute inset-0 w-full h-full object-cover z-10 cursor-zoom-in" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')">
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-muted">images/IMG_9961.jpg</span>
+                    </div>
+                </figure>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">One Year Later</h3>
+                <p>Looking back at his first performance, Ürkmez recognises significant changes in both his technical abilities and stage presence. He feels more confident, natural and comfortable behind the decks than he did a year ago. Nevertheless, the excitement has not completely disappeared.</p>
+                <blockquote class="my-8 border-l-[3px] border-burgundy pl-6 sm:pl-8 py-4 bg-surface/50">
+                    <p class="font-serif text-2xl sm:text-3xl italic text-ink leading-snug mb-2">“I still get very nervous during the last 15 minutes before going on stage. I think that excitement is one of the best signs of how passionate I am about what I do.”</p>
+                    <footer class="text-xs uppercase tracking-[0.18em] text-muted not-italic">— Hakan Ürkmez</footer>
+                </blockquote>
+                <p>For him, this feeling is not something to overcome entirely, but rather a reminder of why he started in the first place.</p>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">Looking Ahead</h3>
+                <p>With his first year behind him, Ürkmez is already thinking about the next chapter of his musical journey. Performing at larger venues, taking part in international events and playing at festivals are among his biggest ambitions. He particularly hopes to travel to different countries and connect with people from different cultures through music.</p>
+                <p>Rather than rushing towards success, he prefers to focus on improving his skills, developing his own style and building his career step by step. His first year behind the decks may be just the beginning, but one thing is clear: for Hakan Ürkmez, music is no longer simply a passion. It has become a journey he is determined to pursue.</p>
+            </div>
+
+            <div class="no-print mt-12 pt-6 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-3">
+                    <button onclick="toggleSaveArticle(this, 'digital')" data-save-id="digital" class="save-article-btn inline-flex items-center gap-2 border border-hairline bg-paper px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-ink hover:border-burgundy transition-colors cursor-pointer"><span class="save-icon">＋</span><span class="save-label">Save for Later</span></button>
+                    <button onclick="copyArticleLink('digital')" class="inline-flex items-center gap-2 border border-hairline bg-paper px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-ink hover:border-ink transition-colors cursor-pointer"><span>Copy Link</span></button>
+                    <button onclick="window.print()" class="inline-flex items-center gap-2 border border-ink bg-ink px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-paper hover:bg-burgundy hover:border-burgundy transition-colors cursor-pointer"><span>Print / Word Format</span></button>
+                </div>
+                <span class="text-[11px] uppercase tracking-[0.18em] text-muted">ÉLAN® • Report 03/05</span>
+            </div>
+
+            <button onclick="navigate('astrology')" class="no-print group mt-10 w-full text-left border border-hairline bg-surface/40 hover:border-burgundy/60 p-6 sm:p-8 flex items-center justify-between gap-6 transition-colors cursor-pointer">
+                <div>
+                    <span class="text-[10px] uppercase tracking-[0.24em] text-burgundy font-semibold block mb-1.5">Next Story • 04 — ASTROLOGY</span>
+                    <h3 class="font-serif text-2xl sm:text-3xl text-ink group-hover:text-burgundy transition-colors">The New Language of Symbols: Why Gen Z Turns to Astrology &amp; Archetypes</h3>
+                </div>
+                <span class="font-serif text-3xl text-burgundy group-hover:translate-x-1 transition-transform shrink-0">→</span>
+            </button>
+        </article>
+
+        <!-- ================= VIEW 04: ASTROLOGY ================= -->
+        <article id="view-astrology" class="view-section hidden editorial-fade max-w-4xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="inline-block text-[11px] uppercase tracking-[0.25em] text-burgundy font-semibold border-b border-burgundy pb-1 mb-6">
+                    04 — ASTROLOGY • CULTURE
+                </span>
+                <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl font-medium leading-[1.08] text-ink mb-6">
+                    The New Language of Symbols: Why Gen Z Turns to Astrology &amp; Archetypes
+                </h2>
+                <p class="text-base sm:text-lg text-ink/85 leading-relaxed font-normal max-w-3xl mx-auto mb-6">
+                    Horoscopes and birth charts have left the back page of newspapers, moving to the center of everyday conversation through identity, relationships, and aesthetic references.
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] uppercase tracking-[0.18em] text-muted border-y border-hairline py-3.5">
+                    <span>By <strong class="text-ink font-medium">Okan Ürkmez</strong></span>
+                    <span class="text-burgundy">•</span>
+                    <span>Istanbul, TR</span>
+                    <span class="text-burgundy">•</span>
+                    <span>December 2026</span>
+                    <span class="text-burgundy">•</span>
+                    <span>4 MIN READ</span>
+                </div>
+            </div>
+            <div class="space-y-6 text-[16px] sm:text-[17px] leading-[1.82] text-ink/90 font-light">
+                <p class="drop-cap">Mercury retrograde has evolved from an astronomical term into a shared cultural shorthand. Across university cafés, group chats, and social feeds, young adults regularly borrow the vocabulary of charts, placements, and tarot archetypes to narrate stress, creative blocks, and romantic timing.</p>
+                <blockquote class="my-8 border-l-[3px] border-burgundy pl-6 sm:pl-8 py-4 bg-surface/50">
+                    <p class="font-serif text-2xl sm:text-3xl italic text-ink leading-snug mb-2">“It gives people a playful, low-stakes mirror to talk about how they’re feeling without sounding too clinical.”</p>
+                    <footer class="text-xs uppercase tracking-[0.18em] text-muted not-italic">— Field Reporting Note</footer>
+                </blockquote>
+                <p>Whether approached as sincere belief, aesthetic storytelling, or ironic humour, symbolic language offers a sense of pattern in a fast-moving digital culture.</p>
+            </div>
+            <button onclick="navigate('cinema')" class="no-print group mt-10 w-full text-left border border-hairline bg-surface/40 hover:border-burgundy/60 p-6 sm:p-8 flex items-center justify-between gap-6 transition-colors cursor-pointer">
+                <div>
+                    <span class="text-[10px] uppercase tracking-[0.24em] text-burgundy font-semibold block mb-1.5">Next Story • 05 — CINEMA</span>
+                    <h3 class="font-serif text-2xl sm:text-3xl text-ink group-hover:text-burgundy transition-colors">Why Is Hollywood Bringing Back Familiar Stories?</h3>
+                </div>
+                <span class="font-serif text-3xl text-burgundy group-hover:translate-x-1 transition-transform shrink-0">→</span>
+            </button>
+        </article>
+
+        <!-- ================= VIEW 05: CINEMA ================= -->
+        <article id="view-cinema" class="view-section hidden editorial-fade max-w-4xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="inline-block text-[11px] uppercase tracking-[0.25em] text-burgundy font-semibold border-b border-burgundy pb-1 mb-6">
+                    05 — CINEMA &amp; CULTURE • FEATURE REPORT
+                </span>
+                <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl font-medium leading-[1.08] text-ink mb-4">
+                    Why Is Hollywood Bringing Back Familiar Stories?
+                </h2>
+                <p class="font-serif italic text-xl sm:text-2xl text-burgundy mb-6">
+                    The Nostalgia Effect: How Sequels, Remakes and Reboots Keep Audiences Coming Back
+                </p>
+                <p class="text-base sm:text-lg text-ink/85 leading-relaxed font-normal max-w-3xl mx-auto mb-6">
+                    From familiar characters to new adaptations, established stories continue to attract audiences. Box-office figures, industry data and interviews with six viewers explore the role of nostalgia, social media and commercial demand in Hollywood’s return to familiar fictional worlds.
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] uppercase tracking-[0.18em] text-muted border-y border-hairline py-3.5">
+                    <span>By <strong class="text-ink font-medium">Okan Ürkmez</strong></span>
+                    <span class="text-burgundy">•</span>
+                    <span>Istanbul, TR</span>
+                    <span class="text-burgundy">•</span>
+                    <span>November 2026</span>
+                    <span class="text-burgundy">•</span>
+                    <span>7 MIN READ</span>
+                </div>
+                <div class="no-print mt-4 flex flex-wrap items-center justify-center gap-2.5">
+                    <button onclick="toggleStoryAudio(this, 'cinema')" class="inline-flex items-center gap-2.5 border border-hairline bg-surface/60 hover:border-burgundy px-4 py-2 text-[10px] uppercase tracking-[0.2em] text-ink transition-colors cursor-pointer">
+                        <span class="audio-icon text-burgundy">▶</span>
+                        <span class="audio-label">Listen to Briefing • ~0:30</span>
+                    </button>
+                    <div class="inline-flex items-center border border-hairline bg-paper">
+                        <button onclick="adjustFontSize(-1)" class="px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-ink hover:text-burgundy cursor-pointer border-r border-hairline">A−</button>
+                        <button onclick="adjustFontSize(1)" class="px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-ink hover:text-burgundy cursor-pointer border-r border-hairline">A+</button>
+                        <button onclick="toggleFocusMode(this)" class="focus-mode-btn px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-ink hover:text-burgundy cursor-pointer">Focus</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Image 01 -->
+            <figure class="mb-12">
+                <div class="relative bg-surface border border-hairline aspect-[16/10] w-full flex flex-col items-center justify-center overflow-hidden p-6 text-center">
+                    <img id="preview-img-cinema" src="images/8B6F9EFE-7007-4D26-95AC-B2D02A3A547F_2.PNG" alt="Harry Potter HBO Original Christmas teaser" class="absolute inset-0 w-full h-full object-cover z-10 cursor-zoom-in" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')">
+                    <div class="border border-dashed border-muted/40 w-full h-full flex flex-col items-center justify-center p-6">
+                        <span class="text-[11px] uppercase tracking-[0.22em] text-ink font-medium mb-1">Photo 01 / 06 • Harry Potter</span>
+                        <label class="no-print cursor-pointer border border-ink px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-ink hover:bg-burgundy hover:border-burgundy hover:text-paper transition-colors">
+                            <span>+ Upload Photo 01</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'preview-img-cinema')">
+                        </label>
+                    </div>
+                </div>
+                <figcaption class="mt-2.5 text-xs text-muted italic">Photo by Okan Ürkmez — HBO Original Harry Potter teaser</figcaption>
+            </figure>
+
+            <div class="space-y-6 text-[16px] sm:text-[17px] leading-[1.82] text-ink/90 font-light">
+                <p class="drop-cap">Hollywood continues to revisit familiar stories through sequels, remakes, reboots and adaptations. Established characters and fictional worlds remain a significant part of the film industry’s release calendar, attracting audiences who already have a connection with the original productions.</p>
+                <p>In 2024, nine of the ten highest-grossing worldwide film releases belonged to existing franchises, according to Variety. Industry data also indicates that established intellectual property continues to attract considerable audience demand. Interviews with six viewers explore how nostalgia, social media and expectations surrounding familiar stories influence their viewing habits.</p>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">The Comfort of a Familiar Story</h3>
+                <p>For some viewers, rewatching a film or television series is associated with emotional familiarity, personal memories and comfort.</p>
+                <p>Gözde Saka describes the <em>Harry Potter</em> films as a source of comfort, explaining that watching them makes her feel peaceful and safe. She associates returning to the films with reconnecting with the emotions she experienced when she first watched them.</p>
+                <p>Dilan Şenoğlu identifies a similar connection with <em>Gilmore Girls</em>. She relates to aspects of the characters and describes the series as calming, safe and motivating. When watching television alone, she often chooses familiar productions instead of starting something new.</p>
+                <p>Ayça Sudagezen also connects her viewing habits with childhood memories. She enjoys rewatching animated films she watched growing up, but now watches them in their original English language. This allows her to revisit familiar productions while practising the language.</p>
+                <p>These experiences demonstrate different ways in which audiences connect with older productions. For some, the appeal lies in familiar characters and settings, while others associate rewatching with childhood memories or personal routines.</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 my-8">
+                    <figure>
+                        <div class="relative bg-surface border border-hairline aspect-[4/3] w-full overflow-hidden flex items-center justify-center">
+                            <img id="preview-img-cinema-2" src="images/bd996d1d-ce05-4724-a565-607784cb8937 2_2.JPG" alt="Classic Animated DVDs" class="w-full h-full object-cover cursor-zoom-in" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')">
+                        </div>
+                        <figcaption class="mt-2 text-xs text-muted italic">Classic Animated DVDs — Photo by Okan Ürkmez</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="relative bg-surface border border-hairline aspect-[4/3] w-full overflow-hidden flex items-center justify-center">
+                            <img id="preview-img-cinema-3" src="images/IMG_5388.jpg" alt="The Devil Wears Prada 2" class="w-full h-full object-cover cursor-zoom-in" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')">
+                        </div>
+                        <figcaption class="mt-2 text-xs text-muted italic">The Devil Wears Prada 2 — Photo by Okan Ürkmez</figcaption>
+                    </figure>
+                </div>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">When Old Favourites Find a New Audience</h3>
+                <p>Social media platforms have become another way for viewers to encounter older films and television series.</p>
+                <p>Zehra Akbaba points to the role of social media in bringing older productions back into public attention. She explains that costumes, dialogue and the atmosphere of a particular period can encourage viewers to discover films they have not previously watched.</p>
+                <p>Azra Ketenci also describes discovering films through scenes shared on TikTok. Short clips and edits can introduce her to productions that she might not otherwise have considered watching.</p>
+                <p>Dilan Şenoğlu says that edits of older television shows shared by friends can influence her viewing choices. These examples illustrate how content shared online can introduce familiar productions to younger audiences and encourage renewed interest in older titles.</p>
+                <p>Ayça Sudagezen notes that although she is interested in exploring classic films, she also frequently watches new releases. Her viewing habits include both older productions and contemporary entertainment.</p>
+                <p>For Ayşegül Yılmaz, revisiting older films is also connected to cinema culture. She enjoys watching classic productions in Beyoğlu cinemas, where screenings provide an opportunity to experience films from earlier periods on the big screen.</p>
+                <p>The interviews reveal different ways audiences encounter older productions, ranging from recommendations shared by friends to short-form video content and cinema screenings.</p>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">Hollywood Knows the Power of a Familiar Title</h3>
+                <p>Established film and television properties provide studios with stories and characters that already have recognition among audiences. Sequels and adaptations can build on this existing awareness, making familiar titles an important part of the entertainment industry’s commercial landscape.</p>
+                <p>According to Variety’s analysis of the 2024 worldwide box office, nine of the ten highest-grossing releases that year were part of existing franchises. These included <em>Inside Out 2</em>, <em>Deadpool &amp; Wolverine</em>, <em>Despicable Me 4</em>, <em>Moana 2</em> and <em>Dune: Part Two</em>.</p>
+                <p>The figures demonstrate the strong box-office presence of established film properties during that year. However, box-office performance alone does not explain why audiences choose to watch sequels or how they connect with familiar stories.</p>
+                <p>Audience interviews reveal different expectations surrounding continuations. Dilan Şenoğlu describes the excitement of seeing familiar characters again as an opportunity to discover what has happened in their lives since the original story. She refers to <em>Gilmore Girls: A Year in the Life</em> as an example of a continuation that allowed her to revisit the characters and their town years later.</p>
+                <p>Azra Ketenci expresses interest in <em>The Devil Wears Prada 2</em>, particularly in the possibility of seeing how the fashion industry has changed. She also emphasises the importance of having a strong storyline rather than relying only on the return of a familiar cast. The sequel was released in cinemas on May 1, 2026.</p>
+                <p>Gözde Saka believes that a sequel should have a clear narrative purpose. She identifies <em>Harry Potter and the Prisoner of Azkaban</em> as an example of a continuation that develops the story while maintaining elements of the original fictional world.</p>
+                <p>The interviewees identify character development, continuity and the quality of the new narrative as important aspects of sequels.</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 my-8">
+                    <figure>
+                        <div class="relative bg-surface border border-hairline aspect-[4/3] w-full overflow-hidden flex items-center justify-center">
+                            <img id="preview-img-cinema-6" src="images/IMG_5388.jpg" alt="The Devil Wears Prada 2 Screening" class="w-full h-full object-cover cursor-zoom-in" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')">
+                        </div>
+                        <figcaption class="mt-2 text-xs text-muted italic">The Devil Wears Prada 2 screening — Photo by Okan Ürkmez</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="relative bg-surface border border-hairline aspect-[4/3] w-full overflow-hidden flex items-center justify-center">
+                            <img id="preview-img-cinema-4" src="images/IMG_9791.jpg" alt="Harry Potter DVD Set" class="w-full h-full object-cover cursor-zoom-in" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')">
+                        </div>
+                        <figcaption class="mt-2 text-xs text-muted italic">Harry Potter DVD collection — Photo by Okan Ürkmez</figcaption>
+                    </figure>
+                </div>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">A New Generation Enters the Wizarding World</h3>
+                <p>The new <em>Harry Potter</em> television adaptation has brought renewed attention to the relationship between original productions and new interpretations.</p>
+                <p>The upcoming series offers an opportunity to adapt the books in a television format, raising questions about casting, storytelling and the expectations of audiences familiar with the original films.</p>
+                <p>Gözde Saka says that a television format could provide more space for details from the books that were not included in the films. She also identifies the series as an opportunity for younger viewers to become familiar with the story.</p>
+                <p>Zehra Akbaba welcomes the possibility of a more detailed adaptation and views the new cast as an opportunity to reinterpret the characters. She also recognises the nostalgic connection that audiences may have with the original films.</p>
+                <p>Azra Ketenci is interested in seeing details from the books that were left out of the film adaptations. However, she expresses concern about replacing the original cast, explaining that viewers may associate the characters strongly with the actors who first portrayed them.</p>
+                <p>Dilan Şenoğlu also finds the idea of recasting familiar characters difficult. For her, seeing different actors in established roles may affect the connection audiences have developed with the original versions.</p>
+                <p>The new series is scheduled to debut in December 2026 in Turkey, according to HBO Max’s official Turkish platform information.</p>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">Are Familiar Stories Taking Over?</h3>
+                <p>The commercial performance of established franchises is one factor in the continued production of sequels and adaptations. However, the relationship between original productions and existing intellectual property is more complex than box-office figures alone suggest.</p>
+                <p>A 2025 analysis by Parrot Analytics, published by <em>TheWrap</em>, examined audience demand for films and television productions based on existing intellectual property, commonly referred to as IP. According to the analysis, more than 70% of the 100 most in-demand films in 2024 were based on existing IP.</p>
+                <p>The same analysis also reported that the share of new film and television premieres based on existing IP had declined from its peak in 2021. In addition, the demand share for original, non-IP-based films had been growing since 2020.</p>
+                <p>Gözde Saka believes that studios often return to previously successful productions because established stories may appear less risky than unfamiliar projects. Zehra Akbaba suggests that repeatedly revisiting known stories can reduce opportunities for new ideas. Ayça Sudagezen describes the return of older titles as a commercial decision, while Azra Ketenci considers the influence of rapid technological change and fast content consumption. Dilan Şenoğlu questions whether the industry is producing fewer original stories or whether audiences are more attached to the first versions.</p>
+
+                <figure class="my-8">
+                    <div class="relative bg-surface border border-hairline aspect-[16/10] w-full overflow-hidden flex items-center justify-center">
+                        <img id="preview-img-cinema-5" src="images/13715845-c4fc-4219-99df-afff76a113c1 2_2.jpg" alt="Dune Part Two" class="w-full h-full object-cover cursor-zoom-in" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')">
+                    </div>
+                    <figcaption class="mt-2 text-xs text-muted italic">Dune: Part Two — Photo by Okan Ürkmez</figcaption>
+                </figure>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">What Makes a Return Worthwhile?</h3>
+                <p>Zehra Akbaba refers to <em>Dune: Part Two</em> as an example of a continuation that expands an established fictional world and develops its story. Gözde Saka says that a remake should understand the original production while introducing a different perspective rather than simply copying it. Ayça Sudagezen emphasises the importance of acknowledging the passage of time. Dilan Şenoğlu values productions that allow audiences to reconnect with established characters while also expressing interest in original stories.</p>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">Audiences, Nostalgia and the Future of Film</h3>
+                <p>The six interviews conducted for this report document different relationships with familiar films and television productions. Industry data provides additional context: Variety’s 2024 box-office analysis documents the commercial performance of established franchises, while Parrot Analytics’ research highlights continuing audience demand for IP.</p>
+                <p>As sequels, remakes and adaptations continue to appear alongside original productions, the relationship between familiarity and new storytelling remains an important part of contemporary cinema culture.</p>
+
+                <!-- Interactive Reader Polls (Cinema Edition) -->
+                <div class="no-print my-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Poll 1 -->
+                    <div class="border border-hairline bg-surface/50 p-6" data-poll-id="cinema-pref">
+                        <p class="text-[10px] uppercase tracking-[0.24em] text-burgundy font-semibold mb-2">Reader Poll 01 / 02</p>
+                        <h4 class="font-serif text-2xl text-ink leading-snug mb-4">When you go to the cinema, what do you prefer?</h4>
+                        <div class="space-y-2.5 poll-options">
+                            <button onclick="votePoll('cinema-pref', 0)" class="poll-btn w-full text-left border border-hairline bg-paper hover:border-burgundy px-4 py-3 text-sm text-ink transition-colors cursor-pointer relative overflow-hidden">
+                                <span class="poll-bar absolute inset-y-0 left-0 bg-burgundy/10 transition-all duration-500" style="width: 0%;"></span>
+                                <span class="relative flex items-center justify-between gap-2"><span>Sequels &amp; familiar franchises</span><span class="poll-pct text-xs font-mono text-burgundy"></span></span>
+                            </button>
+                            <button onclick="votePoll('cinema-pref', 1)" class="poll-btn w-full text-left border border-hairline bg-paper hover:border-burgundy px-4 py-3 text-sm text-ink transition-colors cursor-pointer relative overflow-hidden">
+                                <span class="poll-bar absolute inset-y-0 left-0 bg-burgundy/10 transition-all duration-500" style="width: 0%;"></span>
+                                <span class="relative flex items-center justify-between gap-2"><span>Original, brand-new stories</span><span class="poll-pct text-xs font-mono text-burgundy"></span></span>
+                            </button>
+                            <button onclick="votePoll('cinema-pref', 2)" class="poll-btn w-full text-left border border-hairline bg-paper hover:border-burgundy px-4 py-3 text-sm text-ink transition-colors cursor-pointer relative overflow-hidden">
+                                <span class="poll-bar absolute inset-y-0 left-0 bg-burgundy/10 transition-all duration-500" style="width: 0%;"></span>
+                                <span class="relative flex items-center justify-between gap-2"><span>Depends on the story &amp; reviews</span><span class="poll-pct text-xs font-mono text-burgundy"></span></span>
+                            </button>
+                        </div>
+                        <p class="poll-meta mt-3 text-[10px] uppercase tracking-[0.18em] text-muted">Click an option to vote</p>
+                    </div>
+
+                    <!-- Poll 2 -->
+                    <div class="border border-hairline bg-surface/50 p-6" data-poll-id="cinema-hp">
+                        <p class="text-[10px] uppercase tracking-[0.24em] text-burgundy font-semibold mb-2">Reader Poll 02 / 02</p>
+                        <h4 class="font-serif text-2xl text-ink leading-snug mb-4">Are you excited for the new HBO <em>Harry Potter</em> series?</h4>
+                        <div class="space-y-2.5 poll-options">
+                            <button onclick="votePoll('cinema-hp', 0)" class="poll-btn w-full text-left border border-hairline bg-paper hover:border-burgundy px-4 py-3 text-sm text-ink transition-colors cursor-pointer relative overflow-hidden">
+                                <span class="poll-bar absolute inset-y-0 left-0 bg-burgundy/10 transition-all duration-500" style="width: 0%;"></span>
+                                <span class="relative flex items-center justify-between gap-2"><span>Yes — more details from the books</span><span class="poll-pct text-xs font-mono text-burgundy"></span></span>
+                            </button>
+                            <button onclick="votePoll('cinema-hp', 1)" class="poll-btn w-full text-left border border-hairline bg-paper hover:border-burgundy px-4 py-3 text-sm text-ink transition-colors cursor-pointer relative overflow-hidden">
+                                <span class="poll-bar absolute inset-y-0 left-0 bg-burgundy/10 transition-all duration-500" style="width: 0%;"></span>
+                                <span class="relative flex items-center justify-between gap-2"><span>Unsure — hard to replace the original cast</span><span class="poll-pct text-xs font-mono text-burgundy"></span></span>
+                            </button>
+                            <button onclick="votePoll('cinema-hp', 2)" class="poll-btn w-full text-left border border-hairline bg-paper hover:border-burgundy px-4 py-3 text-sm text-ink transition-colors cursor-pointer relative overflow-hidden">
+                                <span class="poll-bar absolute inset-y-0 left-0 bg-burgundy/10 transition-all duration-500" style="width: 0%;"></span>
+                                <span class="relative flex items-center justify-between gap-2"><span>No — original films are enough</span><span class="poll-pct text-xs font-mono text-burgundy"></span></span>
+                            </button>
+                        </div>
+                        <p class="poll-meta mt-3 text-[10px] uppercase tracking-[0.18em] text-muted">Click an option to vote</p>
+                    </div>
+                </div>
+
+                <!-- Mood / Soundtrack -->
+                <div class="no-print mt-8 border border-hairline bg-surface/40 p-5 sm:p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <p class="text-[10px] uppercase tracking-[0.24em] text-burgundy font-semibold">Mood / Soundtrack — Cinema Edition</p>
+                        <span class="text-[10px] uppercase tracking-[0.16em] text-muted">audio/hedwig.mp3 • dune.mp3 • vogue.mp3</span>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="border border-hairline bg-paper p-3.5">
+                            <p class="text-xs font-medium text-ink mb-2">Hedwig’s Theme — John Williams</p>
+                            <audio id="audio-hedwig" controls preload="metadata" class="w-full h-9"><source src="audio/hedwig.mp3" type="audio/mpeg"></audio>
+                        </div>
+                        <div class="border border-hairline bg-paper p-3.5">
+                            <p class="text-xs font-medium text-ink mb-2">Paul’s Dream — Hans Zimmer</p>
+                            <audio id="audio-dune" controls preload="metadata" class="w-full h-9"><source src="audio/dune.mp3" type="audio/mpeg"></audio>
+                        </div>
+                        <div class="border border-hairline bg-paper p-3.5">
+                            <p class="text-xs font-medium text-ink mb-2">Vogue — Madonna</p>
+                            <audio id="audio-vogue" controls preload="metadata" class="w-full h-9"><source src="audio/vogue.mp3" type="audio/mpeg"></audio>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="no-print mt-12 pt-6 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-3">
+                    <button onclick="toggleSaveArticle(this, 'cinema')" data-save-id="cinema" class="save-article-btn inline-flex items-center gap-2 border border-hairline bg-paper px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-ink hover:border-burgundy transition-colors cursor-pointer"><span class="save-icon">＋</span><span class="save-label">Save for Later</span></button>
+                    <button onclick="copyArticleLink('cinema')" class="inline-flex items-center gap-2 border border-hairline bg-paper px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-ink hover:border-ink transition-colors cursor-pointer"><span>Copy Link</span></button>
+                    <button onclick="window.print()" class="inline-flex items-center gap-2 border border-ink bg-ink px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-paper hover:bg-burgundy hover:border-burgundy transition-colors cursor-pointer"><span>Print / Word Format</span></button>
+                </div>
+                <span class="text-[11px] uppercase tracking-[0.18em] text-muted">ÉLAN® • Report 05/05</span>
+            </div>
+        </article>
+
+        <!-- ================= VIEW 03B: ÉLAN READS ================= -->
+        <section id="view-reads" class="view-section hidden editorial-fade max-w-5xl mx-auto">
+            <div class="border-b-2 border-ink pb-8 mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <p class="text-[10px] uppercase tracking-[0.3em] text-burgundy font-semibold mb-2">03B — Pop Culture • Curated Reading Room</p>
+                    <h2 class="font-display text-5xl sm:text-6xl font-medium text-ink leading-none">ÉLAN <span class="italic font-serif font-normal text-burgundy">READS</span></h2>
+                </div>
+                <button onclick="navigate('digital')" class="text-[11px] uppercase tracking-[0.2em] text-ink hover:text-burgundy cursor-pointer">← Back to Pop Culture</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+                <div class="border border-hairline bg-surface/40 p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-[0.24em] text-burgundy font-semibold block mb-2">01 • Reading Note</span>
+                        <h3 class="font-serif text-2xl text-ink mb-3">Why Short-Form Media Changes How We Remember Films</h3>
+                        <p class="text-sm text-muted leading-relaxed font-light">From TikTok edits to algorithmic discovery, a quick editorial note on how 30-second clips keep older cinema alive.</p>
+                    </div>
+                    <button onclick="navigate('cinema')" class="mt-6 text-left text-[10px] uppercase tracking-[0.2em] text-burgundy font-semibold hover:text-ink cursor-pointer">Read Full Feature →</button>
+                </div>
+                <div class="border border-hairline bg-surface/40 p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-[0.24em] text-burgundy font-semibold block mb-2">02 • Culture Digest</span>
+                        <h3 class="font-serif text-2xl text-ink mb-3">Music, Identity &amp; Digital Visibility</h3>
+                        <p class="text-sm text-muted leading-relaxed font-light">Notes from our conversation with DJ Hakan Ürkmez on balancing online presence with live stage craft.</p>
+                    </div>
+                    <button onclick="navigate('digital')" class="mt-6 text-left text-[10px] uppercase tracking-[0.2em] text-burgundy font-semibold hover:text-ink cursor-pointer">Read DJ Interview →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= VIEW 06: VISUAL ARCHIVE ================= -->
+        <section id="view-archive" class="view-section hidden editorial-fade">
+            <div class="border-b-2 border-ink pb-8 mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <p class="text-[10px] uppercase tracking-[0.3em] text-burgundy font-semibold mb-2">Contact Sheet • Original Photography</p>
+                    <h2 class="font-display text-5xl sm:text-6xl font-medium text-ink leading-none">Visual <span class="italic font-serif font-normal text-burgundy">Archive</span></h2>
+                </div>
+                <button onclick="navigate('home')" class="text-[11px] uppercase tracking-[0.2em] text-ink hover:text-burgundy cursor-pointer">← Back to Cover</button>
+            </div>
+            <div id="archiveGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12"></div>
+        </section>
+    </main>
+
+    <!-- Floating TOC Dots -->
+    <aside id="floatingToc" class="no-print hidden fixed right-5 top-1/2 -translate-y-1/2 z-30 flex flex-col items-end gap-3"></aside>
+
+    <!-- Footer -->
+    <footer class="no-print border-t border-ink/15 bg-paper mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+            <div class="md:col-span-5">
+                <span class="font-display text-3xl font-semibold tracking-tight text-ink">ÉLAN<span class="text-burgundy text-sm align-top">®</span></span>
+                <p class="mt-3 text-xs text-muted leading-relaxed max-w-sm">An independent digital journalism publication exploring fashion labour, pop culture, symbolic trends, and contemporary cinema from Istanbul. Curated by <strong>Okan Ürkmez</strong>.</p>
+            </div>
+            <div class="md:col-span-4 text-[11px] uppercase tracking-[0.2em] text-muted space-y-2">
+                <p class="text-ink font-semibold mb-3">Sections</p>
+                <button onclick="navigate('fashion')" class="block hover:text-burgundy cursor-pointer">02 — Fashion</button>
+                <button onclick="navigate('digital')" class="block hover:text-burgundy cursor-pointer">03 — Pop Culture</button>
+                <button onclick="navigate('astrology')" class="block hover:text-burgundy cursor-pointer">04 — Astrology</button>
+                <button onclick="navigate('cinema')" class="block hover:text-burgundy cursor-pointer">05 — Cinema</button>
+            </div>
+            <div class="md:col-span-3 text-[11px] uppercase tracking-[0.2em] text-muted space-y-2">
+                <p class="text-ink font-semibold mb-3">Colophon</p>
+                <p>Istanbul, Türkiye</p>
+                <button onclick="navigate('archive')" class="block text-ink hover:text-burgundy cursor-pointer">Visual Archive</button>
+                <button onclick="openSavedDrawer()" class="block text-ink hover:text-burgundy cursor-pointer">Saved Articles</button>
+                <button onclick="openPitchModal()" class="block text-ink hover:text-burgundy font-semibold cursor-pointer pt-1">Pitch a Story / Contact</button>
+                <button onclick="scrollToTop()" class="mt-2 inline-block text-burgundy font-semibold hover:text-ink cursor-pointer">Back to Top ↑</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Saved Drawer, Quote Modal, Pitch Modal, Search Overlay, Lightbox, Toast -->
+    <div id="savedDrawer" onclick="if(event.target.id==='savedDrawer') closeSavedDrawer()" class="no-print hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-sm flex justify-end">
+        <aside class="w-96 max-w-[92vw] h-full bg-paper border-l border-ink/15 p-6 sm:p-8 flex flex-col shadow-2xl overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-hairline pb-4 mb-6">
+                <div><p class="text-[10px] uppercase tracking-[0.24em] text-burgundy font-semibold">Personal Desk</p><h3 class="font-serif text-2xl text-ink">Saved Articles</h3></div>
+                <button onclick="closeSavedDrawer()" class="text-xs uppercase tracking-[0.2em] text-muted hover:text-ink cursor-pointer">Close ×</button>
+            </div>
+            <div id="savedDrawerList" class="space-y-4 flex-grow"></div>
+        </aside>
+    </div>
+
+    <div id="quoteModal" onclick="if(event.target.id==='quoteModal') closeQuoteModal()" class="no-print hidden fixed inset-0 z-50 bg-ink/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-burgundy text-paper border border-white/20 shadow-2xl p-8 sm:p-10 relative">
+            <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.24em] text-paper/80 mb-8"><span>ÉLAN® • Pull Quote</span><button onclick="closeQuoteModal()" class="hover:text-white cursor-pointer">Close ×</button></div>
+            <p id="quoteModalText" class="font-serif italic text-2xl sm:text-3xl leading-snug mb-6"></p>
+            <p id="quoteModalAuthor" class="text-[11px] uppercase tracking-[0.2em] text-paper/80 border-t border-white/20 pt-4 mb-6"></p>
+            <button onclick="copyQuoteCardText()" class="w-full border border-paper bg-paper text-ink hover:bg-ink hover:text-paper hover:border-ink py-2.5 text-[10px] uppercase tracking-[0.22em] transition-colors cursor-pointer">Copy Quote Text</button>
+        </div>
+    </div>
+
+    <div id="pitchModal" onclick="if(event.target.id==='pitchModal') closePitchModal()" class="no-print hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-lg bg-paper border border-ink/20 shadow-2xl p-6 sm:p-8">
+            <div class="flex items-center justify-between border-b border-hairline pb-4 mb-5">
+                <div><p class="text-[10px] uppercase tracking-[0.24em] text-burgundy font-semibold">ÉLAN® Editorial Desk</p><h3 class="font-serif text-3xl text-ink">Pitch a Story / Contact</h3></div>
+                <button onclick="closePitchModal()" class="text-xs uppercase tracking-[0.2em] text-muted hover:text-ink cursor-pointer">Close ×</button>
+            </div>
+            <form onsubmit="submitPitchForm(event)" class="space-y-4">
+                <input type="text" required placeholder="Your Name" class="w-full bg-surface/50 border border-hairline focus:border-burgundy px-3.5 py-2.5 text-sm text-ink focus:outline-none">
+                <input type="email" required placeholder="you@example.com" class="w-full bg-surface/50 border border-hairline focus:border-burgundy px-3.5 py-2.5 text-sm text-ink focus:outline-none">
+                <textarea rows="3" required placeholder="Share a story idea or feedback..." class="w-full bg-surface/50 border border-hairline focus:border-burgundy px-3.5 py-2.5 text-sm text-ink focus:outline-none resize-none"></textarea>
+                <button type="submit" class="w-full border border-ink bg-ink text-paper hover:bg-burgundy hover:border-burgundy py-3 text-[11px] uppercase tracking-[0.22em] transition-colors cursor-pointer">Send Pitch →</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="searchOverlay" onclick="if(event.target.id==='searchOverlay') closeSearch()" class="no-print hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-sm flex items-start justify-center pt-16 sm:pt-24 px-4">
+        <div class="w-full max-w-3xl bg-paper border border-ink/20 shadow-2xl overflow-hidden">
+            <div class="flex items-center border-b border-hairline px-5 sm:px-7 py-4 gap-3">
+                <input id="searchInput" oninput="renderSearchResults()" type="text" placeholder="Search stories..." class="w-full bg-transparent font-serif text-2xl text-ink focus:outline-none">
+                <button onclick="closeSearch()" class="text-xs uppercase tracking-[0.18em] border border-hairline px-2.5 py-1 text-muted hover:text-ink cursor-pointer">ESC</button>
+            </div>
+            <div id="searchResults" class="max-h-[55vh] overflow-y-auto divide-y divide-hairline"></div>
+        </div>
+    </div>
+
+    <div id="imageLightbox" onclick="closeLightbox()" class="no-print hidden fixed inset-0 z-50 bg-ink/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 cursor-zoom-out">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-paper/80 hover:text-paper text-xs uppercase tracking-[0.22em] border border-white/25 px-3 py-1.5 cursor-pointer">Close ×</button>
+        <img id="lightboxImg" src="" alt="Editorial Photo Preview" class="max-w-full max-h-[85vh] object-contain shadow-2xl border border-white/15">
+    </div>
+
+    <div id="toast" class="no-print fixed bottom-6 right-6 z-50 bg-ink text-paper px-5 py-3 text-[11px] uppercase tracking-[0.18em] shadow-xl opacity-0 translate-y-3 pointer-events-none"></div>
+
+    <script>
+        const navLabels = { home: '01 — HOME', fashion: '02 — FASHION', digital: '03 — POP CULTURE', reads: 'ÉLAN READS', astrology: '04 — ASTROLOGY', cinema: '05 — CINEMA', archive: 'VISUAL ARCHIVE' };
+        const articleMetaMap = {
+            fashion: { section: '02 — FASHION', title: 'Behind the Runway: The Reality of Young Models' },
+            digital: { section: '03 — POP CULTURE', title: 'Behind the Decks: A DJ’s First Year (Hakan Ürkmez)' },
+            reads: { section: '03B — ÉLAN READS', title: 'ÉLAN READS — Curated Reading Room' },
+            astrology: { section: '04 — ASTROLOGY', title: 'The New Language of Symbols: Gen Z & Astrology' },
+            cinema: { section: '05 — CINEMA', title: 'Why Is Hollywood Bringing Back Familiar Stories?' }
+        };
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            if (!t) return;
+            t.textContent = msg;
+            t.classList.remove('opacity-0', 'translate-y-3');
+            t.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { t.classList.remove('opacity-100', 'translate-y-0'); t.classList.add('opacity-0', 'translate-y-3'); }, 2600);
+        }
+
+        function navigate(sectionId) {
+            document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById(`view-${sectionId}`);
+            if (target) { target.classList.remove('hidden'); }
+            else { showToast(`${navLabels[sectionId] || sectionId.toUpperCase()} view is coming soon`); document.getElementById('view-home').classList.remove('hidden'); }
+            document.querySelectorAll('.nav-link').forEach(link => {
+                const isActive = link.getAttribute('data-nav') === sectionId;
+                link.classList.toggle('active', isActive);
+                link.classList.toggle('text-burgundy', isActive);
+                link.classList.toggle('text-ink', !isActive);
+            });
+            if (sectionId === 'archive') renderVisualArchive();
+            buildFloatingToc(sectionId);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() { const d = document.getElementById('mobileDrawer'); if (d) d.classList.toggle('hidden'); }
+        function togglePopDropdown(e) { e.stopPropagation(); document.getElementById('popDropdownGroup')?.classList.toggle('open'); }
+        function closePopDropdown() { document.getElementById('popDropdownGroup')?.classList.remove('open'); }
+        document.addEventListener('click', (e) => { if (!e.target.closest('#popDropdownGroup')) closePopDropdown(); });
+        function toggleTheme() { const isNoir = document.documentElement.classList.toggle('noir'); const l = document.getElementById('themeToggleLabel'); if (l) l.textContent = isNoir ? 'Paper' : 'Noir'; showToast(isNoir ? 'Editorial Noir mode enabled' : 'Paper reading mode enabled'); }
+        function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        function updateIstanbulClock() { const el = document.getElementById('istanbulClock'); if (!el) return; el.textContent = `ISTANBUL ${new Date().toLocaleTimeString('en-GB', { timeZone: 'Europe/Istanbul', hour12: false })}`; }
+
+        function handleImageUpload(event, imgId) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => { const img = document.getElementById(imgId); if (img) { img.src = e.target.result; img.classList.remove('hidden'); showToast('Photo updated'); } };
+            reader.readAsDataURL(file);
+        }
+
+        function handleVideoUpload(event, videoId) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const video = document.getElementById(videoId);
+            if (!video) return;
+            const url = URL.createObjectURL(file);
+            video.src = url;
+            video.load();
+            showToast('Video loaded for preview');
+        }
+
+        function openLightbox(src) { const lb = document.getElementById('imageLightbox'); const img = document.getElementById('lightboxImg'); if (lb && img && src) { img.src = src; lb.classList.remove('hidden'); } }
+        function closeLightbox() { const lb = document.getElementById('imageLightbox'); if (lb) lb.classList.add('hidden'); }
+        function copyArticleLink(id) { navigator.clipboard?.writeText(`${window.location.href.split('#')[0]}#${id}`); showToast('Article link copied'); }
+
+        function pickFemaleNewsVoice() {
+            const voices = window.speechSynthesis.getVoices() || [];
+            const enVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+            const preferredNames = [
+                'google uk english female',
+                'google us english',
+                'microsoft aria',
+                'microsoft jenny',
+                'microsoft sonia',
+                'microsoft libby',
+                'microsoft zira',
+                'samantha',
+                'karen',
+                'moira',
+                'tessa',
+                'victoria',
+                'serena',
+                'ava',
+                'allison',
+                'susan',
+                'female'
+            ];
+            for (const name of preferredNames) {
+                const match = enVoices.find(v => v.name.toLowerCase().includes(name));
+                if (match) return match;
+            }
+            return enVoices[0] || voices[0] || null;
+        }
+
+        function toggleStoryAudio(btn, storyId) {
+            if (!('speechSynthesis' in window)) return showToast('Audio briefing not supported');
+            const icon = btn.querySelector('.audio-icon'), label = btn.querySelector('.audio-label');
+            if (window.speechSynthesis.speaking) {
+                window.speechSynthesis.cancel();
+                icon.textContent = '▶';
+                label.textContent = 'Listen to Briefing • ~0:30';
+                return;
+            }
+            const view = document.getElementById(`view-${storyId}`);
+            const headline = view.querySelector('h2')?.textContent?.trim() || '';
+            const firstParagraph = view.querySelector('.drop-cap')?.textContent?.trim() || view.querySelector('p')?.textContent?.trim() || '';
+            const utter = new SpeechSynthesisUtterance(`${headline}. ${firstParagraph}`);
+            const voice = pickFemaleNewsVoice();
+            if (voice) {
+                utter.voice = voice;
+                utter.lang = voice.lang;
+            } else {
+                utter.lang = 'en-GB';
+            }
+            utter.rate = 0.94;
+            utter.pitch = 1.03;
+            utter.onend = () => {
+                icon.textContent = '▶';
+                label.textContent = 'Listen to Briefing • ~0:30';
+            };
+            utter.onerror = () => {
+                icon.textContent = '▶';
+                label.textContent = 'Listen to Briefing • ~0:30';
+            };
+            icon.textContent = '■';
+            label.textContent = 'Stop Briefing';
+            window.speechSynthesis.speak(utter);
+        }
+
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.getVoices();
+            window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+        }
+
+        let currentArticleFontSize = 17;
+        function adjustFontSize(delta) { currentArticleFontSize = Math.min(22, Math.max(14, currentArticleFontSize + delta)); document.querySelectorAll('article .space-y-6').forEach(el => el.style.fontSize = `${currentArticleFontSize}px`); showToast(`Text size: ${currentArticleFontSize}px`); }
+        function toggleFocusMode() { const isFocus = document.body.classList.toggle('focus-mode'); document.querySelectorAll('.focus-mode-btn').forEach(b => b.textContent = isFocus ? 'Exit Focus' : 'Focus'); showToast(isFocus ? 'Focus Mode enabled' : 'Focus Mode disabled'); }
+
+        function openSearch() { const o = document.getElementById('searchOverlay'); if (o) { o.classList.remove('hidden'); renderSearchResults(); } }
+        function closeSearch() { const o = document.getElementById('searchOverlay'); if (o) o.classList.add('hidden'); }
+        function renderSearchResults() {
+            const c = document.getElementById('searchResults'), q = (document.getElementById('searchInput')?.value || '').toLowerCase();
+            if (!c) return;
+            const entries = Object.entries(articleMetaMap).filter(([, m]) => !q || m.title.toLowerCase().includes(q) || m.section.toLowerCase().includes(q));
+            c.innerHTML = entries.map(([id, m]) => `<button onclick="closeSearch(); navigate('${id}')" class="w-full text-left px-6 py-4 hover:bg-surface/60 cursor-pointer block"><span class="text-[10px] uppercase tracking-[0.2em] text-burgundy font-semibold block mb-1">${m.section}</span><span class="font-serif text-xl text-ink">${m.title}</span></button>`).join('');
+        }
+
+        const savedArticles = new Set(JSON.parse(localStorage.getItem('elan_saved_articles') || '[]'));
+        function syncSavedArticleUI() {
+            const b = document.getElementById('savedArticlesBadge'); if (b) b.textContent = savedArticles.size;
+            document.querySelectorAll('.save-article-btn').forEach(btn => {
+                const isSaved = savedArticles.has(btn.getAttribute('data-save-id'));
+                btn.querySelector('.save-icon').textContent = isSaved ? '✓' : '＋';
+                btn.querySelector('.save-label').textContent = isSaved ? 'Saved' : 'Save for Later';
+            });
+        }
+        function toggleSaveArticle(btn, id) { savedArticles.has(id) ? savedArticles.delete(id) : savedArticles.add(id); localStorage.setItem('elan_saved_articles', JSON.stringify([...savedArticles])); syncSavedArticleUI(); showToast(savedArticles.has(id) ? 'Saved for later reading' : 'Removed from Saved Articles'); }
+        function openSavedDrawer() {
+            const d = document.getElementById('savedDrawer'), l = document.getElementById('savedDrawerList');
+            if (!d || !l) return;
+            l.innerHTML = savedArticles.size === 0 ? `<p class="text-sm text-muted italic">No articles saved yet.</p>` : [...savedArticles].map(id => { const m = articleMetaMap[id]; return m ? `<button onclick="closeSavedDrawer(); navigate('${id}')" class="w-full text-left border border-hairline bg-surface/40 hover:border-burgundy p-4 cursor-pointer block"><span class="text-[10px] uppercase tracking-[0.2em] text-burgundy font-semibold block mb-1">${m.section}</span><span class="font-serif text-lg text-ink">${m.title}</span></button>` : ''; }).join('');
+            d.classList.remove('hidden');
+        }
+        function closeSavedDrawer() { document.getElementById('savedDrawer')?.classList.add('hidden'); }
+
+        function openQuoteModal(text, author) { document.getElementById('quoteModalText').textContent = text; document.getElementById('quoteModalAuthor').textContent = author || '— ÉLAN®'; document.getElementById('quoteModal').classList.remove('hidden'); }
+        function closeQuoteModal() { document.getElementById('quoteModal')?.classList.add('hidden'); }
+        function copyQuoteCardText() { navigator.clipboard?.writeText(`${document.getElementById('quoteModalText').textContent} ${document.getElementById('quoteModalAuthor').textContent}`); showToast('Quote copied'); closeQuoteModal(); }
+        document.addEventListener('click', (e) => { const bq = e.target.closest('article blockquote'); if (bq) { const p = bq.querySelector('p'), f = bq.querySelector('footer'); if (p) openQuoteModal(p.textContent.trim(), f ? f.textContent.trim() : ''); } });
+
+        function openPitchModal() { document.getElementById('pitchModal')?.classList.remove('hidden'); }
+        function closePitchModal() { document.getElementById('pitchModal')?.classList.add('hidden'); }
+        function submitPitchForm(e) { e.preventDefault(); e.target.reset(); closePitchModal(); showToast('Pitch sent to ÉLAN® Editorial Desk!'); }
+
+        // Interactive Reader Polls
+        const pollDefaults = {
+            'cinema-pref': [18, 24, 31],
+            'cinema-hp': [27, 34, 15]
+        };
+        function getPollState(pollId) {
+            try {
+                const saved = JSON.parse(localStorage.getItem('elan_polls') || '{}');
+                return saved[pollId] || { counts: [...(pollDefaults[pollId] || [1, 1, 1])], voted: null };
+            } catch {
+                return { counts: [...(pollDefaults[pollId] || [1, 1, 1])], voted: null };
+            }
+        }
+        function renderPoll(pollId) {
+            const box = document.querySelector(`[data-poll-id="${pollId}"]`);
+            if (!box) return;
+            const state = getPollState(pollId);
+            const total = state.counts.reduce((a, b) => a + b, 0);
+            const buttons = box.querySelectorAll('.poll-btn');
+            buttons.forEach((btn, idx) => {
+                const pct = total > 0 ? Math.round((state.counts[idx] / total) * 100) : 0;
+                const bar = btn.querySelector('.poll-bar');
+                const pctEl = btn.querySelector('.poll-pct');
+                if (state.voted !== null) {
+                    if (bar) bar.style.width = `${pct}%`;
+                    if (pctEl) pctEl.textContent = `${pct}%`;
+                    btn.classList.toggle('border-burgundy', state.voted === idx);
+                } else {
+                    if (bar) bar.style.width = '0%';
+                    if (pctEl) pctEl.textContent = '';
+                    btn.classList.remove('border-burgundy');
+                }
+            });
+            const meta = box.querySelector('.poll-meta');
+            if (meta) {
+                meta.textContent = state.voted !== null ? `Thank you for voting • ${total} total responses` : 'Click an option to vote';
+            }
+        }
+        function votePoll(pollId, optionIdx) {
+            const saved = JSON.parse(localStorage.getItem('elan_polls') || '{}');
+            const state = getPollState(pollId);
+            if (state.voted === optionIdx) return;
+            if (state.voted !== null && state.counts[state.voted] > 0) state.counts[state.voted]--;
+            state.counts[optionIdx] = (state.counts[optionIdx] || 0) + 1;
+            state.voted = optionIdx;
+            saved[pollId] = state;
+            localStorage.setItem('elan_polls', JSON.stringify(saved));
+            renderPoll(pollId);
+            showToast('Your vote has been recorded');
+        }
+        function renderAllPolls() {
+            Object.keys(pollDefaults).forEach(renderPoll);
+        }
+
+        function buildFloatingToc(sectionId) {
+            const toc = document.getElementById('floatingToc'); if (!toc) return;
+            const view = document.getElementById(`view-${sectionId}`);
+            if (!view || view.tagName !== 'ARTICLE') { toc.classList.add('hidden'); return; }
+            const headings = [...view.querySelectorAll('h3')];
+            if (headings.length < 2) { toc.classList.add('hidden'); return; }
+            toc.innerHTML = headings.map((h, i) => `<button onclick="document.querySelectorAll('#view-${sectionId} h3')[${i}].scrollIntoView({behavior:'smooth', block:'start'})" class="group flex items-center gap-2 cursor-pointer"><span class="hidden lg:inline-block opacity-0 group-hover:opacity-100 transition-opacity bg-ink text-paper text-[9px] uppercase tracking-[0.14em] px-2 py-0.5 whitespace-nowrap">${h.textContent.trim().slice(0,26)}</span><span class="w-2 h-2 rounded-full bg-ink/25 group-hover:bg-burgundy"></span></button>`).join('');
+            toc.classList.remove('hidden');
+        }
+
+        function renderVisualArchive() {
+            const grid = document.getElementById('archiveGrid'); if (!grid) return;
+            const slots = [
+                { id: 'preview-img-fashion', label: '02 — Fashion (01/05)', caption: 'Ayşegül Yılmaz Portrait' },
+                { id: 'preview-img-fashion-2', label: '02 — Fashion (02/05)', caption: 'Ayşegül Yılmaz Editorial' },
+                { id: 'preview-img-fashion-3', label: '02 — Fashion (03/05)', caption: 'Bilgi Runway Lookbook' },
+                { id: 'preview-img-fashion-4', label: '02 — Fashion (04/05)', caption: 'Santralistanbul Shoot' },
+                { id: 'preview-img-fashion-5', label: '02 — Fashion (05/05)', caption: 'Backstage at Santralistanbul' },
+                { id: 'preview-img-dj-1', label: '03 — Pop Culture (01/04)', caption: 'Hakan Ürkmez Live' },
+                { id: 'preview-img-dj-2', label: '03 — Pop Culture (02/04)', caption: 'Hakan Ürkmez Editorial' },
+                { id: 'preview-img-dj-3', label: '03 — Pop Culture (03/04)', caption: 'Hakan Ürkmez Studio' },
+                { id: 'preview-img-dj-4', label: '03 — Pop Culture (04/04)', caption: 'Hakan Ürkmez BTS' },
+                { id: 'preview-img-cinema', label: '05 — Cinema (01/06)', caption: 'Harry Potter HBO Original' },
+                { id: 'preview-img-cinema-2', label: '05 — Cinema (02/06)', caption: 'Classic Animated DVDs' },
+                { id: 'preview-img-cinema-3', label: '05 — Cinema (03/06)', caption: 'The Devil Wears Prada 2' },
+                { id: 'preview-img-cinema-6', label: '05 — Cinema (04/06)', caption: 'The Devil Wears Prada 2 Screening' },
+                { id: 'preview-img-cinema-4', label: '05 — Cinema (05/06)', caption: 'Harry Potter DVD Set' },
+                { id: 'preview-img-cinema-5', label: '05 — Cinema (06/06)', caption: 'Dune: Part Two' }
+            ];
+            grid.innerHTML = slots.map(s => {
+                const el = document.getElementById(s.id), src = (el && el.src && !el.classList.contains('hidden')) ? el.src : '';
+                return `<figure class="border border-hairline bg-paper p-3"><div class="bg-surface aspect-[4/3] w-full overflow-hidden flex items-center justify-center">${src ? `<img src="${src}" alt="${s.caption}" onclick="openLightbox(this.src)" class="w-full h-full object-cover cursor-zoom-in">` : `<span class="text-[10px] uppercase tracking-[0.18em] text-muted">No photo loaded</span>`}</div><figcaption class="pt-3 flex items-center justify-between gap-2"><span class="text-[10px] uppercase tracking-[0.18em] text-burgundy font-semibold">${s.label}</span><span class="text-[11px] text-muted truncate">${s.caption}</span></figcaption></figure>`;
+            }).join('');
+        }
+
+        window.addEventListener('scroll', () => {
+            const bar = document.getElementById('readingProgress'), badge = document.getElementById('readTimeLeft');
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+            if (bar) bar.style.width = `${pct}%`;
+            if (badge) {
+                const activeArticle = document.querySelector('article.view-section:not(.hidden)');
+                if (activeArticle && pct > 5 && pct < 98) { badge.textContent = `${Math.max(1, Math.ceil(((100 - pct) / 100) * 6))} min left`; badge.classList.remove('hidden'); }
+                else badge.classList.add('hidden');
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            syncSavedArticleUI();
+            renderAllPolls();
+            updateIstanbulClock();
+            setInterval(updateIstanbulClock, 1000);
+        });
+    </script>
+</body>
+</html>
