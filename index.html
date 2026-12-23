@@ -93,6 +93,19 @@
             .drop-cap::first-letter { color: #000000 !important; }
         }
     </style>
+<style>
+    /* ÉLAN bookish details */
+    .elan-book-stamp{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid rgba(122,28,46,.28);border-radius:50%;color:#7a1c2e;background:linear-gradient(145deg,#fffaf4,#eadfd5);box-shadow:inset 0 0 0 3px rgba(122,28,46,.05),0 5px 14px rgba(45,24,22,.07);flex:none}
+    .elan-book-card{position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+    .elan-book-card:after{content:"";position:absolute;top:0;right:0;width:0;height:0;border-style:solid;border-width:0 28px 28px 0;border-color:transparent #7a1c2e transparent transparent;opacity:.72;transition:border-width .25s ease}
+    .elan-book-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(45,24,22,.08)}
+    .elan-book-cover{position:relative;width:94px;height:126px;flex:none;border:1px solid rgba(122,28,46,.25);background:linear-gradient(145deg,#4a1725,#1b1115);box-shadow:5px 7px 0 #d8c8bc,8px 10px 18px rgba(40,20,20,.18);display:flex;align-items:center;justify-content:center;color:#f8f2eb}
+    .elan-book-cover:before{content:"";position:absolute;left:9px;top:0;bottom:0;width:1px;background:rgba(255,255,255,.25)}
+    .elan-book-cover:after{content:"";position:absolute;inset:8px;border:1px solid rgba(230,204,187,.32);pointer-events:none}
+    .elan-book-icon{width:27px;height:27px;display:block}
+    .elan-reading-note{font-family:Georgia,serif;font-style:italic;color:#8a5c61}
+    @media(prefers-reduced-motion:reduce){.elan-book-card{transition:none}.elan-book-card:hover{transform:none}}
+</style>
 </head>
 <body class="bg-paper text-ink min-h-screen flex flex-col">
 
@@ -110,6 +123,7 @@
                 <span class="mx-6">02 FASHION</span><span class="text-burgundy">•</span>
                 <span class="mx-6">03 POP CULTURE</span><span class="text-burgundy">•</span>
                 <span class="mx-6">ÉLAN READS</span><span class="text-burgundy">•</span>
+                <span class="mx-6">ÉLAN SELECTS</span><span class="text-burgundy">•</span>
                 <span class="mx-6">04 ASTROLOGY</span><span class="text-burgundy">•</span>
                 <span class="mx-6">05 CINEMA</span><span class="text-burgundy">•</span>
                 <span class="mx-6">LATEST ISSUE • ISTANBUL, TR</span><span class="text-burgundy">•</span>
@@ -118,6 +132,7 @@
                 <span class="mx-6">02 FASHION</span><span class="text-burgundy">•</span>
                 <span class="mx-6">03 POP CULTURE</span><span class="text-burgundy">•</span>
                 <span class="mx-6">ÉLAN READS</span><span class="text-burgundy">•</span>
+                <span class="mx-6">ÉLAN SELECTS</span><span class="text-burgundy">•</span>
                 <span class="mx-6">04 ASTROLOGY</span><span class="text-burgundy">•</span>
                 <span class="mx-6">05 CINEMA</span><span class="text-burgundy">•</span>
             </div>
@@ -144,8 +159,9 @@
                         <svg class="w-3 h-3 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 9l-7 7-7-7"></path></svg>
                     </button>
                     <div class="nav-dropdown-menu absolute top-full left-0 w-56 bg-paper border border-ink/15 shadow-xl py-2 z-50">
-                        <button onclick="navigate('digital')" class="w-full text-left px-4 py-2.5 text-[10px] uppercase tracking-[0.2em] text-ink hover:bg-surface hover:text-burgundy transition-colors cursor-pointer block">Pop Culture Lead</button>
-                        <button onclick="navigate('reads')" class="w-full text-left px-4 py-2.5 text-[10px] uppercase tracking-[0.2em] text-burgundy font-semibold hover:bg-surface transition-colors cursor-pointer flex items-center justify-between"><span>ÉLAN READS</span><span>→</span></button>
+                        <button onclick="navigate('digital')" class="w-full text-left px-4 py-2.5 text-[10px] uppercase tracking-[0.2em] text-ink hover:bg-surface hover:text-burgundy transition-colors cursor-pointer block">Entertainment</button>
+                        <button onclick="navigate('selects')" data-nav="selects" class="w-full text-left px-4 py-2.5 text-[10px] uppercase tracking-[0.2em] text-ink hover:bg-surface hover:text-burgundy transition-colors cursor-pointer block">ÉLAN SELECTS</button>
+                        <button onclick="navigate('reads')" data-nav="reads" class="w-full text-left px-4 py-2.5 text-[10px] uppercase tracking-[0.2em] text-ink hover:bg-surface hover:text-burgundy transition-colors cursor-pointer block">ÉLAN READS</button>
                     </div>
                 </div>
                 <button onclick="navigate('astrology')" data-nav="astrology" class="nav-link h-full inline-flex items-center text-[10px] lg:text-[11px] uppercase tracking-[0.2em] text-ink font-medium whitespace-nowrap cursor-pointer transition-colors hover:text-burgundy">04 — Astrology</button>
@@ -184,8 +200,10 @@
                     <button onclick="navigate('home'); toggleMobileMenu();" class="text-left font-serif text-2xl text-ink hover:text-burgundy transition-colors cursor-pointer">01 — Home</button>
                     <button onclick="navigate('fashion'); toggleMobileMenu();" class="text-left font-serif text-2xl text-ink hover:text-burgundy transition-colors cursor-pointer">02 — Fashion</button>
                     <div>
-                        <button onclick="navigate('digital'); toggleMobileMenu();" class="text-left font-serif text-2xl text-ink hover:text-burgundy transition-colors cursor-pointer">03 — Pop Culture</button>
-                        <button onclick="navigate('reads'); toggleMobileMenu();" class="block mt-2 ml-4 text-[11px] uppercase tracking-[0.22em] text-burgundy font-semibold hover:text-ink transition-colors cursor-pointer">↳ ÉLAN READS</button>
+                        <div class="text-left font-serif text-2xl text-ink">03 — Pop Culture</div>
+                        <button onclick="navigate('digital'); toggleMobileMenu();" class="block mt-2 ml-4 text-[11px] uppercase tracking-[0.22em] text-ink hover:text-burgundy transition-colors cursor-pointer">↳ Entertainment</button>
+                        <button onclick="navigate('selects'); toggleMobileMenu();" class="block mt-2 ml-4 text-[11px] uppercase tracking-[0.22em] text-ink hover:text-burgundy transition-colors cursor-pointer">↳ ÉLAN SELECTS</button>
+                        <button onclick="navigate('reads'); toggleMobileMenu();" class="block mt-2 ml-4 text-[11px] uppercase tracking-[0.22em] text-ink hover:text-burgundy transition-colors cursor-pointer">↳ ÉLAN READS</button>
                     </div>
                     <button onclick="navigate('astrology'); toggleMobileMenu();" class="text-left font-serif text-2xl text-ink hover:text-burgundy transition-colors cursor-pointer">04 — Astrology</button>
                     <button onclick="navigate('cinema'); toggleMobileMenu();" class="text-left font-serif text-2xl text-ink hover:text-burgundy transition-colors cursor-pointer">05 — Cinema</button>
@@ -290,7 +308,7 @@
                     <div class="flex items-baseline gap-6 sm:gap-12">
                         <span class="font-serif italic text-4xl sm:text-5xl text-burgundy/85 shrink-0">03</span>
                         <div>
-                            <span class="text-[10px] uppercase tracking-[0.26em] text-muted block mb-1">Pop Culture • Feature</span>
+                            <span class="text-[10px] uppercase tracking-[0.26em] text-muted block mb-1">Entertainment • Feature</span>
                             <h4 class="font-serif text-2xl sm:text-4xl text-ink group-hover:text-burgundy transition-colors leading-tight">Behind the Decks: A DJ’s First Year (Hakan Ürkmez)</h4>
                         </div>
                     </div>
@@ -385,7 +403,6 @@
                 </ul>
             </div>
 
-            <!-- Cover Photo 01 -->
             <figure class="mb-12">
                 <div class="relative bg-surface border border-hairline aspect-[16/10] w-full flex flex-col items-center justify-center overflow-hidden p-6 text-center">
                     <img id="preview-img-fashion" src="images/IMG_9970.jpg" alt="Ayşegül Yılmaz studio portrait" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')" class="absolute inset-0 w-full h-full object-cover object-top z-10 cursor-zoom-in">
@@ -407,19 +424,32 @@
                 <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">A Dream That Began at 14</h3>
                 <p>Yılmaz says her interest in modelling began when she was young. She spent her childhood watching fashion shows and reading magazines, gradually developing an interest in the industry.</p>
                 <p>Around two and a half years ago, she moved from Edirne to Istanbul for university. After arriving in the city, she took her first <span class="glossary-term" tabindex="0" data-def="Unedited, natural-light photos used by modelling agencies to evaluate a model's natural look.">polaroid photographs</span> and contacted agencies she had been following.</p>
+                <p>Her first casting was an unfamiliar and stressful experience. Surrounded by experienced models, she found herself in a professional environment she had never encountered before.</p>
                 <blockquote class="my-8 border-l-[3px] border-burgundy pl-6 sm:pl-8 py-4 bg-surface/50">
                     <p class="font-serif text-2xl sm:text-3xl italic text-ink leading-snug mb-2">“It was quite stressful because it was crowded and I was in the same environment as many experienced models.”</p>
                     <footer class="text-xs uppercase tracking-[0.18em] text-muted not-italic">— Ayşegül Yılmaz</footer>
                 </blockquote>
                 <p>Her first photoshoot took place in Nişantaşı with a photographer who was also new to the field. Yılmaz remembers feeling excited, particularly because the shoot was outdoors and attracted the attention of people passing by.</p>
+                <figure class="my-8 max-w-sm mx-auto border border-hairline bg-paper p-2.5">
+                    <img id="preview-img-fashion-2" src="images/IMG_9971.jpg" alt="Outdoor editorial shoot" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')" class="w-full aspect-[4/5] object-cover object-top cursor-zoom-in">
+                    <figcaption class="pt-2 text-[11px] text-muted italic">Editorial outdoor shoot — images/IMG_9971.jpg</figcaption>
+                </figure>
+                <p>For aspiring models, entering the industry often begins with contacting agencies, preparing portfolios and attending castings. These steps can open doors, but they do not guarantee immediate or consistent employment.</p>
 
                 <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">Rejection and Uncertainty</h3>
                 <p>Casting is an important part of the modelling profession, but attending an audition does not guarantee that a model will be selected. For Yılmaz, rejection is one of the most difficult aspects of the profession.</p>
+                <p>Decisions may depend on a project's requirements, a brand's creative direction and the client's preferences. Even when she feels excited about a project, not being selected can be disappointing.</p>
                 <blockquote class="my-8 border-l-[3px] border-burgundy pl-6 sm:pl-8 py-4 bg-surface/50">
                     <p class="font-serif text-2xl sm:text-3xl italic text-ink leading-snug mb-2">“Even when it is a job I really want and feel excited about, being rejected can be difficult for me.”</p>
                     <footer class="text-xs uppercase tracking-[0.18em] text-muted not-italic">— Ayşegül Yılmaz</footer>
                 </blockquote>
                 <p>The uncertainty does not end with castings. Yılmaz has also experienced last-minute cancellations, with two or three jobs being cancelled shortly before they were due to take place. Payments are generally made after a period of time rather than in advance.</p>
+                <figure class="my-8 max-w-sm mx-auto border border-hairline bg-paper p-2.5">
+                    <img id="preview-img-fashion-3" src="images/IMG_9973.jpg" alt="Santralistanbul group shoot" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')" class="w-full aspect-[4/5] object-cover object-top cursor-zoom-in">
+                    <figcaption class="pt-2 text-[11px] text-muted italic">Backstage / campus shoot — images/IMG_9973.jpg</figcaption>
+                </figure>
+                <p>In April 2020, the Model Alliance and Cornell University's Worker Institute published findings from a survey of 212 working models. More than half of respondents (55%) reported that clients owed them money, while 49% said their agencies owed them money. Thirty percent reported waiting more than 90 days for outstanding payments.</p>
+                <p>The survey was conducted between March 20 and April 1, 2020, during the early stages of the COVID-19 pandemic. Its findings should be understood in that context rather than treated as a representation of the entire modelling industry. They nevertheless offer context for the financial uncertainty Yılmaz describes.</p>
 
                 <div class="my-10 grid grid-cols-1 sm:grid-cols-3 gap-4 border-y border-hairline py-6 bg-surface/40 px-5">
                     <div class="border-l-2 border-burgundy pl-4"><p class="font-display text-3xl text-ink font-semibold leading-none mb-1.5">55%</p><p class="text-xs text-muted leading-relaxed">Reported clients owed them money (Model Alliance &amp; Cornell, 2020).</p></div>
@@ -427,25 +457,99 @@
                     <div class="border-l-2 border-burgundy pl-4"><p class="font-display text-3xl text-ink font-semibold leading-none mb-1.5">79%</p><p class="text-xs text-muted leading-relaxed">Of UK fashion creatives pressured to work for free (Bectu, 2024).</p></div>
                 </div>
 
-                <!-- Fashion Editorial Gallery (4 more photos) -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 my-10">
-                    <figure class="border border-hairline bg-paper p-2.5"><img id="preview-img-fashion-2" src="images/IMG_9971.jpg" alt="Outdoor editorial shoot" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')" class="w-full aspect-[4/5] object-cover object-top cursor-zoom-in"><figcaption class="pt-2 text-[11px] text-muted italic">Editorial outdoor shoot — images/IMG_9971.jpg</figcaption></figure>
-                    <figure class="border border-hairline bg-paper p-2.5"><img id="preview-img-fashion-3" src="images/IMG_3105.jpeg" alt="Santralistanbul group shoot" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')" class="w-full aspect-[4/5] object-cover object-top cursor-zoom-in"><figcaption class="pt-2 text-[11px] text-muted italic">Backstage / campus shoot — images/IMG_3105.jpeg</figcaption></figure>
-                    <figure class="border border-hairline bg-paper p-2.5"><img id="preview-img-fashion-4" src="images/0BDB3ADB-5D42-482D-8876-49478F114133-labbet-app.JPG" alt="Industrial staircase shoot" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')" class="w-full aspect-[4/5] object-cover object-top cursor-zoom-in"><figcaption class="pt-2 text-[11px] text-muted italic">Editorial campaign frame — 0BDB3ADB-...labbet-app.JPG</figcaption></figure>
-                    <figure class="border border-hairline bg-paper p-2.5"><img id="preview-img-fashion-5" src="images/IMG_2768.jpeg" alt="Behind the scenes portrait" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')" class="w-full aspect-[4/5] object-cover object-top cursor-zoom-in"><figcaption class="pt-2 text-[11px] text-muted italic">Behind the scenes — images/IMG_2768.jpeg</figcaption></figure>
-                </div>
-
                 <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">What the Camera Does Not Show</h3>
-                <p>Preparation, waiting periods, repeated takes, wardrobe changes and long hours on set can all form part of a working day. In December 2020, a study published in the <em>International Journal of Eating Disorders</em> examined 76 models at New York Fashion Week: 54% reported skipping meals and 45% lacked privacy when changing clothes.</p>
-                <p>Yılmaz also raises concerns about unpaid work and images being used commercially without written agreements. In November 2024, the British trade union Bectu found that 79% of more than 500 UK fashion creatives had felt pressured to work for free.</p>
+                <p>From the outside, modelling may appear to be a straightforward way to earn money through appearance. In practice, the work involves responsibilities and demands that are not always visible in the final photographs.</p>
+                <p>Preparation, waiting periods, repeated takes, wardrobe changes and long hours on set can all form part of a working day. Models may also need to adapt to changing schedules and different creative requirements.</p>
+                <p>Research has documented some of the working conditions experienced by professional models. A study published in the <em>International Journal of Eating Disorders</em> in December 2020 examined the experiences of 76 models who participated in New York Fashion Week in February 2018. The participants completed an online survey about their experiences during the event.</p>
+                <p>According to the findings, 54% reported skipping meals, while 45% said they had experienced a lack of privacy when changing clothes. The research also documented other unhealthy weight-control behaviours among participants.</p>
+                <p>The findings relate to a specific group of models at one fashion event. They do not represent every model or every fashion week. However, they highlight concerns surrounding working environments, access to appropriate facilities and health-related pressures.</p>
+                <p>Yılmaz also describes the physical and mental demands of the profession. She says modelling requires discipline and involves tiring hours on set, sleepless days and pressure. Although she has developed friendships and professional connections through her work, she believes the public image of modelling does not always reflect the experience behind the scenes.</p>
+                <figure class="my-8 max-w-sm mx-auto border border-hairline bg-paper p-2.5">
+                    <img id="preview-img-fashion-4" src="images/AD611154-1417-4051-A652-73CCEF67B67A.JPG" alt="Industrial staircase shoot" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')" class="w-full aspect-[4/5] object-cover object-top cursor-zoom-in">
+                    <figcaption class="pt-2 text-[11px] text-muted italic">Editorial campaign frame — AD611154-1417-4051-A652-73CCEF67B67A.JPG</figcaption>
+                </figure>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">The Pressure to Fit the Image</h3>
+                <p>Physical appearance plays a central role in fashion modelling. Brands, designers and casting teams may look for particular characteristics depending on the concept of a campaign, runway show or editorial production.</p>
+                <p>Yılmaz considers appearance-related expectations a significant part of the profession, particularly for women. Although different brands have different preferences, models can face pressure to meet specific physical expectations.</p>
+                <p>The 2020 New York Fashion Week study documented eating-related behaviours and experiences among its participants, drawing attention to the relationship between professional modelling environments and appearance-related pressures.</p>
+                <p>These findings do not suggest that every model experiences the same expectations. They do, however, demonstrate why discussions about health and professional standards remain relevant to the fashion industry.</p>
+                <p>For young people entering modelling, meeting a brand's expectations can become a source of pressure. Maintaining a distinction between creative requirements and the well-being of models is an important part of the wider conversation about working conditions.</p>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">The Cost of “Exposure”</h3>
+                <p>Another issue raised by Yılmaz concerns unpaid work and the use of portfolio opportunities or exposure as reasons for models to participate in projects without payment. She says models are sometimes told that a job will benefit their portfolios or help them gain recognition, even when the work is unpaid.</p>
+                <p>The issue extends beyond modelling. In November 2024, the British trade union Bectu published findings from a survey of more than 500 fashion creatives working in the United Kingdom. Respondents included photographers, stylists, designers, assistants and other professionals in the fashion industry.</p>
+                <p>The survey found that 79% had felt pressured to work for free, while only 14% said they were paid on time. These figures concern fashion creatives across several professions and should not be interpreted as statistics specifically about models. However, they offer a wider picture of payment concerns within the fashion workforce.</p>
+                <p>Yılmaz also raises concerns about images being used commercially without a written agreement. She says a model's face and body may be used by third parties or brands without a formal contract being signed.</p>
+                <p>Image usage agreements help establish how photographs and videos may be used, including the scope and duration of their use. Without clear agreements, questions can arise over whether a model fully understands how their image will be distributed or used commercially.</p>
+                <p>This makes it important for models to understand the terms of a project before participating in a photoshoot or campaign. Payment arrangements, image rights and the intended use of photographs can all affect the professional relationship between a model and a client or production team.</p>
+                <figure class="my-8 max-w-sm mx-auto border border-hairline bg-paper p-2.5">
+                    <img id="preview-img-fashion-5" src="images/IMG_9974.jpg" alt="Behind the scenes portrait" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')" class="w-full aspect-[4/5] object-cover object-top cursor-zoom-in">
+                    <figcaption class="pt-2 text-[11px] text-muted italic">Behind the scenes — images/IMG_9974.jpg</figcaption>
+                </figure>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">The Work Behind the Runway</h3>
+                <p>The demands of modelling are not limited to photoshoots. Fashion shows also require preparation, rehearsals and backstage coordination before models appear on the runway.</p>
+                <p>My own experience in modelling offered a closer look at this process. Last summer, I participated in a runway show at Istanbul Bilgi University, where rehearsals and coordination continued for hours before the final presentation.</p>
+                <p>The experience showed me how much preparation takes place before the audience sees the finished performance. While the final walk may last only a few moments, the work behind it involves organisation, timing and cooperation between different people.</p>
+                <p>For models, the runway is therefore only one part of a much longer production process.</p>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">Beyond the Glamour</h3>
+                <p>The experiences shared by Yılmaz reveal a side of modelling that is often absent from fashion campaigns and runway photographs. Rejection, cancelled jobs, delayed payments and appearance-related expectations can all affect the professional lives of young models.</p>
+                <p>Research by Cornell University's Worker Institute and the Model Alliance, academic researchers studying New York Fashion Week, and the British trade union Bectu has also examined payment difficulties, working conditions and unpaid labour across different parts of the fashion industry. Although these studies cover different countries, periods and professional groups, they demonstrate that the conditions behind fashion productions deserve attention.</p>
+                <p>Modelling can offer creative opportunities, professional connections and access to the fashion world. But the profession is about more than the final photograph or the moment a model steps onto the runway. It also involves fair payment, clear agreements, professional respect and working environments that protect those behind the image.</p>
+                <p class="font-serif text-xl sm:text-2xl font-medium text-ink pt-2"><strong>Behind every runway presentation is a workforce whose experiences deserve to be seen.</strong></p>
 
                 <div class="mt-12 border border-hairline bg-surface/60 p-6 sm:p-8">
                     <h4 class="text-[11px] uppercase tracking-[0.24em] text-burgundy font-semibold mb-4">Sources &amp; References</h4>
-                    <ol class="list-decimal list-inside space-y-2.5 text-xs text-muted leading-relaxed">
-                        <li>Model Alliance &amp; Cornell University, Worker Institute (2020). <em>Fashioning a Response: Results from the Model Alliance COVID-19 Survey.</em></li>
-                        <li>Rodgers, R. F., Ziff, S., Lowy, A. S., &amp; Austin, S. B. (2020). <em>International Journal of Eating Disorders.</em></li>
-                        <li>Bectu (2024). <em>Eight in ten UK fashion creatives pressured to work for free.</em></li>
+                    <ol class="list-decimal list-inside space-y-3 text-xs text-muted leading-relaxed">
+                        <li>Model Alliance &amp; Cornell University, Worker Institute (2020). <em>Fashioning a Response: Results from the Model Alliance COVID-19 Survey and a Call to Action.</em><br><a href="https://www.ilr.cornell.edu/worker-institute/blog/publications/fashioning-response-results-model-alliance-covid-19-survey" target="_blank" rel="noopener noreferrer" class="underline hover:text-burgundy break-all">https://www.ilr.cornell.edu/worker-institute/blog/publications/fashioning-response-results-model-alliance-covid-19-survey</a></li>
+                        <li>Rodgers, R. F., Ziff, S., Lowy, A. S., &amp; Austin, S. B. (2020). <em>Disordered eating behaviors and sexual objectification during New York Fashion Week: Implementation of industry policies and legislation.</em> International Journal of Eating Disorders.<br><a href="https://doi.org/10.1002/eat.23432" target="_blank" rel="noopener noreferrer" class="underline hover:text-burgundy break-all">https://doi.org/10.1002/eat.23432</a></li>
+                        <li>Bectu (2024). <em>Eight in ten UK fashion creatives pressured to work for free: Bectu research.</em><br><a href="https://bectu.org.uk/news/eight-in-ten-uk-fashion-creatives-pressured-to-work-for-free-bectu-research" target="_blank" rel="noopener noreferrer" class="underline hover:text-burgundy break-all">https://bectu.org.uk/news/eight-in-ten-uk-fashion-creatives-pressured-to-work-for-free-bectu-research</a></li>
                     </ol>
+                </div>
+            </div>
+
+            <!-- Interactive Reader Polls (Fashion Edition) -->
+            <div class="no-print my-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="border border-hairline bg-surface/50 p-6" data-poll-id="fashion-pay">
+                    <p class="text-[10px] uppercase tracking-[0.24em] text-burgundy font-semibold mb-2">Reader Poll 01 / 02</p>
+                    <h4 class="font-serif text-2xl text-ink leading-snug mb-4">Should unpaid test shoots for exposure be banned?</h4>
+                    <div class="space-y-2.5 poll-options">
+                        <button onclick="votePoll('fashion-pay', 0)" class="poll-btn w-full text-left border border-hairline bg-paper hover:border-burgundy px-4 py-3 text-sm text-ink transition-colors cursor-pointer relative overflow-hidden">
+                            <span class="poll-bar absolute inset-y-0 left-0 bg-burgundy/10 transition-all duration-500" style="width: 0%;"></span>
+                            <span class="relative flex items-center justify-between gap-2"><span>Yes — all work should be paid</span><span class="poll-pct text-xs font-mono text-burgundy"></span></span>
+                        </button>
+                        <button onclick="votePoll('fashion-pay', 1)" class="poll-btn w-full text-left border border-hairline bg-paper hover:border-burgundy px-4 py-3 text-sm text-ink transition-colors cursor-pointer relative overflow-hidden">
+                            <span class="poll-bar absolute inset-y-0 left-0 bg-burgundy/10 transition-all duration-500" style="width: 0%;"></span>
+                            <span class="relative flex items-center justify-between gap-2"><span>Only okay for building early portfolios</span><span class="poll-pct text-xs font-mono text-burgundy"></span></span>
+                        </button>
+                        <button onclick="votePoll('fashion-pay', 2)" class="poll-btn w-full text-left border border-hairline bg-paper hover:border-burgundy px-4 py-3 text-sm text-ink transition-colors cursor-pointer relative overflow-hidden">
+                            <span class="poll-bar absolute inset-y-0 left-0 bg-burgundy/10 transition-all duration-500" style="width: 0%;"></span>
+                            <span class="relative flex items-center justify-between gap-2"><span>Depends on written agreements</span><span class="poll-pct text-xs font-mono text-burgundy"></span></span>
+                        </button>
+                    </div>
+                    <p class="poll-meta mt-3 text-[10px] uppercase tracking-[0.18em] text-muted">Click an option to vote</p>
+                </div>
+
+                <div class="border border-hairline bg-surface/50 p-6" data-poll-id="fashion-industry">
+                    <p class="text-[10px] uppercase tracking-[0.24em] text-burgundy font-semibold mb-2">Reader Poll 02 / 02</p>
+                    <h4 class="font-serif text-2xl text-ink leading-snug mb-4">What needs to change first in the modelling industry?</h4>
+                    <div class="space-y-2.5 poll-options">
+                        <button onclick="votePoll('fashion-industry', 0)" class="poll-btn w-full text-left border border-hairline bg-paper hover:border-burgundy px-4 py-3 text-sm text-ink transition-colors cursor-pointer relative overflow-hidden">
+                            <span class="poll-bar absolute inset-y-0 left-0 bg-burgundy/10 transition-all duration-500" style="width: 0%;"></span>
+                            <span class="relative flex items-center justify-between gap-2"><span>Faster, guaranteed payments</span><span class="poll-pct text-xs font-mono text-burgundy"></span></span>
+                        </button>
+                        <button onclick="votePoll('fashion-industry', 1)" class="poll-btn w-full text-left border border-hairline bg-paper hover:border-burgundy px-4 py-3 text-sm text-ink transition-colors cursor-pointer relative overflow-hidden">
+                            <span class="poll-bar absolute inset-y-0 left-0 bg-burgundy/10 transition-all duration-500" style="width: 0%;"></span>
+                            <span class="relative flex items-center justify-between gap-2"><span>Better backstage working conditions</span><span class="poll-pct text-xs font-mono text-burgundy"></span></span>
+                        </button>
+                        <button onclick="votePoll('fashion-industry', 2)" class="poll-btn w-full text-left border border-hairline bg-paper hover:border-burgundy px-4 py-3 text-sm text-ink transition-colors cursor-pointer relative overflow-hidden">
+                            <span class="poll-bar absolute inset-y-0 left-0 bg-burgundy/10 transition-all duration-500" style="width: 0%;"></span>
+                            <span class="relative flex items-center justify-between gap-2"><span>Clearer contracts &amp; usage rights</span><span class="poll-pct text-xs font-mono text-burgundy"></span></span>
+                        </button>
+                    </div>
+                    <p class="poll-meta mt-3 text-[10px] uppercase tracking-[0.18em] text-muted">Click an option to vote</p>
                 </div>
             </div>
 
@@ -464,59 +568,156 @@
             </button>
         </article>
 
-        <!-- ================= VIEW 03: POP CULTURE / DJ ================= -->
+        <!-- ================= VIEW 03: ENTERTAINMENT / DJ ================= -->
         <article id="view-digital" class="view-section hidden editorial-fade max-w-4xl mx-auto">
             <div class="text-center mb-10">
-                <span class="inline-block text-[11px] uppercase tracking-[0.25em] text-burgundy font-semibold border-b border-burgundy pb-1 mb-6">03 — POP CULTURE • MUSIC &amp; NIGHTLIFE</span>
+                <span class="inline-block text-[11px] uppercase tracking-[0.25em] text-burgundy font-semibold border-b border-burgundy pb-1 mb-6">03 — MUSIC &amp; DIGITAL CULTURE • ÉLAN</span>
                 <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl font-medium leading-[1.08] text-ink mb-6">Behind the Decks: A DJ’s First Year</h2>
                 <p class="text-base sm:text-lg text-ink/85 italic leading-relaxed font-normal max-w-3xl mx-auto mb-6">
-                    From bedroom practice sessions to packed club floors in Ankara, Hakan Ürkmez reflects on his first year behind the decks, reading the crowd, and building a sound.
+                    From an unexpected career decision to his first performance on his birthday, Hakan Ürkmez reflects on his first year as a DJ, discovering his musical identity and the connection between music and people.
                 </p>
                 <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] uppercase tracking-[0.18em] text-muted border-y border-hairline py-3.5">
-                    <span>By <strong class="text-ink font-medium">Okan Ürkmez</strong></span><span class="text-burgundy">•</span><span>Ankara / Istanbul, TR</span><span class="text-burgundy">•</span><span>November 2026</span><span class="text-burgundy">•</span><span>5 MIN READ</span>
+                    <span>By <strong class="text-ink font-medium">Okan Ürkmez</strong></span><span class="text-burgundy">•</span><span>December 2026</span><span class="text-burgundy">•</span><span>5 MIN READ</span>
                 </div>
                 <div class="no-print mt-4 flex flex-wrap items-center justify-center gap-2.5">
                     <button onclick="toggleStoryAudio(this, 'digital')" class="inline-flex items-center gap-2.5 border border-hairline bg-surface/60 hover:border-burgundy px-4 py-2 text-[10px] uppercase tracking-[0.2em] text-ink cursor-pointer"><span class="audio-icon text-burgundy">▶</span><span class="audio-label">Listen to Briefing • ~0:30</span></button>
+                    <div class="inline-flex items-center border border-hairline bg-paper">
+                        <button onclick="adjustFontSize(-1)" class="px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-ink hover:text-burgundy cursor-pointer border-r border-hairline">A−</button>
+                        <button onclick="adjustFontSize(1)" class="px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-ink hover:text-burgundy cursor-pointer border-r border-hairline">A+</button>
+                        <button onclick="toggleFocusMode(this)" class="focus-mode-btn px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-ink hover:text-burgundy cursor-pointer">Focus</button>
+                    </div>
                 </div>
             </div>
 
-            <!-- Live Performance Video (Avalon Ankara) -->
-            <figure class="mb-12 border border-hairline bg-surface/40 p-4 sm:p-6">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <p class="text-[10px] uppercase tracking-[0.24em] text-burgundy font-semibold">Live Performance Reel • Avalon Ankara</p>
-                    <label class="no-print cursor-pointer border border-ink px-3 py-1 text-[10px] uppercase tracking-[0.16em] text-ink hover:bg-burgundy hover:border-burgundy hover:text-paper transition-colors">
-                        <span>+ Upload Video</span>
-                        <input type="file" accept="video/*" class="hidden" onchange="handleVideoUpload(event, 'dj-avalon-video')">
-                    </label>
+            <!-- Hero Cover Photograph (Top of Article) -->
+            <figure class="mb-12">
+                <div class="relative bg-surface border border-ink/15 p-2 sm:p-3 shadow-sm">
+                    <div class="relative bg-surface aspect-[16/10] w-full overflow-hidden flex items-center justify-center">
+                        <img id="preview-img-dj-1" src="images/IMG_9958.jpg" alt="Hakan Ürkmez behind the decks" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')" class="w-full h-full object-cover object-top cursor-zoom-in">
+                        <label class="no-print absolute bottom-3 right-3 cursor-pointer bg-paper/95 border border-ink px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] text-ink hover:bg-burgundy hover:border-burgundy hover:text-paper transition-colors">
+                            <span>+ Upload Cover Photo</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'preview-img-dj-1')">
+                        </label>
+                    </div>
                 </div>
-                <div class="max-w-sm mx-auto bg-ink overflow-hidden border border-ink/20">
-                    <video id="dj-avalon-video" controls playsinline preload="metadata" class="w-full aspect-[9/16] object-cover">
-                        <source src="video/hakan-avalon.mp4" type="video/mp4">
-                    </video>
-                </div>
-                <figcaption class="mt-3 text-center text-xs text-muted italic">Hakan Ürkmez live at Avalon Ankara — video/hakan-avalon.mp4</figcaption>
+                <figcaption class="mt-3 flex items-center justify-between text-xs text-muted italic border-b border-hairline pb-3">
+                    <span>Hakan Ürkmez behind the decks — Istanbul &amp; Ankara Club Circuit</span>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.14em] not-italic">images/IMG_9958.jpg</span>
+                </figcaption>
             </figure>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-12">
-                <img id="preview-img-dj-1" src="images/IMG_9958.jpg" alt="DJ set 1" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')" class="w-full aspect-[4/3] object-cover border border-hairline cursor-zoom-in">
-                <img id="preview-img-dj-2" src="images/IMG_9959.jpg" alt="DJ set 2" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')" class="w-full aspect-[4/3] object-cover border border-hairline cursor-zoom-in">
-                <img id="preview-img-dj-3" src="images/IMG_9960.jpg" alt="DJ set 3" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')" class="w-full aspect-[4/3] object-cover border border-hairline cursor-zoom-in">
-                <img id="preview-img-dj-4" src="images/IMG_9961.jpg" alt="DJ set 4" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')" class="w-full aspect-[4/3] object-cover border border-hairline cursor-zoom-in">
-            </div>
-
             <div class="space-y-6 text-[16px] sm:text-[17px] leading-[1.82] text-ink/90 font-light">
-                <p class="drop-cap">Stepping behind the decks for the first time transforms how you hear a room. Every transition becomes a conversation between preparation and impulse, where reading the energy on the floor matters just as much as track selection.</p>
-                <p>Over the past year, Hakan Ürkmez has moved from late-night practice sets to performing live at venues including Avalon Ankara. What audiences experience as effortless momentum is built on hours of crate digging, beatmatching, and testing how different crowds respond to rhythm and atmosphere.</p>
+                <p class="drop-cap">For many people, becoming a DJ begins with a lifelong passion for music. For Hakan Ürkmez, however, it started with a rather unexpected decision. What began as a new direction in life gradually turned into a growing passion for music, performance and connecting with people.</p>
+                <p>After approximately one year in the industry, Ürkmez has already experienced the excitement of performing in front of a live audience, the challenges of working with professional equipment and the process of developing his own musical identity.</p>
+                <p>His journey is still at an early stage, but his first year behind the decks has taught him that being a DJ is about much more than simply playing songs.</p>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">A New Beginning</h3>
+                <p>Ürkmez describes his decision to become a DJ as something that happened quite suddenly. At a certain point in his life, he felt the need to build a more professional relationship with music. The encouragement of people around him, who recognised his potential, also played an important role in his decision.</p>
+                <p>However, getting started was not as easy as he initially imagined.</p>
                 <blockquote class="my-8 border-l-[3px] border-burgundy pl-6 sm:pl-8 py-4 bg-surface/50">
-                    <p class="font-serif text-2xl sm:text-3xl italic text-ink leading-snug mb-2">“When the lights drop and the crowd locks into the same beat, you stop thinking about the playlist and start feeling the room.”</p>
+                    <p class="font-serif text-2xl sm:text-3xl italic text-ink leading-snug mb-2">“When I first stood behind the DJ decks, I thought, ‘I’m never going to be able to do this.’ The equipment looked like a spaceship to me.”</p>
                     <footer class="text-xs uppercase tracking-[0.18em] text-muted not-italic">— Hakan Ürkmez</footer>
                 </blockquote>
+                <p>After five months of training, he gradually became familiar with the equipment and developed his technical skills. He spent considerable time practising for his first performance, believing that preparation and hard work were the foundations of confidence.</p>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">His First Night Behind the Decks</h3>
+                <p>Some first experiences stay with us forever. For Ürkmez, that moment came on November 8, 2025, when he performed for the first time at Boaz Middle — on his birthday.</p>
+                <p>Surrounded by friends and performing in front of a large crowd, the night was filled with excitement and anticipation.</p>
+                <blockquote class="my-8 border-l-[3px] border-burgundy pl-6 sm:pl-8 py-4 bg-surface/50">
+                    <p class="font-serif text-2xl sm:text-3xl italic text-ink leading-snug mb-2">“I was incredibly nervous. My mouth was dry, and my body was shaking because it was my first time performing live in front of people.”</p>
+                    <footer class="text-xs uppercase tracking-[0.18em] text-muted not-italic">— Hakan Ürkmez</footer>
+                </blockquote>
+                <p>Despite the pressure, he delivered a performance that left him feeling satisfied. The positive reactions and phone calls he received afterwards reassured him that he was moving in the right direction.</p>
+                <figure class="my-8 max-w-sm mx-auto border border-hairline bg-paper p-2 shadow-sm">
+                    <div class="relative aspect-[4/5] w-full overflow-hidden">
+                        <img id="preview-img-dj-2" src="images/IMG_9959.jpg" alt="Hakan Ürkmez live set" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')" class="w-full h-full object-cover object-top cursor-zoom-in">
+                        <label class="no-print absolute bottom-2 right-2 cursor-pointer bg-paper/90 border border-ink px-2 py-1 text-[9px] uppercase tracking-[0.14em] text-ink hover:bg-burgundy hover:text-paper transition-colors">+ Upload<input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'preview-img-dj-2')"></label>
+                    </div>
+                    <figcaption class="pt-2.5 text-[11px] text-muted italic text-center">Live set — IMG_9959.jpg</figcaption>
+                </figure>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">Finding His Own Sound</h3>
+                <p>For Ürkmez, music selection is about finding the right balance between personal taste and the energy of the audience.</p>
+                <p>He particularly enjoys creating a nostalgic atmosphere through Turkish and international hits from the 2000s. However, he believes that a DJ must also be able to observe the crowd and understand its mood.</p>
+                <blockquote class="my-8 border-l-[3px] border-burgundy pl-6 sm:pl-8 py-4 bg-surface/50">
+                    <p class="font-serif text-2xl sm:text-3xl italic text-ink leading-snug mb-2">“I try to find a balance between my own musical taste and the energy of the audience. I think a good DJ should be able to read the crowd and shape the flow of the set according to people’s reactions.”</p>
+                    <footer class="text-xs uppercase tracking-[0.18em] text-muted not-italic">— Hakan Ürkmez</footer>
+                </blockquote>
+                <p>This balance is also an important part of how he defines a successful performance.</p>
+                <figure class="my-8 max-w-sm mx-auto border border-hairline bg-paper p-2 shadow-sm">
+                    <div class="relative aspect-[4/5] w-full overflow-hidden">
+                        <img id="preview-img-dj-3" src="images/IMG_9960.jpg" alt="Crowd energy" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')" class="w-full h-full object-cover object-top cursor-zoom-in">
+                        <label class="no-print absolute bottom-2 right-2 cursor-pointer bg-paper/90 border border-ink px-2 py-1 text-[9px] uppercase tracking-[0.14em] text-ink hover:bg-burgundy hover:text-paper transition-colors">+ Upload<input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'preview-img-dj-3')"></label>
+                    </div>
+                    <figcaption class="pt-2.5 text-[11px] text-muted italic text-center">Crowd energy — IMG_9960.jpg</figcaption>
+                </figure>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">More Than Just Playing Music</h3>
+                <p>According to Ürkmez, DJing is not simply about playing songs one after another. It is about creating a connection with people through music.</p>
+                <p>He believes that a DJ’s energy behind the decks directly influences the atmosphere of the room. Enjoying the music and being genuinely engaged with the performance can encourage the audience to share that same feeling.</p>
+                <blockquote class="my-8 border-l-[3px] border-burgundy pl-6 sm:pl-8 py-4 bg-surface/50">
+                    <p class="font-serif text-2xl sm:text-3xl italic text-ink leading-snug mb-2">“For me, a successful performance means creating an experience where both I and the audience can enjoy the moment together.”</p>
+                    <footer class="text-xs uppercase tracking-[0.18em] text-muted not-italic">— Hakan Ürkmez</footer>
+                </blockquote>
+                <p>Yet, not every performance comes without challenges. Technical issues, older DJ equipment, sound system problems and organisational difficulties can sometimes affect the experience. Ürkmez sees these situations as opportunities to develop problem-solving skills and learn how to adapt to different working conditions.</p>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">The Digital Side of DJ Culture</h3>
+                <p>In today’s music industry, social media and digital platforms have become important tools for building visibility and reaching new audiences.</p>
+                <p>Ürkmez believes that his existing presence on social media before entering the DJ industry helped him become more visible and receive more performance offers. However, he also emphasises that online popularity alone is not enough to build a sustainable career.</p>
+                <blockquote class="my-8 border-l-[3px] border-burgundy pl-6 sm:pl-8 py-4 bg-surface/50">
+                    <p class="font-serif text-2xl sm:text-3xl italic text-ink leading-snug mb-2">“Visibility needs to be supported by talent, discipline and a strong stage performance if it is going to turn into long-term success.”</p>
+                    <footer class="text-xs uppercase tracking-[0.18em] text-muted not-italic">— Hakan Ürkmez</footer>
+                </blockquote>
+                <p>His perspective reflects a wider shift in DJ culture, where an artist’s identity is increasingly shaped by both their presence online and their ability to perform in front of a live audience.</p>
+                <figure class="my-8 max-w-sm mx-auto border border-hairline bg-paper p-2 shadow-sm">
+                    <div class="relative aspect-[4/5] w-full overflow-hidden">
+                        <img id="preview-img-dj-4" src="images/IMG_9961.jpg" alt="Avalon Ankara night" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')" class="w-full h-full object-cover object-top cursor-zoom-in">
+                        <label class="no-print absolute bottom-2 right-2 cursor-pointer bg-paper/90 border border-ink px-2 py-1 text-[9px] uppercase tracking-[0.14em] text-ink hover:bg-burgundy hover:text-paper transition-colors">+ Upload<input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'preview-img-dj-4')"></label>
+                    </div>
+                    <figcaption class="pt-2.5 text-[11px] text-muted italic text-center">Avalon Ankara — IMG_9961.jpg</figcaption>
+                </figure>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">One Year Later</h3>
+                <p>Looking back at his first performance, Ürkmez recognises significant changes in both his technical abilities and stage presence.</p>
+                <p>He feels more confident, natural and comfortable behind the decks than he did a year ago. Nevertheless, the excitement has not completely disappeared.</p>
+                <blockquote class="my-8 border-l-[3px] border-burgundy pl-6 sm:pl-8 py-4 bg-surface/50">
+                    <p class="font-serif text-2xl sm:text-3xl italic text-ink leading-snug mb-2">“I still get very nervous during the last 15 minutes before going on stage. I think that excitement is one of the best signs of how passionate I am about what I do.”</p>
+                    <footer class="text-xs uppercase tracking-[0.18em] text-muted not-italic">— Hakan Ürkmez</footer>
+                </blockquote>
+                <p>For him, this feeling is not something to overcome entirely, but rather a reminder of why he started in the first place.</p>
+
+                <!-- Live Performance Video (Moved Lower for Better Editorial Flow) -->
+                <figure class="my-12 border border-ink/15 bg-surface/50 p-6 sm:p-8 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b border-hairline">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-[0.26em] text-burgundy font-semibold block">In Motion • Live Performance Reel</span>
+                            <h4 class="font-serif text-2xl text-ink">Avalon Ankara — Live Set</h4>
+                        </div>
+                        <label class="no-print cursor-pointer border border-ink px-3.5 py-1.5 text-[10px] uppercase tracking-[0.16em] text-ink hover:bg-burgundy hover:border-burgundy hover:text-paper transition-colors">
+                            <span>+ Upload Video</span>
+                            <input type="file" accept="video/*" class="hidden" onchange="handleVideoUpload(event, 'dj-avalon-video')">
+                        </label>
+                    </div>
+                    <div class="max-w-xs sm:max-w-sm mx-auto bg-ink border border-hairline shadow-xl overflow-hidden">
+                        <video id="dj-avalon-video" controls playsinline preload="metadata" class="w-full aspect-[9/16] object-cover">
+                            <source src="video/hakan-avalon.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <figcaption class="mt-4 text-center text-xs text-muted italic">Hakan Ürkmez performing live at Avalon Ankara — video/hakan-avalon.mp4</figcaption>
+                </figure>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">Looking Ahead</h3>
+                <p>With his first year behind him, Ürkmez is already thinking about the next chapter of his musical journey. Performing at larger venues, taking part in international events and playing at festivals are among his biggest ambitions. He particularly hopes to travel to different countries and connect with people from different cultures through music.</p>
+                <p>Rather than rushing towards success, he prefers to focus on improving his skills, developing his own style and building his career step by step.</p>
+                <p>His first year behind the decks may be just the beginning, but one thing is clear: for Hakan Ürkmez, music is no longer simply a passion. It has become a journey he is determined to pursue.</p>
+                <p class="text-xs uppercase tracking-[0.22em] text-burgundy font-semibold pt-2">ÉLAN | MUSIC &amp; DIGITAL CULTURE — <span class="italic font-normal text-muted normal-case">An inside look at the people, sounds and stories shaping contemporary music culture.</span></p>
             </div>
 
             <div class="no-print mt-12 pt-6 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
                 <div class="flex flex-wrap items-center gap-3">
                     <button onclick="toggleSaveArticle(this, 'digital')" data-save-id="digital" class="save-article-btn inline-flex items-center gap-2 border border-hairline bg-paper px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-ink hover:border-burgundy cursor-pointer"><span class="save-icon">＋</span><span class="save-label">Save for Later</span></button>
                     <button onclick="copyArticleLink('digital')" class="inline-flex items-center gap-2 border border-hairline bg-paper px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-ink hover:border-ink cursor-pointer"><span>Copy Link</span></button>
+                    <button onclick="window.print()" class="inline-flex items-center gap-2 border border-ink bg-ink px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-paper hover:bg-burgundy cursor-pointer"><span>Print / Word Format</span></button>
                 </div>
                 <span class="text-[11px] uppercase tracking-[0.18em] text-muted">ÉLAN® • Report 03/05</span>
             </div>
@@ -527,48 +728,552 @@
             </button>
         </article>
 
-        <!-- ================= VIEW: ÉLAN READS ================= -->
-        <section id="view-reads" class="view-section hidden editorial-fade max-w-5xl mx-auto">
-            <div class="border-b-2 border-ink pb-8 mb-12 text-center">
-                <p class="text-[10px] uppercase tracking-[0.3em] text-burgundy font-semibold mb-3">03 — Pop Culture • Curated Sub-Section</p>
-                <h2 class="font-display text-5xl sm:text-6xl font-medium text-ink leading-none mb-4">ÉLAN <span class="italic font-serif font-normal text-burgundy">READS</span></h2>
-                <p class="text-sm sm:text-base text-muted max-w-2xl mx-auto font-light">A slow-media reading list exploring quiet luxury, literary paperbacks, cinema essays, and cultural criticism.</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-                <div class="border border-hairline bg-surface/40 p-6">
-                    <span class="text-[10px] uppercase tracking-[0.22em] text-burgundy font-semibold block mb-2">Essay • 01</span>
-                    <h3 class="font-serif text-2xl text-ink mb-2">Quiet Luxury &amp; Invisible Logos</h3>
-                    <p class="text-sm text-muted font-light leading-relaxed">Why minimalist silhouettes and unbranded tailoring replaced loud logomania across social feeds.</p>
+        <!-- ================= VIEW 03B: ÉLAN READS ================= -->
+        <section id="view-reads" class="view-section hidden editorial-fade max-w-6xl mx-auto">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ink/20 pb-3 mb-8">
+                <div class="flex items-center gap-3">
+                    <span class="elan-book-stamp" aria-hidden="true"><svg class="elan-book-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5c3.4-.9 6.2-.3 8.5 1.7v13c-2.3-2-5.1-2.6-8.5-1.7z"/><path d="M20.5 5.5c-3.4-.9-6.2-.3-8.5 1.7v13c2.3-2 5.1-2.6 8.5-1.7z"/></svg></span>
+                    <p class="text-[10px] uppercase tracking-[0.28em] text-muted">ÉLAN • Books, authors &amp; the stories that stay with us</p>
                 </div>
-                <div class="border border-hairline bg-surface/40 p-6">
-                    <span class="text-[10px] uppercase tracking-[0.22em] text-burgundy font-semibold block mb-2">Books • 02</span>
-                    <h3 class="font-serif text-2xl text-ink mb-2">The Return of the Paperback</h3>
-                    <p class="text-sm text-muted font-light leading-relaxed">How literary fiction became a cultural accessory in cafés, subways, and curated online communities.</p>
+                <p class="text-[10px] uppercase tracking-[0.2em] text-burgundy">Book Reviews / 004</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12" id="reads-book-index">
+                <button type="button" onclick="showReadReview('harry')" class="elan-book-card text-left border border-hairline bg-surface/40 p-5 hover:border-burgundy hover:bg-surface transition-colors group">
+                    <span class="elan-book-stamp absolute right-4 top-4 opacity-80" aria-hidden="true"><svg class="elan-book-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5c3.4-.9 6.2-.3 8.5 1.7v13c-2.3-2-5.1-2.6-8.5-1.7z"/><path d="M20.5 5.5c-3.4-.9-6.2-.3-8.5 1.7v13c2.3-2 5.1-2.6 8.5-1.7z"/></svg></span>
+                    <span class="text-[9px] uppercase tracking-[0.2em] text-burgundy">Book Review 001</span>
+                    <span class="block font-serif text-xl text-ink mt-2 group-hover:text-burgundy">The Magic That Never Left</span>
+                    <span class="block text-xs text-muted mt-1">Harry Potter and the Philosopher’s Stone · J.K. Rowling</span>
+                    <span class="block mt-4 text-[9px] uppercase tracking-[0.18em] text-burgundy">Read the review ↗</span>
+                </button>
+                <button type="button" onclick="showReadReview('circe')" class="elan-book-card text-left border border-hairline bg-surface/40 p-5 hover:border-burgundy hover:bg-surface transition-colors group">
+                    <span class="elan-book-stamp absolute right-4 top-4 opacity-80" aria-hidden="true"><svg class="elan-book-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5c3.4-.9 6.2-.3 8.5 1.7v13c-2.3-2-5.1-2.6-8.5-1.7z"/><path d="M20.5 5.5c-3.4-.9-6.2-.3-8.5 1.7v13c2.3-2 5.1-2.6 8.5-1.7z"/></svg></span>
+                    <span class="text-[9px] uppercase tracking-[0.2em] text-burgundy">Book Review 002</span>
+                    <span class="block font-serif text-xl text-ink mt-2 group-hover:text-burgundy">The Woman Behind the Myth</span>
+                    <span class="block text-xs text-muted mt-1">Circe · Madeline Miller</span>
+                    <span class="block mt-4 text-[9px] uppercase tracking-[0.18em] text-burgundy">Read the review ↗</span>
+                </button>
+                <button type="button" onclick="showReadReview('housemaid')" class="elan-book-card text-left border border-hairline bg-surface/40 p-5 hover:border-burgundy hover:bg-surface transition-colors group">
+                    <span class="elan-book-stamp absolute right-4 top-4 opacity-80" aria-hidden="true"><svg class="elan-book-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5c3.4-.9 6.2-.3 8.5 1.7v13c-2.3-2-5.1-2.6-8.5-1.7z"/><path d="M20.5 5.5c-3.4-.9-6.2-.3-8.5 1.7v13c2.3-2 5.1-2.6 8.5-1.7z"/></svg></span>
+                    <span class="text-[9px] uppercase tracking-[0.2em] text-burgundy">Book Review 003 · New</span>
+                    <span class="block font-serif text-xl text-ink mt-2 group-hover:text-burgundy">A Story That Keeps You Guessing</span>
+                    <span class="block text-xs text-muted mt-1">The Housemaid · Freida McFadden</span>
+                    <span class="block mt-4 text-[9px] uppercase tracking-[0.18em] text-burgundy">Read the review ↗</span>
+                </button>
+                <button type="button" onclick="showReadReview('witch')" class="elan-book-card text-left border border-hairline bg-surface/40 p-5 hover:border-burgundy hover:bg-surface transition-colors group">
+                    <span class="elan-book-stamp absolute right-4 top-4 opacity-80" aria-hidden="true"><svg class="elan-book-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5c3.4-.9 6.2-.3 8.5 1.7v13c-2.3-2-5.1-2.6-8.5-1.7z"/><path d="M20.5 5.5c-3.4-.9-6.2-.3-8.5 1.7v13c2.3-2 5.1-2.6 8.5-1.7z"/></svg></span>
+                    <span class="text-[9px] uppercase tracking-[0.2em] text-burgundy">Book Review 004 · New</span>
+                    <span class="block font-serif text-xl text-ink mt-2 group-hover:text-burgundy">The Witch: Reclaiming the Woman Behind the Myth</span>
+                    <span class="block text-xs text-muted mt-1">The Witch · Jules Michelet</span>
+                    <span class="block mt-4 text-[9px] uppercase tracking-[0.18em] text-burgundy">Read the review ↗</span>
+                </button>
+            </div>
+            <div id="reads-review-panels" aria-live="polite">
+
+            <div id="review-harry" class="hidden">
+            <div id="harry-potter-review" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center mb-14">
+                <div class="lg:col-span-5 relative bg-surface border border-hairline p-5 sm:p-8 flex items-center justify-center min-h-[420px]">
+                    <div class="relative w-full max-w-[290px] aspect-[2/3] bg-paper border border-ink/20 shadow-xl overflow-hidden flex items-center justify-center">
+                        <div class="text-center p-6">
+                            <span class="font-serif italic text-5xl text-burgundy">É</span>
+                            <p class="text-[9px] uppercase tracking-[0.2em] text-muted mt-3">Harry Potter • First Edition Cover</p>
+                            <label class="no-print mt-4 inline-block cursor-pointer border border-ink px-3 py-2 text-[9px] uppercase tracking-[0.16em] hover:bg-ink hover:text-paper">+ Replace Cover<input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'reads-harry-cover')"></label>
+                        </div>
+                        <img id="reads-harry-cover" src="images/reads-harry-potter-cover.jpg" alt="Okan Ürkmez's Turkish edition of Harry Potter and the Philosopher's Stone" onerror="this.classList.add('hidden')" class="absolute inset-0 w-full h-full object-cover cursor-zoom-in" onclick="openLightbox(this.src)">
+                    </div>
+                    <span class="absolute top-5 left-5 bg-paper text-burgundy px-3 py-1.5 text-[9px] uppercase tracking-[0.2em]">The First Book</span>
                 </div>
-                <div class="border border-hairline bg-surface/40 p-6">
-                    <span class="text-[10px] uppercase tracking-[0.22em] text-burgundy font-semibold block mb-2">Media • 03</span>
-                    <h3 class="font-serif text-2xl text-ink mb-2">Slow Journalism in a Fast Scroll</h3>
-                    <p class="text-sm text-muted font-light leading-relaxed">Why young readers still carve out time for long-form reporting, print aesthetics, and thoughtful interviews.</p>
+                <div class="lg:col-span-7 py-3">
+                    <p class="text-[10px] uppercase tracking-[0.28em] text-burgundy font-semibold mb-4">ÉLAN Reads • Book Review 001</p>
+                    <h2 class="font-display text-4xl sm:text-6xl leading-[0.98] text-ink mb-5">THE MAGIC THAT <em class="font-serif text-burgundy">NEVER LEFT.</em></h2>
+                    <p class="font-serif text-2xl leading-snug text-ink mb-5">Revisiting <em>Harry Potter and the Philosopher's Stone</em> — the book that opened the doors to the Wizarding World.</p>
+                    <p class="text-sm text-muted leading-relaxed mb-6">As a new screen adaptation brings renewed attention to the story, ÉLAN returns to the original novel to explore its writing, characters, world-building and enduring appeal. At its heart, this is a book about friendship, identity and finding a place to belong.</p>
+                    <div class="flex flex-wrap gap-x-5 gap-y-2 border-y border-hairline py-3 text-[10px] uppercase tracking-[0.16em] text-muted">
+                        <span>J.K. Rowling</span><span>•</span><span>1997</span><span>•</span><span>Fantasy</span><span>•</span><span>8 Min Read</span>
+                    </div>
+                    <div class="mt-6 flex flex-wrap gap-2">
+                        <span class="border border-hairline px-3 py-2 text-[9px] uppercase tracking-[0.15em]">Book Reviews</span>
+                        <span class="border border-hairline px-3 py-2 text-[9px] uppercase tracking-[0.15em]">Author Spotlight</span>
+                        <span class="border border-hairline px-3 py-2 text-[9px] uppercase tracking-[0.15em]">Reading Lists</span>
+                        <span class="border border-hairline px-3 py-2 text-[9px] uppercase tracking-[0.15em]">Book Excerpts</span>
+                    </div>
                 </div>
             </div>
-            <div class="text-center">
-                <button onclick="navigate('digital')" class="border border-ink px-6 py-2.5 text-[11px] uppercase tracking-[0.2em] text-ink hover:bg-ink hover:text-paper transition-colors cursor-pointer">← Back to Pop Culture Lead</button>
+
+            <article class="max-w-4xl mx-auto">
+                <div class="text-center mb-10">
+                    <p class="text-[10px] uppercase tracking-[0.25em] text-burgundy font-semibold mb-3">The Review</p>
+                    <h3 class="font-serif text-3xl sm:text-5xl leading-tight text-ink mb-5">Harry Potter and the Philosopher's Stone</h3>
+                    <p class="text-base sm:text-lg text-ink/80 italic leading-relaxed max-w-3xl mx-auto">J.K. Rowling's first Harry Potter novel is often remembered for its magical world, but its lasting appeal lies in something more familiar: the desire to belong, the discovery of identity and the importance of friendship.</p>
+                    <div class="flex flex-wrap justify-center gap-x-5 gap-y-2 text-[10px] uppercase tracking-[0.17em] text-muted border-y border-hairline py-3 mt-6"><span>By Okan Ürkmez</span><span>•</span><span>December 2026</span><span>•</span><span>ÉLAN READS</span></div>
+                </div>
+
+                <figure class="my-10 max-w-3xl mx-auto">
+                    <img src="images/IMG_9994 2.jpg" alt="Harry Potter book, illustrated pages and a Golden Snitch collectible" loading="lazy" class="w-full max-h-[760px] object-cover border border-hairline shadow-sm cursor-zoom-in" onclick="openLightbox(this.src)">
+                    <figcaption class="mt-3 text-xs text-muted italic text-center">A closer look at the pages and details of the Wizarding World.</figcaption>
+                </figure>
+                <div class="space-y-6 text-[16px] sm:text-[17px] leading-[1.82] text-ink/90 font-light">
+                    <p class="drop-cap">First published in 1997, <em>Harry Potter and the Philosopher's Stone</em> introduces readers to a world where magic exists alongside everyday life. At the centre of the story is Harry, a young boy who discovers that he is a wizard and begins a new life at Hogwarts School of Witchcraft and Wizardry.</p>
+                    <p>The premise may sound familiar today, but the novel's greatest achievement is the way it makes this world feel discoverable. Readers learn about magic at the same time as Harry does. Every letter, unfamiliar object, hidden location and new character becomes part of a shared experience of discovery.</p>
+
+                    <h4 class="font-serif text-2xl sm:text-3xl text-ink pt-4 border-b border-hairline pb-2">A Magical World Built on Ordinary Emotions</h4>
+                    <p>Before entering the wizarding world, Harry grows up feeling unwanted and overlooked. At Hogwarts, he begins to build relationships that help him understand friendship, confidence and self-worth. His arrival is not simply an adventure; it represents the possibility of finding a place where he belongs.</p>
+                    <p>Ron and Hermione are central to this journey. Their differences, disagreements and individual strengths make their friendship feel meaningful. The novel suggests that courage does not always mean facing danger alone. Sometimes, it means trusting the people who stand beside you.</p>
+
+                    <h4 class="font-serif text-2xl sm:text-3xl text-ink pt-4 border-b border-hairline pb-2">The Writing: Simple, Accessible and Imaginative</h4>
+                    <p>One of Rowling's most noticeable strengths is the accessibility of her writing. The language is direct, the dialogue is easy to follow and the chapters move between humour, suspense and emotional reflection. The reader is not overwhelmed with complicated explanations; instead, the rules and traditions of the wizarding world are introduced gradually.</p>
+                    <p>This simplicity can also be a limitation. Readers looking for complex prose, psychological depth or highly layered characterisation may find the writing relatively straightforward. Some supporting characters are introduced through recognisable personality types, and certain plot developments can be anticipated. Yet the novel's descriptive details and carefully placed clues keep the story engaging.</p>
+
+                    <h4 class="font-serif text-2xl sm:text-3xl text-ink pt-4 border-b border-hairline pb-2">Characters and the Meaning of Friendship</h4>
+                    <p>Harry's development is closely connected to the relationships he forms at Hogwarts. Ron brings humour and loyalty, while Hermione's intelligence and determination often help the group overcome difficulties. Their friendship is not perfect, but their differences become part of what makes them a strong team.</p>
+                    <p>Harry himself is an approachable protagonist: brave, curious and occasionally impulsive. In this first instalment, his identity is still developing, and the reader discovers the wizarding world alongside him. The supporting cast gives Hogwarts its personality, although some characters are drawn in broad strokes rather than explored in detail.</p>
+
+                    <figure class="my-10 border-y border-hairline py-8 text-center">
+                        <p class="font-serif text-2xl sm:text-3xl italic leading-snug text-burgundy max-w-3xl mx-auto">“The novel's greatest magic is its invitation to find a place where you belong.”</p>
+                        <figcaption class="mt-3 text-[9px] uppercase tracking-[0.2em] text-muted">ÉLAN Reads • Editorial observation</figcaption>
+                    </figure>
+
+                    <h4 class="font-serif text-2xl sm:text-3xl text-ink pt-4 border-b border-hairline pb-2">World-Building: The Novel's Greatest Strength</h4>
+                    <p>Hogwarts is arguably the book's most memorable achievement. Moving staircases, talking portraits, house rivalries, magical lessons and Quidditch matches create the impression of a place with its own history and everyday routines. It feels like more than a fictional school; it feels like somewhere readers could imagine living.</p>
+                    <p>The contrast between the ordinary world and the wizarding world is particularly effective. The Dursleys represent a restrictive environment in which Harry has little freedom, while Hogwarts offers the possibility of independence and belonging. The magical world is not presented as entirely perfect, either: rivalry, prejudice and competition exist within it, giving the setting greater complexity.</p>
+
+                    <h4 class="font-serif text-2xl sm:text-3xl text-ink pt-4 border-b border-hairline pb-2">What Doesn't Work as Well?</h4>
+                    <p>The novel follows familiar conventions of children's fantasy and boarding-school fiction, which can make some developments predictable. Certain characters and conflicts are relatively simple compared with the complexity readers may expect from later books in the series. The mystery surrounding the Philosopher's Stone gives the story a clear direction, although some revelations could have been developed with greater subtlety.</p>
+                    <p>These limitations should also be considered in the context of the book's role as the opening of a larger series. Its purpose is to introduce the characters, setting and central conflicts, leaving room for the world to expand in later instalments.</p>
+
+                    <h4 class="font-serif text-2xl sm:text-3xl text-ink pt-4 border-b border-hairline pb-2">The Final Verdict</h4>
+                    <p><em>Harry Potter and the Philosopher's Stone</em> succeeds because it combines an imaginative fantasy setting with emotions readers can recognise. Its writing may be simple, and some of its plot elements familiar, but its sense of discovery remains remarkably effective.</p>
+                    <p>The book is particularly rewarding for readers who enjoy coming-of-age stories, magical settings, friendship-centred narratives and mysteries. It may be less satisfying for those who prefer darker fantasy, complex prose or morally ambiguous characters.</p>
+                    <p>More than anything, the novel reminds us that the desire to find a place where we belong is universal. That is what makes Harry's first journey at Hogwarts worth revisiting.</p>
+                </div>
+
+                <figure class="my-10 max-w-4xl mx-auto">
+                    <img src="images/IMG_9995 2.jpg" alt="Harry Potter books and film editions with a wizarding wand and time-turner collectible" loading="lazy" class="w-full max-h-[760px] object-cover border border-hairline shadow-sm cursor-zoom-in" onclick="openLightbox(this.src)">
+                    <figcaption class="mt-3 text-xs text-muted italic text-center">A personal collection celebrating the world first introduced in the novel.</figcaption>
+                </figure>
+
+                <div class="my-12 grid grid-cols-1 sm:grid-cols-2 gap-5 border-y border-ink/20 py-7">
+                    <div><p class="text-[10px] uppercase tracking-[0.22em] text-burgundy font-semibold mb-3">Book Details</p><ul class="space-y-2 text-sm text-ink/80"><li><strong>Title:</strong> Harry Potter and the Philosopher's Stone</li><li><strong>Author:</strong> J.K. Rowling</li><li><strong>First published:</strong> 1997</li><li><strong>Genre:</strong> Fantasy / Children's Literature / Coming-of-Age</li><li><strong>Series:</strong> Harry Potter, Book One</li></ul></div>
+                    <div class="bg-surface p-5"><p class="text-[10px] uppercase tracking-[0.22em] text-burgundy font-semibold mb-3">ÉLAN Rating</p><p class="font-serif text-5xl text-ink">4.5<span class="text-2xl text-burgundy"> / 5</span></p><p class="text-sm text-muted leading-relaxed mt-3">An imaginative and emotionally engaging beginning to a world that continues to invite readers in.</p><p class="text-[10px] uppercase tracking-[0.17em] text-muted mt-4">Recommended for readers of fantasy and coming-of-age fiction</p></div>
+                </div>
+
+                <section class="my-12 border border-hairline bg-surface/50 p-6 sm:p-8">
+                    <p class="text-[10px] uppercase tracking-[0.24em] text-burgundy font-semibold mb-3">A New Chapter for the Book</p>
+                    <h4 class="font-serif text-2xl sm:text-3xl text-ink mb-4">The story returns to the screen</h4>
+                    <p class="text-sm sm:text-base leading-relaxed text-ink/80">A new television adaptation of the Harry Potter story is bringing renewed attention to the original novel. For readers, it offers an opportunity to revisit the book and consider how its characters, settings and details may be reimagined on screen. But the starting point remains the same: the pages that first introduced readers to Hogwarts.</p>
+                    <p class="text-[10px] uppercase tracking-[0.17em] text-muted mt-4">ÉLAN perspective • The book remains at the centre of the story.</p>
+                </section>
+            </article>
+
             </div>
+
+            <div id="review-circe" class="hidden">
+            <div class="border-t-2 border-ink mt-20 pt-12" id="circe-review">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center mb-14">
+                    <figure class="lg:col-span-5">
+                        <img src="images/reads-circe-cover.jpg" alt="Okan Ürkmez’s copy of Circe by Madeline Miller" class="w-full max-h-[760px] object-cover border border-hairline shadow-sm cursor-zoom-in" onclick="openLightbox(this.src)" loading="lazy">
+                        <figcaption class="mt-3 text-xs text-muted italic text-center">Madeline Miller’s Circe — personal copy photographed for ÉLAN READS.</figcaption>
+                    </figure>
+                    <div class="lg:col-span-7">
+                        <p class="text-[10px] uppercase tracking-[0.28em] text-burgundy font-semibold mb-4">ÉLAN Reads • Book Review 002</p>
+                        <h2 class="font-display text-4xl sm:text-6xl leading-[0.98] text-ink mb-5">THE WOMAN <em class="font-serif text-burgundy">BEHIND THE MYTH.</em></h2>
+                        <p class="font-serif text-2xl leading-snug text-ink mb-5"><em>Circe</em> by Madeline Miller — a familiar myth retold through the voice of the woman at its centre.</p>
+                        <p class="text-sm text-muted leading-relaxed mb-6">A literary reimagining of Greek mythology that explores exile, identity, desire, motherhood and the difficult work of becoming independent.</p>
+                        <div class="flex flex-wrap gap-x-5 gap-y-2 border-y border-hairline py-3 text-[10px] uppercase tracking-[0.16em] text-muted"><span>Madeline Miller</span><span>•</span><span>2018</span><span>•</span><span>Mythological Fiction</span><span>•</span><span>9 Min Read</span></div>
+                    </div>
+                </div>
+
+                <article class="max-w-4xl mx-auto">
+                    <header class="text-center mb-10">
+                        <p class="text-[10px] uppercase tracking-[0.25em] text-burgundy font-semibold mb-3">The Review</p>
+                        <h3 class="font-serif text-3xl sm:text-5xl leading-tight text-ink mb-5">Circe: The Woman Behind the Myth</h3>
+                        <p class="text-base sm:text-lg text-ink/80 italic leading-relaxed max-w-3xl mx-auto">In a world ruled by gods, power and immortality, Madeline Miller gives a voice to one of Greek mythology’s most misunderstood figures. Circe is no longer simply a sorceress in someone else’s story; she becomes the author of her own.</p>
+                        <div class="flex flex-wrap justify-center gap-x-5 gap-y-2 text-[10px] uppercase tracking-[0.17em] text-muted border-y border-hairline py-3 mt-6"><span>By Okan Ürkmez</span><span>•</span><span>December 2026</span><span>•</span><span>ÉLAN READS</span></div>
+                    </header>
+
+                    <div class="space-y-6 text-[16px] sm:text-[17px] leading-[1.82] text-ink/90 font-light">
+                        <p class="drop-cap">What happens when a character who has always existed in the background of someone else’s story finally gets to tell her own? In <em>Circe</em>, first published in 2018, Madeline Miller reimagines one of Greek mythology’s most fascinating figures. Known in Homer’s <em>Odyssey</em> as the enchantress who transforms Odysseus’s men into pigs, Circe is presented here as a complex woman whose story extends far beyond her encounters with legendary heroes.</p>
+                        <p>The novel takes readers into the world of Greek mythology, but its central concern is not simply gods, monsters or heroic journeys. It is the experience of being different, the search for identity and the difficult process of gaining control over one’s own life.</p>
+
+                        <h4 class="font-serif text-2xl sm:text-3xl text-ink pt-4 border-b border-hairline pb-2">From the Margins of Olympus</h4>
+                        <p>Born into the family of the Titans, Circe never quite belongs. Unlike the other gods, she does not initially possess the beauty, influence or authority expected of her position. Her difference makes her an outsider, even within her own family.</p>
+                        <p>As she discovers her ability to practise witchcraft, Circe develops a power that challenges the expectations placed upon her. Her exile on the island of Aiaia becomes both a punishment and an opportunity for transformation. Away from the judgement of the gods, she begins to understand her abilities and the person she wants to become.</p>
+
+                        <h4 class="font-serif text-2xl sm:text-3xl text-ink pt-4 border-b border-hairline pb-2">A Different Kind of Female Power</h4>
+                        <p>One of the novel’s strongest elements is its portrayal of female power. Circe is not presented as a perfect heroine. She makes mistakes, experiences jealousy, struggles with loneliness and sometimes allows her emotions to influence her decisions. These imperfections make her feel human despite her divine origins.</p>
+                        <p>Her strength does not come only from magic. It develops through survival, difficult choices and the gradual process of defining herself outside the expectations of others. Miller invites readers to reconsider how women are represented in traditional mythology, giving a once-marginal figure her own motivations, fears and ambitions.</p>
+
+                        <h4 class="font-serif text-2xl sm:text-3xl text-ink pt-4 border-b border-hairline pb-2">The Beauty of the Writing</h4>
+                        <p>Miller’s prose is lyrical and atmospheric, creating a world that feels both ancient and emotionally immediate. The descriptions of Aiaia, the natural landscape and the transformations throughout the story contribute to its dreamlike quality.</p>
+                        <p>However, the writing is not always fast-paced. Some passages focus more on reflection, emotional development and atmosphere than on action. Readers who prefer plot-driven fantasy may find parts of the novel slower than expected. For readers who enjoy character-centred literature, this deliberate pace allows Circe’s transformation to feel gradual and meaningful.</p>
+
+                        <h4 class="font-serif text-2xl sm:text-3xl text-ink pt-4 border-b border-hairline pb-2">Isolation, Love and Self-Discovery</h4>
+                        <p>Although rooted in mythology, the novel’s central themes are recognisable. Isolation separates Circe from the world she once knew, but it also gives her space to discover her identity. Love brings connection and vulnerability, but it also brings disappointment and difficult choices.</p>
+                        <p>Perhaps the most interesting question the novel raises is whether freedom is possible without sacrifice. Circe’s journey suggests that becoming independent often requires confronting the expectations and attachments that have shaped us.</p>
+
+                        <h4 class="font-serif text-2xl sm:text-3xl text-ink pt-4 border-b border-hairline pb-2">What Could Be Stronger?</h4>
+                        <p>Despite its strengths, <em>Circe</em> may not appeal to every reader. Its reflective narrative occasionally slows the momentum, particularly when internal thoughts take priority over external events. Some supporting characters also remain less developed than Circe herself.</p>
+                        <p>Readers unfamiliar with Greek mythology may find the number of mythological figures and references challenging at first. Although the novel can be read independently, recognising some of its mythological background can add another layer to the experience.</p>
+
+                        <h4 class="font-serif text-2xl sm:text-3xl text-ink pt-4 border-b border-hairline pb-2">When Circe Meets the Screen</h4>
+                        <p>Comparing Miller’s novel with Christopher Nolan’s <em>The Odyssey</em> requires an important distinction: the film is an adaptation of Homer’s ancient epic, not of Miller’s novel. The two works therefore approach Circe from different literary starting points.</p>
+                        <p>Personally, I found the film’s interpretation of Circe disappointing after encountering the character through Miller’s novel. The Circe I met on the page is emotionally layered, independent and deeply shaped by rejection, isolation and the search for self-definition. The film presents a shorter, darker encounter with Odysseus and his men, placing greater emphasis on her frightening transformation of the sailors than on a sustained inner journey.</p>
+                        <p>My disappointment is not a judgement of Samantha Morton’s acting. It is a response to the adaptation’s choices and to the distance between the character I had come to know in the novel and the figure presented on screen. A film cannot contain every dimension of a book, but I missed the emotional space that makes Miller’s Circe so compelling.</p>
+                        <p>This response is part of a wider critical discussion, although opinions are not unanimous. In <em>The Conversation</em>, classicist Allison Glazebrook argues that Nolan’s adaptation changes the way Homer’s women are represented, while comparative-literature lecturer Bailey Sincox reads the film’s Circe as a figure of resistance to male violence and notes that some critics found the portrayal reductive while others found it compellingly human. The <em>Los Angeles Times</em> also describes the film’s encounter as shorter and more horror-oriented than the episode in Homer’s poem. These are critics’ interpretations, not a measurement of audience consensus.</p>
+                        <p>For me, the most compelling Circe remains the one in Miller’s book: a woman whose power is not defined solely by the magic she possesses, but by the life she builds for herself.</p>
+
+                        <h4 class="font-serif text-2xl sm:text-3xl text-ink pt-4 border-b border-hairline pb-2">The Final Verdict</h4>
+                        <p><em>Circe</em> is a thoughtful and beautifully written reimagining of Greek mythology. Its greatest strength lies in its central character, whose journey from exclusion to self-discovery gives a familiar myth a new emotional perspective.</p>
+                        <p>It is not simply a story about magic or the gods. It is about identity, independence and the courage to define yourself when the world has already decided who you should be. For readers interested in mythology, feminist reinterpretations, literary fantasy and emotionally complex female characters, it is a rewarding choice.</p>
+                        <p>Ultimately, Miller’s novel reminds us that even the figures we think we know may have stories we have never truly heard.</p>
+                    </div>
+
+                    <div class="my-12 grid grid-cols-1 sm:grid-cols-2 gap-5 border-y border-ink/20 py-7">
+                        <div><p class="text-[10px] uppercase tracking-[0.22em] text-burgundy font-semibold mb-3">Book Details</p><ul class="space-y-2 text-sm text-ink/80"><li><strong>Title:</strong> Circe</li><li><strong>Author:</strong> Madeline Miller</li><li><strong>First published:</strong> 2018</li><li><strong>Turkish publisher:</strong> İthaki Yayınları</li><li><strong>Genre:</strong> Mythological Fiction / Literary Fantasy</li></ul></div>
+                        <div class="bg-surface p-5"><p class="text-[10px] uppercase tracking-[0.22em] text-burgundy font-semibold mb-3">ÉLAN Rating</p><p class="font-serif text-5xl text-ink">4.5<span class="text-2xl text-burgundy"> / 5</span></p><p class="text-sm text-muted leading-relaxed mt-3">A lyrical, character-driven retelling that gives its heroine room to become her own person.</p></div>
+                    </div>
+
+                    <section class="my-12 border border-hairline bg-surface/50 p-6 sm:p-8">
+                        <p class="text-[10px] uppercase tracking-[0.24em] text-burgundy font-semibold mb-3">Sources &amp; Further Reading</p>
+                        <ol class="list-decimal pl-5 space-y-3 text-sm text-ink/80 leading-relaxed">
+                            <li>Sincox, B. (2026, August 6). <em>Why Christopher Nolan turned Circe into a vindictive witch.</em> The Conversation. <a href="https://theconversation.com/why-christopher-nolan-turned-circe-into-a-vindictive-witch-288882" target="_blank" rel="noopener noreferrer" class="underline hover:text-burgundy">Read the analysis</a>.</li>
+                            <li>Glazebrook, A. (2026, August 3). <em>Christopher Nolan’s The Odyssey disappoints in its portrayal of Homer’s women.</em> The Conversation. <a href="https://theconversation.com/christopher-nolans-the-odyssey-disappoints-in-its-portrayal-of-homers-women-288694" target="_blank" rel="noopener noreferrer" class="underline hover:text-burgundy">Read the analysis</a>.</li>
+                            <li><em>How Christopher Nolan shaped Homer’s ‘Odyssey’ for the screen.</em> (2026, July 21). Los Angeles Times. <a href="https://www.latimes.com/entertainment-arts/movies/story/2026-07-21/how-christopher-nolan-changed-homer-odyssey-for-screen" target="_blank" rel="noopener noreferrer" class="underline hover:text-burgundy">Read the film analysis</a>.</li>
+                            <li><em>Sex, beds and grisly executions: what Christopher Nolan’s The Odyssey changed, invented – and left out.</em> (2026, July 20). The Guardian. <a href="https://www.theguardian.com/film/2026/jul/20/the-odyssey-what-christopher-nolan-changed-invented-left-out" target="_blank" rel="noopener noreferrer" class="underline hover:text-burgundy">Read the comparison</a>.</li>
+                        </ol>
+                        <p class="text-xs text-muted italic mt-4">Audience reactions vary. The sources above are published criticism and analysis; they should not be read as a representative audience survey.</p>
+                    </section>
+                </article>
+            </div>
+            </div>
+
+
+            <section id="review-housemaid" class="hidden border-t-2 border-ink mt-8 pt-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center mb-14">
+                    <figure class="lg:col-span-5">
+                        <img src="images/reads-housemaid-cover.jpg" alt="Okan Ürkmez’s copy of The Housemaid by Freida McFadden" class="w-full max-h-[760px] object-cover border border-hairline shadow-sm cursor-zoom-in" onclick="openLightbox(this.src)" loading="lazy">
+                        <figcaption class="mt-3 text-xs text-muted italic text-center">Freida McFadden’s The Housemaid — personal copy photographed for ÉLAN READS.</figcaption>
+                    </figure>
+                    <div class="lg:col-span-7">
+                        <p class="text-[10px] uppercase tracking-[0.28em] text-burgundy font-semibold mb-4">ÉLAN Reads • Book Review 003</p>
+                        <h2 class="font-display text-4xl sm:text-6xl leading-[0.98] text-ink mb-5">A STORY THAT <em class="font-serif text-burgundy">KEEPS YOU GUESSING.</em></h2>
+                        <p class="font-serif text-2xl leading-snug text-ink mb-5"><em>The Housemaid</em> by Freida McFadden — a psychological thriller built on secrets, manipulation and shifting assumptions.</p>
+                        <p class="text-sm text-muted leading-relaxed mb-6">A seemingly perfect household becomes the setting for a tense story in which appearances are unreliable and every character seems to have something to hide.</p>
+                        <div class="flex flex-wrap gap-x-5 gap-y-2 border-y border-hairline py-3 text-[10px] uppercase tracking-[0.16em] text-muted"><span>Freida McFadden</span><span>•</span><span>2022</span><span>•</span><span>Psychological Thriller</span><span>•</span><span>7 Min Read</span></div>
+                    </div>
+                </div>
+                <article class="max-w-4xl mx-auto">
+                    <header class="text-center mb-10">
+                        <p class="text-[10px] uppercase tracking-[0.25em] text-burgundy font-semibold mb-3">The Review</p>
+                        <h3 class="font-serif text-3xl sm:text-5xl leading-tight text-ink mb-5">The Housemaid: A Story That Keeps You Guessing</h3>
+                        <p class="text-base sm:text-lg text-ink/80 italic leading-relaxed max-w-3xl mx-auto">Freida McFadden builds a psychological thriller around secrets, manipulation and the danger of judging people too quickly. Just when readers think they understand the characters, the story changes direction.</p>
+                        <div class="flex flex-wrap justify-center gap-x-5 gap-y-2 text-[10px] uppercase tracking-[0.17em] text-muted border-y border-hairline py-3 mt-6"><span>By Okan Ürkmez</span><span>•</span><span>December 2026</span><span>•</span><span>ÉLAN READS</span></div>
+                    </header>
+                    <div class="space-y-6 text-[16px] sm:text-[17px] leading-[1.82] text-ink/90 font-light">
+                        <p class="drop-cap">At first glance, the Winchester family seems to have everything: a beautiful home, financial comfort and the appearance of a perfect life. When Millie gets a job as their housemaid, she enters a household that gradually becomes more unsettling than she could have imagined.</p>
+                        <p>Nina Winchester’s unpredictable behaviour and the tension within the family create an atmosphere in which something always feels wrong. As Millie becomes more involved in their lives, the boundaries between trust, fear and manipulation begin to blur. <em>The Housemaid</em> encourages readers to question what they see and, more importantly, what they believe.</p>
+                        <h4 class="font-serif text-2xl sm:text-3xl text-ink pt-4 border-b border-hairline pb-2">The Art of the Twist</h4>
+                        <p>One of the novel’s most effective qualities is its ability to misdirect the reader. For much of the story, Nina appears to be the character readers should be suspicious of. Her behaviour makes it easy to form assumptions about her intentions.</p>
+                        <p>The story gradually challenges that first impression. McFadden changes the reader’s understanding of the household and its power dynamics, turning earlier scenes into something that can be interpreted differently. This shift is the novel’s central pleasure: the feeling that the reader has been looking in the wrong direction.</p>
+                        <h4 class="font-serif text-2xl sm:text-3xl text-ink pt-4 border-b border-hairline pb-2">Millie and the Power of Appearances</h4>
+                        <p>Millie is an interesting protagonist because her circumstances and past are not immediately clear. Her position as an employee living under someone else’s roof places her in a vulnerable position, while the people who appear to have control are not necessarily the ones holding all the power.</p>
+                        <p>The relationship between Nina and Andrew is central to the novel’s psychological tension. Rather than presenting danger in an obvious way, McFadden plays with the contrast between public appearances and private behaviour.</p>
+                        <h4 class="font-serif text-2xl sm:text-3xl text-ink pt-4 border-b border-hairline pb-2">What Could Be Stronger?</h4>
+                        <p>Although the twists are entertaining, some developments may feel deliberately dramatic. The writing is straightforward and accessible, which makes the novel easy to read, but readers looking for more subtle prose or deeper psychological exploration may find certain elements less developed.</p>
+                        <p>Some character motivations and plot developments also rely heavily on dramatic revelations. The book is enjoyable, although not every aspect feels equally convincing.</p>
+                        <h4 class="font-serif text-2xl sm:text-3xl text-ink pt-4 border-b border-hairline pb-2">A Personal Note by Okan Ürkmez</h4>
+                        <p>I genuinely enjoyed reading <em>The Housemaid</em>. What I appreciated most was the way the story kept changing my expectations. I initially suspected Nina and assumed she would be the main antagonist. Discovering that her husband, Andrew, was the real source of danger genuinely surprised me.</p>
+                        <p>I would describe the novel as an entertaining and engaging psychological thriller rather than a particularly complex literary work. Its strongest quality is the way it keeps readers curious and encourages them to continue turning the pages. It was a good reading experience, even though I would have liked some aspects of the story to be explored in greater depth.</p>
+                        <div class="border border-burgundy/30 bg-surface/50 p-5 sm:p-6">
+                            <p class="text-[10px] uppercase tracking-[0.2em] text-burgundy font-semibold mb-2">Spoiler Note · Personal Reaction</p>
+                            <p class="text-sm leading-relaxed">I expected Nina to be the main antagonist, so discovering that Andrew was the real threat was the twist that surprised me most. This is the moment that made me reconsider the characters and the assumptions I had made while reading.</p>
+                        </div>
+                        <h4 class="font-serif text-2xl sm:text-3xl text-ink pt-4 border-b border-hairline pb-2">The Final Verdict</h4>
+                        <p><em>The Housemaid</em> is an enjoyable psychological thriller that succeeds in keeping its readers guessing. Its accessible writing, fast-moving plot and unexpected revelations make it an appealing choice for readers who enjoy suspense and dramatic twists.</p>
+                        <p>It may not offer the deepest character exploration or the most subtle writing, but it delivers an entertaining reading experience. For anyone looking for a book that constantly challenges their assumptions about its characters, it is worth discovering.</p>
+                    </div>
+                    <div class="my-12 grid grid-cols-1 sm:grid-cols-2 gap-5 border-y border-ink/20 py-7">
+                        <div><p class="text-[10px] uppercase tracking-[0.22em] text-burgundy font-semibold mb-3">Book Details</p><ul class="space-y-2 text-sm text-ink/80"><li><strong>Title:</strong> The Housemaid</li><li><strong>Author:</strong> Freida McFadden</li><li><strong>First published:</strong> 2022</li><li><strong>Genre:</strong> Psychological Thriller / Suspense</li></ul></div>
+                        <div class="bg-surface p-5"><p class="text-[10px] uppercase tracking-[0.22em] text-burgundy font-semibold mb-3">ÉLAN Rating</p><p class="font-serif text-5xl text-ink">3.5<span class="text-2xl text-burgundy"> / 5</span></p><p class="text-sm text-muted leading-relaxed mt-3">An entertaining page-turner with a memorable twist, even if not every part feels equally convincing.</p></div>
+                    </div>
+                </article>
+            </section>
+
+
+            <section id="review-witch" class="hidden border-t-2 border-ink mt-8 pt-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center mb-14">
+                    <figure class="lg:col-span-5">
+                        <img src="images/reads-witch-cover.jpg" alt="Okan Ürkmez’s copy of The Witch by Jules Michelet" class="w-full max-h-[760px] object-cover border border-hairline shadow-sm cursor-zoom-in" onclick="openLightbox(this.src)" loading="lazy">
+                        <figcaption class="mt-3 text-xs text-muted italic text-center">Jules Michelet’s The Witch — personal copy photographed for ÉLAN READS.</figcaption>
+                    </figure>
+                    <div class="lg:col-span-7">
+                        <p class="text-[10px] uppercase tracking-[0.28em] text-burgundy font-semibold mb-4">ÉLAN Reads • Book Review 004</p>
+                        <h2 class="font-display text-4xl sm:text-6xl leading-[0.98] text-ink mb-5">THE WITCH: <em class="font-serif text-burgundy">BEYOND THE MYTH.</em></h2>
+                        <p class="font-serif text-2xl leading-snug text-ink mb-5"><em>The Witch</em> by Jules Michelet — a provocative nineteenth-century interpretation of witchcraft, women, knowledge and power.</p>
+                        <p class="text-sm text-muted leading-relaxed mb-6">Rather than treating the witch only as a figure of fear, Michelet reimagines her as a woman connected to nature and knowledge, pushed to the margins by the structures of her time.</p>
+                        <div class="flex flex-wrap gap-x-5 gap-y-2 border-y border-hairline py-3 text-[10px] uppercase tracking-[0.16em] text-muted"><span>Jules Michelet</span><span>•</span><span>1862</span><span>•</span><span>History / Cultural History</span><span>•</span><span>9 Min Read</span></div>
+                    </div>
+                </div>
+                <article class="max-w-4xl mx-auto">
+                    <header class="text-center mb-10">
+                        <p class="text-[10px] uppercase tracking-[0.25em] text-burgundy font-semibold mb-3">The Review</p>
+                        <h3 class="font-serif text-3xl sm:text-5xl leading-tight text-ink mb-5">The Witch: Reclaiming the Woman Behind the Myth</h3>
+                        <p class="text-base sm:text-lg text-ink/80 italic leading-relaxed max-w-3xl mx-auto">What if the figure history taught us to fear was also a woman whose knowledge, independence and difference made her a target? Jules Michelet revisits witchcraft through a strikingly different perspective.</p>
+                        <div class="flex flex-wrap justify-center gap-x-5 gap-y-2 text-[10px] uppercase tracking-[0.17em] text-muted border-y border-hairline py-3 mt-6"><span>By Okan Ürkmez</span><span>•</span><span>December 2026</span><span>•</span><span>ÉLAN READS</span></div>
+                    </header>
+                    <div class="space-y-6 text-[16px] sm:text-[17px] leading-[1.82] text-ink/90 font-light">
+                        <p class="drop-cap">For centuries, the word “witch” has been associated with darkness, supernatural powers and fear. In literature and popular culture, witches are often portrayed as mysterious women who exist outside the boundaries of ordinary society. But where did this image come from, and what does it reveal about the societies that created it?</p>
+                        <p>In <em>The Witch</em> (<em>La Sorcière</em>), first published in 1862, French historian Jules Michelet approaches these questions from an unusual perspective. Rather than presenting the witch simply as a symbol of evil, he reimagines her as a woman shaped by exclusion, social oppression and the struggle to preserve knowledge.</p>
+                        <h4 class="font-serif text-2xl sm:text-3xl text-ink pt-4 border-b border-hairline pb-2">A Woman Outside the System</h4>
+                        <p>One of the central ideas of the book is that the witch represents a woman who exists beyond the accepted structures of her society. Michelet associates her with nature, traditional knowledge, healing and practices outside established religious and social systems.</p>
+                        <p>This interpretation gives the witch a different meaning. Instead of seeing her only as a dangerous figure, Michelet encourages readers to consider how women who possessed knowledge or operated outside accepted boundaries could become objects of suspicion. The book raises an enduring question: were some women feared because of what they supposedly practised, or because of the independence and influence they represented?</p>
+                        <h4 class="font-serif text-2xl sm:text-3xl text-ink pt-4 border-b border-hairline pb-2">The Connection Between Women and Nature</h4>
+                        <p>Nature plays an important role throughout Michelet’s interpretation. The witch is closely associated with plants, healing, traditional remedies and knowledge passed between generations. Nature becomes more than a setting for supernatural practices; it represents an alternative source of knowledge.</p>
+                        <p>This is one of the most interesting aspects of the book. Michelet draws attention to forms of knowledge that were often excluded from official institutions. At the same time, his portrayal should not be taken to mean that every woman accused of witchcraft was a healer or that historical accusations had a single explanation.</p>
+                        <h4 class="font-serif text-2xl sm:text-3xl text-ink pt-4 border-b border-hairline pb-2">Fear, Religion and the Power to Control</h4>
+                        <p>Michelet examines the atmosphere of fear surrounding witchcraft accusations and the role of religious and judicial institutions in persecution. The witch becomes a figure through which he explores authority, punishment and exclusion.</p>
+                        <p>His argument is passionate and openly critical of institutional religious power, reflecting his own nineteenth-century political and anti-clerical views. This perspective gives the book much of its force, but it also shapes the way historical events and people are presented.</p>
+                        <h4 class="font-serif text-2xl sm:text-3xl text-ink pt-4 border-b border-hairline pb-2">A Historical Book or a Literary Interpretation?</h4>
+                        <p>One important point is the book’s relationship with historical evidence. Michelet consulted historical documents, judicial records and earlier writings. In the preface to the second edition, he defended the documentary foundations of his work and referred to legal records and archival materials.</p>
+                        <p>However, <em>The Witch</em> should not be read as a fully objective modern historical study. It combines historical references with imagination, emotional language and broad interpretations of the past. Michelet attempts to reconstruct the experiences of people whose voices were rarely preserved in historical records.</p>
+                        <p>This approach gives the book its literary power, but it also creates limitations. Modern scholarship has questioned several of Michelet’s historical claims, particularly his romanticised image of the witch and some of his generalisations about medieval society and witchcraft. The book is therefore most valuable when read as a nineteenth-century interpretation of witchcraft, not as a definitive account of the history of witch trials.</p>
+                        <h4 class="font-serif text-2xl sm:text-3xl text-ink pt-4 border-b border-hairline pb-2">Why the Book Still Matters</h4>
+                        <p>Although <em>The Witch</em> was published more than 160 years ago, its central questions continue to attract attention. The relationship between women, knowledge, independence and social expectations remains an important subject of discussion.</p>
+                        <p>Michelet helped contribute to a more sympathetic cultural image of the witch. Instead of seeing her exclusively as a frightening supernatural figure, readers could consider her as a symbol of resistance and as a woman whose story deserved to be heard. His work has since been discussed in relation to feminist thought and the cultural history of witchcraft.</p>
+                        <h4 class="font-serif text-2xl sm:text-3xl text-ink pt-4 border-b border-hairline pb-2">A Personal Note by Okan Ürkmez</h4>
+                        <p>What I particularly enjoyed about <em>The Witch</em> was how informative and engaging I found it. Despite dealing with a subject that could easily become complicated or difficult to follow, the book kept my interest through its storytelling and the different perspectives it introduced.</p>
+                        <p>I especially appreciated the way Michelet approached the figure of the witch from a different angle. Rather than accepting the traditional image of a dangerous woman associated with evil, the book encourages readers to think about the social conditions that shaped this image.</p>
+                        <p>Although I initially approached it as a book about witchcraft, I found myself thinking about history, social judgement and the way certain images are created and preserved over generations. I would recommend approaching its historical claims with curiosity and a critical perspective: Michelet’s interpretation is fascinating, but it is not the final word on the history of witchcraft.</p>
+                        <h4 class="font-serif text-2xl sm:text-3xl text-ink pt-4 border-b border-hairline pb-2">The Final Verdict</h4>
+                        <p><em>The Witch</em> is an unusual and thought-provoking work that challenges the traditional image of witchcraft. Its greatest strength lies in its interpretation of the witch as more than a supernatural figure. Through themes of nature, knowledge, gender and institutional power, Michelet creates a narrative that encourages readers to reconsider the relationship between history and social perception.</p>
+                        <p>Its historical interpretations are sometimes romanticised, and its emotional narrative does not always follow the standards of modern historical research. Readers looking for a strictly factual academic account of witch trials may therefore need additional historical sources. For readers interested in women's history, the history of ideas and the cultural meaning of witchcraft, however, it offers a fascinating starting point.</p>
+                        <p>Ultimately, <em>The Witch</em> is not only a book about women accused of practising magic. It is also a book about who gets to define what is acceptable, whose knowledge is recognised and whose stories are remembered.</p>
+                    </div>
+                    <div class="my-12 grid grid-cols-1 sm:grid-cols-2 gap-5 border-y border-ink/20 py-7">
+                        <div><p class="text-[10px] uppercase tracking-[0.22em] text-burgundy font-semibold mb-3">Book Details</p><ul class="space-y-2 text-sm text-ink/80"><li><strong>Title:</strong> The Witch</li><li><strong>Original title:</strong> La Sorcière</li><li><strong>Author:</strong> Jules Michelet</li><li><strong>First published:</strong> 1862</li><li><strong>Turkish publisher:</strong> Mirhan Kitap</li><li><strong>Translator:</strong> Simay Toy</li><li><strong>Genre:</strong> History / Cultural History / Historical Essay</li></ul></div>
+                        <div class="bg-surface p-5"><p class="text-[10px] uppercase tracking-[0.22em] text-burgundy font-semibold mb-3">ÉLAN Rating</p><p class="font-serif text-5xl text-ink">4<span class="text-2xl text-burgundy"> / 5</span></p><p class="text-sm text-muted leading-relaxed mt-3">An engaging and informative historical interpretation that invites readers to look beyond the myths.</p></div>
+                    </div>
+                    <section class="my-12 border border-hairline bg-surface/50 p-6 sm:p-8">
+                        <p class="text-[10px] uppercase tracking-[0.24em] text-burgundy font-semibold mb-3">Sources &amp; Further Reading</p>
+                        <ol class="list-decimal pl-5 space-y-3 text-sm text-ink/80 leading-relaxed">
+                            <li>Petitier, P. (2024). <em>La pensée sorcière: Michelet 1862.</em> CNRS Éditions. <a href="https://www.cnrseditions.fr/catalogue/histoire/la-pensee-sorciere/" target="_blank" rel="noopener noreferrer" class="underline hover:text-burgundy">Read the scholarly overview</a>.</li>
+                            <li>Picazo, M. D. (2004). <em>La autenticidad de la Historia imaginada. Un ejemplo: La sorcière de Jules Michelet.</em> Thélème, 19, 107–116. <a href="https://revistas.ucm.es/index.php/THEL/en/article/view/THEL0404110107A" target="_blank" rel="noopener noreferrer" class="underline hover:text-burgundy">Read the academic article</a>.</li>
+                            <li>Ancery, P. (2021, updated 2025). <em>La Sorcière de Jules Michelet, histoire d’un livre sulfureux.</em> RetroNews. <a href="https://www.retronews.fr/religions/echo-de-presse/2021/07/23/la-sorciere-de-jules-michelet-histoire-dun-livre-sulfureux" target="_blank" rel="noopener noreferrer" class="underline hover:text-burgundy">Read the historical reception</a>.</li>
+                            <li>Michelet, J. (1862). <em>La Sorcière — Avis de la deuxième édition.</em> Classiques des sciences sociales, Université du Québec à Chicoutimi. <a href="https://classiques.uqam.ca/classiques/michelet_jules/sorciere/sorciere_avis_2e_edition.html" target="_blank" rel="noopener noreferrer" class="underline hover:text-burgundy">Read the author's preface</a>.</li>
+                        </ol>
+                        <p class="text-xs text-muted italic mt-4">Historical note: Michelet’s book is a nineteenth-century interpretation combining documentary references with literary and imaginative reconstruction. It should not be treated as a definitive modern history of witch trials.</p>
+                    </section>
+                </article>
+            </section>
+
+            </div> <!-- /reads-review-panels -->
+
+            <div class="border-t border-hairline pt-6 flex flex-wrap items-center justify-between gap-4">
+                <p class="font-serif italic text-xl text-ink">Books, authors and stories worth discovering.</p>
+                <button onclick="navigate('home')" class="text-[10px] uppercase tracking-[0.2em] text-ink hover:text-burgundy cursor-pointer">← Back to ÉLAN</button>
+            </div>
+        </section>
+
+        <!-- ================= VIEW 03C: ÉLAN SELECTS ================= -->
+        <section id="view-selects" class="view-section hidden editorial-fade max-w-6xl mx-auto">
+            <div class="border-b-2 border-ink pb-8 mb-10">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                    <span class="text-[10px] uppercase tracking-[0.28em] text-burgundy font-semibold">The ÉLAN Curated Guide • Issue 01</span>
+                    <span class="text-[10px] uppercase tracking-[0.2em] text-muted">Read • Listen • Movie</span>
+                </div>
+                <h1 class="font-display text-5xl sm:text-7xl lg:text-8xl leading-[0.9] tracking-tight text-ink">ÉLAN <em class="font-serif text-burgundy">SELECTS.</em></h1>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-end mt-7">
+                    <p class="font-serif text-2xl sm:text-3xl leading-snug text-ink">Things to read, sounds to hear, films to remember.</p>
+                    <p class="text-sm text-muted leading-relaxed md:text-right">A considered edit of books, music and cinema. Stories worth reading, sounds worth hearing and films worth talking about.</p>
+                </div>
+            </div>
+
+            <nav aria-label="ÉLAN Selects categories" class="flex flex-wrap gap-2 mb-12">
+                <a href="#select-weekly" class="border border-ink px-4 py-2 text-[10px] uppercase tracking-[0.2em] hover:bg-ink hover:text-paper transition-colors">The Weekly Edit ↓</a>
+                <a href="#select-read" class="border border-hairline px-4 py-2 text-[10px] uppercase tracking-[0.2em] hover:border-burgundy hover:text-burgundy transition-colors">Read</a>
+                <a href="#select-listen" class="border border-hairline px-4 py-2 text-[10px] uppercase tracking-[0.2em] hover:border-burgundy hover:text-burgundy transition-colors">Listen</a>
+                <a href="#select-movie" class="border border-hairline px-4 py-2 text-[10px] uppercase tracking-[0.2em] hover:border-burgundy hover:text-burgundy transition-colors">Movie</a>
+                <a href="#select-moodboard" class="border border-hairline px-4 py-2 text-[10px] uppercase tracking-[0.2em] hover:border-burgundy hover:text-burgundy transition-colors">The Moodboard</a>
+                <a href="#select-readers-room" class="border border-hairline px-4 py-2 text-[10px] uppercase tracking-[0.2em] hover:border-burgundy hover:text-burgundy transition-colors">Reader's Room</a>
+                <a href="#select-letter" class="border border-hairline px-4 py-2 text-[10px] uppercase tracking-[0.2em] hover:border-burgundy hover:text-burgundy transition-colors">The ÉLAN Letter</a>
+            </nav>
+
+            <section id="select-weekly" class="mb-16">
+                <div class="flex items-end justify-between border-b border-ink pb-3 mb-6">
+                    <div><span class="text-[10px] uppercase tracking-[0.25em] text-burgundy font-semibold">The Editor's Selection</span><h2 class="font-serif text-3xl sm:text-4xl text-ink mt-1">THE WEEKLY <em class="text-burgundy">EDIT.</em></h2></div>
+                    <span class="hidden sm:block text-[10px] uppercase tracking-[0.18em] text-muted">A little inspiration, every week</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <article class="border border-hairline bg-surface/40 p-6 flex flex-col min-h-[220px]">
+                        <span class="text-[9px] uppercase tracking-[0.22em] text-burgundy font-semibold">01 / Read</span>
+                        <h3 class="font-serif text-2xl mt-4 mb-3 text-ink">A book worth getting lost in.</h3>
+                        <p class="text-sm text-muted leading-relaxed mb-6">A thoughtful read, a memorable author or a story that stays with you long after the final page.</p>
+                        <button onclick="navigate('reads')" class="mt-auto self-start text-[10px] uppercase tracking-[0.2em] text-burgundy border-b border-burgundy pb-1 hover:text-ink hover:border-ink">Explore ÉLAN Reads ↗</button>
+                    </article>
+                    <article class="border border-hairline bg-surface/40 p-6 flex flex-col min-h-[220px]">
+                        <span class="text-[9px] uppercase tracking-[0.22em] text-burgundy font-semibold">02 / Listen</span>
+                        <h3 class="font-serif text-2xl mt-4 mb-3 text-ink">A soundtrack for the moment.</h3>
+                        <p class="text-sm text-muted leading-relaxed mb-6">A track, album or DJ set selected for its mood, sound and the story behind it.</p>
+                        <a href="#select-listen" class="mt-auto self-start text-[10px] uppercase tracking-[0.2em] text-burgundy border-b border-burgundy pb-1 hover:text-ink hover:border-ink">Find the sound ↘</a>
+                    </article>
+                    <article class="border border-hairline bg-surface/40 p-6 flex flex-col min-h-[220px]">
+                        <span class="text-[9px] uppercase tracking-[0.22em] text-burgundy font-semibold">03 / Movie</span>
+                        <h3 class="font-serif text-2xl mt-4 mb-3 text-ink">A film that stays with you.</h3>
+                        <p class="text-sm text-muted leading-relaxed mb-6">A curated selection of films, director spotlights and cinematic stories worth discovering.</p>
+                        <a href="#select-movie" class="mt-auto self-start text-[10px] uppercase tracking-[0.2em] text-burgundy border-b border-burgundy pb-1 hover:text-ink hover:border-ink">Find a film ↘</a>
+                    </article>
+                </div>
+            </section>
+
+            <section id="select-read" class="mb-16 scroll-mt-24">
+                <div class="flex items-end justify-between border-b border-ink pb-3 mb-6"><div class="flex items-end gap-3"><span class="elan-book-stamp mb-1" aria-hidden="true"><svg class="elan-book-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5c3.4-.9 6.2-.3 8.5 1.7v13c-2.3-2-5.1-2.6-8.5-1.7z"/><path d="M20.5 5.5c-3.4-.9-6.2-.3-8.5 1.7v13c2.3-2 5.1-2.6 8.5-1.7z"/></svg></span><div><span class="text-[10px] uppercase tracking-[0.25em] text-burgundy font-semibold">On Our Bookshelf</span><h2 class="font-serif text-3xl sm:text-4xl text-ink mt-1">READ.</h2></div></div><button onclick="navigate('reads')" class="text-[10px] uppercase tracking-[0.18em] text-burgundy hover:text-ink">All book reviews ↗</button></div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="flex gap-5 items-center border border-hairline p-5 bg-paper">
+                        <div class="elan-book-cover" aria-hidden="true"><div class="text-center relative z-10"><svg class="w-8 h-8 mx-auto mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5c3.4-.9 6.2-.3 8.5 1.7v13c-2.3-2-5.1-2.6-8.5-1.7z"/><path d="M20.5 5.5c-3.4-.9-6.2-.3-8.5 1.7v13c2.3-2 5.1-2.6 8.5-1.7z"/></svg><span class="font-serif text-[9px] tracking-[0.25em]">ÉLAN</span></div></div>
+                        <div><span class="text-[9px] uppercase tracking-[0.2em] text-muted">ÉLAN Reads • Book Reviews</span><h3 class="font-serif text-2xl text-ink mt-2">Stories that stay with us.</h3><p class="text-xs text-muted leading-relaxed mt-2">Discover our reviews, reading notes and author-led conversations.</p><p class="elan-reading-note text-sm mt-3">A little corner for the books we keep close.</p><button onclick="navigate('reads')" class="text-[10px] uppercase tracking-[0.18em] text-burgundy mt-3 border-b border-burgundy pb-1">Enter ÉLAN Reads →</button></div>
+                    </div>
+                    <div class="border border-hairline p-5 flex flex-col justify-center"><span class="text-[9px] uppercase tracking-[0.2em] text-burgundy font-semibold">Coming into focus</span><h3 class="font-serif text-2xl text-ink mt-2">ON OUR BOOKSHELF.</h3><p class="text-sm text-muted leading-relaxed mt-2">A rotating shelf of recommendations from the ÉLAN editorial desk — from contemporary fiction to enduring classics.</p></div>
+                </div>
+            </section>
+
+            <section id="select-listen" class="mb-16 scroll-mt-24">
+                <div class="flex flex-wrap items-end justify-between gap-3 border-b border-ink pb-3 mb-6"><div><span class="text-[10px] uppercase tracking-[0.25em] text-burgundy font-semibold">ÉLAN Radio / Weekly Selection</span><h2 class="font-serif text-3xl sm:text-4xl text-ink mt-1">LISTEN.</h2></div><span class="text-[10px] uppercase tracking-[0.18em] text-muted">Music • DJs • Sound & Culture</span></div>
+
+                <style>
+                    .elan-music-box{background:linear-gradient(135deg,#241116 0%,#4a1725 54%,#1b1115 100%);color:#f8f2eb;position:relative;overflow:hidden;border:1px solid #5a2934;box-shadow:0 18px 45px rgba(35,12,19,.16)}
+                    .elan-music-box:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.12),transparent 30%),linear-gradient(110deg,transparent 35%,rgba(255,255,255,.035) 50%,transparent 65%);pointer-events:none}
+                    .elan-vinyl{width:clamp(150px,22vw,230px);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle at center,#171416 0 2px,#282326 3px 4px,#111 5px 6px);border:7px solid #171416;box-shadow:0 12px 28px rgba(0,0,0,.45);position:relative;flex:none}
+                    .elan-vinyl:before{content:"";position:absolute;inset:31%;border-radius:50%;background:radial-gradient(circle,#d9b9a0 0 4%,#7a1c2e 5% 72%,#d9b9a0 73% 76%,#292126 77%);border:1px solid rgba(255,255,255,.2)}
+                    .elan-vinyl:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#e9ded2;left:calc(50% - 3.5px);top:calc(50% - 3.5px)}
+                    .elan-player-frame{border:1px solid rgba(255,255,255,.18);background:#100d0f;border-radius:3px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+                    .elan-player-frame iframe{display:block;width:100%;height:190px;border:0}
+                    @media(max-width:640px){.elan-player-frame iframe{height:210px}}
+                </style>
+                <div class="elan-music-box p-6 sm:p-9 lg:p-11">
+                    <div class="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-white/20 pb-4 mb-7"><span class="text-[9px] uppercase tracking-[0.28em] text-white/65">ÉLAN SELECTS · THE LISTENING ROOM</span><span class="text-[9px] uppercase tracking-[0.2em] text-white/55">VOL. 01 / WEEKLY SOUNDTRACK</span></div>
+                    <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+                        <div class="flex flex-col items-center text-center">
+                            <div class="elan-vinyl mb-7" aria-hidden="true"></div>
+                            <span class="text-[9px] uppercase tracking-[0.28em] text-white/55">Now selected</span>
+                            <h3 class="font-serif italic text-4xl sm:text-5xl lg:text-6xl mt-2">Bass Persuades</h3>
+                            <p class="text-sm tracking-[0.12em] text-white/75 mt-2">Miley Cyrus</p>
+                            <div class="w-16 h-px bg-[#c99b8c] mt-6"></div>
+                            <p class="font-serif italic text-lg text-white/70 mt-5">A little mood for the in-between hours.</p>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center justify-between gap-3 mb-4"><div><span class="text-[9px] uppercase tracking-[0.25em] text-[#d9b6aa]">Track of the Week</span><p class="font-serif text-2xl mt-1">Press play to listen</p></div><span class="text-[9px] uppercase tracking-[0.18em] text-white/50">ÉLAN RADIO</span></div>
+                            <div class="elan-player-frame"><iframe title="Listen to Miley Cyrus — Bass Persuades" src="https://www.youtube-nocookie.com/embed/D70Ld2UoZVI?playsinline=1&rel=0&controls=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
+                            <p class="text-[11px] leading-relaxed text-white/55 mt-4">The track plays here on ÉLAN. Tap the play button in the player to start listening.</p>
+                            <div class="flex flex-wrap gap-5 mt-4"><a href="https://www.youtube.com/watch?v=D70Ld2UoZVI" target="_blank" rel="noopener noreferrer" class="text-[9px] uppercase tracking-[0.2em] text-[#e6c9bd] border-b border-[#e6c9bd]/60 pb-1 hover:text-white">YouTube ↗</a><a href="https://open.spotify.com/album/6x7zk5GeCgqRn0Yujq135L" target="_blank" rel="noopener noreferrer" class="text-[9px] uppercase tracking-[0.2em] text-[#e6c9bd] border-b border-[#e6c9bd]/60 pb-1 hover:text-white">Spotify ↗</a></div>
+                        </div>
+                    </div>
+                    <div class="relative z-10 flex flex-wrap justify-between gap-3 border-t border-white/20 pt-4 mt-8 text-[8px] uppercase tracking-[0.22em] text-white/40"><span>Curated by the ÉLAN editorial desk</span><span>Listen closely. Stay curious.</span></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
+                    <article class="border border-hairline p-5 sm:p-6 flex flex-col">
+                        <span class="text-[9px] uppercase tracking-[0.2em] text-burgundy font-semibold">ÉLAN Radio</span>
+                        <h3 class="font-serif text-2xl text-ink mt-2">A soundtrack for every mood.</h3>
+                        <p class="text-sm text-muted leading-relaxed mt-2">A growing collection of sounds selected by ÉLAN: late-night pop, R&B favourites, fashion-week energy and slow Sunday listening. The playlist will evolve with each new edition.</p>
+                        <span class="text-[9px] uppercase tracking-[0.17em] text-muted mt-5">Curated by the ÉLAN editorial desk</span>
+                    </article>
+                    <article class="border border-hairline p-5 sm:p-6 flex flex-col">
+                        <span class="text-[9px] uppercase tracking-[0.2em] text-burgundy font-semibold">DJ Spotlight</span>
+                        <h3 class="font-serif text-2xl text-ink mt-2">Behind the Decks: Hakan Ürkmez</h3>
+                        <p class="text-sm text-muted leading-relaxed mt-2">Meet the person behind the mix. A conversation about discovering a sound, stepping into the DJ world and finding a musical identity.</p>
+                        <a href="#" onclick="event.preventDefault(); const target=[...document.querySelectorAll('article')].find(a=>a.innerText.includes('Hakan Ürkmez')); if(target) target.scrollIntoView({behavior:'smooth',block:'center'});" class="mt-auto pt-5 self-start text-[10px] uppercase tracking-[0.17em] text-burgundy border-b border-burgundy pb-1">Explore the DJ interview ↗</a>
+                    </article>
+                </div>
+                <div class="mt-6 border-y border-ink py-5">
+                    <span class="text-[9px] uppercase tracking-[0.2em] text-burgundy font-semibold">Sound & Culture</span>
+                    <p class="font-serif text-xl sm:text-2xl text-ink mt-2">More than a playlist — stories behind the sounds shaping style, nightlife and pop culture.</p>
+                </div>
+            </section>
+
+            <section id="select-movie" class="mb-16 scroll-mt-24">
+                <div class="flex flex-wrap items-end justify-between gap-3 border-b border-ink pb-3 mb-6"><div><span class="text-[10px] uppercase tracking-[0.25em] text-burgundy font-semibold">The ÉLAN Film Edit</span><h2 class="font-serif text-3xl sm:text-4xl text-ink mt-1">MOVIE.</h2></div><span class="text-[10px] uppercase tracking-[0.18em] text-muted">Films • Directors • Screen Stories</span></div>
+                <p class="font-serif text-xl sm:text-2xl text-muted mb-7 max-w-3xl">A small collection of films selected for their atmosphere, visual language and stories that stay with us after the credits.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <article class="border border-hairline bg-paper overflow-hidden flex flex-col group">
+                        <div class="min-h-[250px] bg-[#17252B] text-[#F4F0E8] p-6 flex flex-col justify-between relative overflow-hidden">
+                            <div class="absolute -right-8 -top-8 w-48 h-48 rounded-full border border-white/20"></div><div class="absolute right-5 top-10 w-32 h-32 rounded-full border border-white/15"></div>
+                            <span class="relative text-[9px] uppercase tracking-[0.22em]">ÉLAN Film Selection / 01 • 2026</span>
+                            <div class="relative text-center py-5"><p class="font-serif text-4xl sm:text-5xl leading-none tracking-wide">DISCLOSURE<br><em>DAY</em></p><p class="text-[9px] uppercase tracking-[0.25em] mt-4">The truth is out there</p></div>
+                            <span class="relative text-[9px] uppercase tracking-[0.18em]">Sci-Fi • Thriller</span>
+                        </div>
+                        <div class="p-5 flex flex-col flex-1"><span class="text-[9px] uppercase tracking-[0.2em] text-burgundy font-semibold">Disclosure Day • 2026</span><h3 class="font-serif text-2xl text-ink mt-2">What if the world learned we were not alone?</h3><p class="text-sm text-muted leading-relaxed mt-3">Steven Spielberg turns the possibility of extraterrestrial life into a global question of truth, fear and revelation. A science-fiction thriller built around one unsettling idea: what happens when the unknown can no longer be hidden?</p><p class="text-[10px] uppercase tracking-[0.16em] text-muted mt-5 border-t border-hairline pt-3">Director: Steven Spielberg</p><a href="https://www.disclosuredaymovie.com/synopsis/" target="_blank" rel="noopener noreferrer" class="mt-4 self-start text-[10px] uppercase tracking-[0.16em] text-burgundy underline underline-offset-4">Official film details ↗</a></div>
+                    </article>
+                    <article class="border border-hairline bg-paper overflow-hidden flex flex-col group">
+                        <div class="min-h-[250px] bg-[#4A171D] text-[#F5EDE5] p-6 flex flex-col justify-between relative overflow-hidden">
+                            <div class="absolute inset-0 opacity-25" style="background: repeating-linear-gradient(135deg, transparent, transparent 14px, rgba(255,255,255,.16) 15px, transparent 16px);"></div>
+                            <span class="relative text-[9px] uppercase tracking-[0.22em]">ÉLAN Film Selection / 02 • 2026</span>
+                            <div class="relative text-center py-5"><p class="font-serif text-5xl sm:text-6xl leading-none italic">OBSESSION</p><p class="text-[9px] uppercase tracking-[0.25em] mt-4">Desire • Fear • Consequence</p></div>
+                            <span class="relative text-[9px] uppercase tracking-[0.18em]">Horror • Thriller</span>
+                        </div>
+                        <div class="p-5 flex flex-col flex-1"><span class="text-[9px] uppercase tracking-[0.2em] text-burgundy font-semibold">Obsession • 2026</span><h3 class="font-serif text-2xl text-ink mt-2">When wanting becomes something darker.</h3><p class="text-sm text-muted leading-relaxed mt-3">Curry Barker’s horror film turns longing into a disturbing question about desire and its consequences. A tense pick for viewers drawn to unsettling stories and psychological unease.</p><p class="text-[10px] uppercase tracking-[0.16em] text-muted mt-5 border-t border-hairline pt-3">Director: Curry Barker</p><a href="https://press.moma.org/film-media/thecontenders2026/" target="_blank" rel="noopener noreferrer" class="mt-4 self-start text-[10px] uppercase tracking-[0.16em] text-burgundy underline underline-offset-4">Film programme reference ↗</a></div>
+                    </article>
+                    <article class="border border-hairline bg-paper overflow-hidden flex flex-col group">
+                        <div class="min-h-[250px] bg-[#D7D0C0] text-[#202A32] p-6 flex flex-col justify-between relative overflow-hidden">
+                            <div class="absolute left-1/2 -translate-x-1/2 top-8 w-40 h-40 rounded-full border border-[#202A32]/25"></div><div class="absolute left-1/2 -translate-x-1/2 top-14 w-28 h-28 rounded-full border border-[#202A32]/20"></div>
+                            <span class="relative text-[9px] uppercase tracking-[0.22em]">ÉLAN Film Selection / 03 • 2026</span>
+                            <div class="relative text-center py-5"><p class="font-serif text-5xl sm:text-6xl leading-none">THE<br><em>ODYSSEY</em></p><p class="text-[9px] uppercase tracking-[0.25em] mt-4">A journey beyond home</p></div>
+                            <span class="relative text-[9px] uppercase tracking-[0.18em]">Epic • Adventure • Myth</span>
+                        </div>
+                        <div class="p-5 flex flex-col flex-1"><span class="text-[9px] uppercase tracking-[0.2em] text-burgundy font-semibold">The Odyssey • 2026</span><h3 class="font-serif text-2xl text-ink mt-2">The long road back to Ithaca.</h3><p class="text-sm text-muted leading-relaxed mt-3">Christopher Nolan reimagines Homer’s epic as a mythic cinematic journey. Odysseus faces gods, monsters and the uncertain path home in a story shaped by endurance, memory and the meaning of return.</p><p class="text-[10px] uppercase tracking-[0.16em] text-muted mt-5 border-t border-hairline pt-3">Director: Christopher Nolan</p><a href="https://www.universalpicturesathome.com/movies/the-odyssey-2026" target="_blank" rel="noopener noreferrer" class="mt-4 self-start text-[10px] uppercase tracking-[0.16em] text-burgundy underline underline-offset-4">Official film details ↗</a></div>
+                    </article>
+                </div>
+                <p class="text-[10px] uppercase tracking-[0.16em] text-muted mt-4">Three films. Three different worlds. The ÉLAN Film Edit brings together stories worth watching — and discussing.</p>
+            </section>
+            <!-- THE MOODBOARD -->
+            <section id="select-moodboard" class="mb-16 scroll-mt-24">
+                <div class="flex flex-wrap items-end justify-between gap-3 border-b border-ink pb-3 mb-6"><div><span class="text-[10px] uppercase tracking-[0.25em] text-burgundy font-semibold">A feeling, collected</span><h2 class="font-serif text-3xl sm:text-4xl text-ink mt-1">THE <em class="text-burgundy">MOODBOARD.</em></h2></div><span class="text-[10px] uppercase tracking-[0.18em] text-muted">Visual notes • Issue 01</span></div>
+                <p class="font-serif text-xl sm:text-2xl text-muted mb-6 max-w-2xl">A monthly collection of colours, images, sounds and references built around one cultural mood.</p>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                    <article class="min-h-[220px] bg-[#6F2638] text-[#F8F1E9] p-5 flex flex-col justify-between"><span class="text-[9px] uppercase tracking-[0.2em]">01 / Colour story</span><div><p class="font-serif text-4xl italic">Burgundy</p><p class="text-[10px] tracking-[0.16em] uppercase mt-2 opacity-75">A study in depth</p></div></article>
+                    <article class="min-h-[220px] bg-[#D8C9B7] text-[#29231F] p-5 flex flex-col justify-between"><span class="text-[9px] uppercase tracking-[0.2em]">02 / Texture</span><div><p class="font-serif text-4xl italic">Soft Focus</p><p class="text-[10px] tracking-[0.16em] uppercase mt-2">Grain • Paper • Light</p></div></article>
+                    <article class="min-h-[220px] bg-[#252525] text-[#F2EEE7] p-5 flex flex-col justify-between"><span class="text-[9px] uppercase tracking-[0.2em]">03 / Atmosphere</span><div><p class="font-serif text-4xl italic">After Hours</p><p class="text-[10px] tracking-[0.16em] uppercase mt-2 opacity-75">City • Music • Midnight</p></div></article>
+                    <article class="min-h-[220px] bg-[#A6A18F] text-[#20211D] p-5 flex flex-col justify-between"><span class="text-[9px] uppercase tracking-[0.2em]">04 / Perspective</span><div><p class="font-serif text-4xl italic">Slow Living</p><p class="text-[10px] tracking-[0.16em] uppercase mt-2">Notice the details</p></div></article>
+                </div>
+                <p class="text-[10px] uppercase tracking-[0.16em] text-muted mt-3">The opening moodboard is a visual direction; future editions can feature original photography and reader submissions.</p>
+            </section>
+
+            <!-- READER'S ROOM -->
+            <section id="select-readers-room" class="mb-16 scroll-mt-24">
+                <div class="flex flex-wrap items-end justify-between gap-3 border-b border-ink pb-3 mb-6"><div><span class="text-[10px] uppercase tracking-[0.25em] text-burgundy font-semibold">Your voice, your perspective</span><h2 class="font-serif text-3xl sm:text-4xl text-ink mt-1">THE READER'S <em class="text-burgundy">ROOM.</em></h2></div><span class="text-[10px] uppercase tracking-[0.18em] text-muted">Join the conversation</span></div>
+                <div class="grid grid-cols-1 md:grid-cols-5 border border-hairline">
+                    <div class="md:col-span-2 bg-surface p-7 flex flex-col justify-between"><span class="text-[9px] uppercase tracking-[0.22em] text-burgundy font-semibold">This week's question</span><h3 class="font-serif text-3xl sm:text-4xl text-ink mt-5">Is personal style more about self-expression or influence?</h3><p class="text-xs text-muted mt-5">Vote in the poll and see how other ÉLAN readers are thinking.</p></div>
+                    <div class="md:col-span-3 p-6 sm:p-8" data-poll-id="select-style"><p class="text-[10px] uppercase tracking-[0.2em] text-muted mb-4">Choose your answer</p><div class="space-y-2.5 poll-options">
+                        <button onclick="votePoll('select-style',0)" class="poll-btn w-full text-left border border-hairline bg-paper hover:border-burgundy px-4 py-3 text-sm text-ink transition-colors cursor-pointer relative overflow-hidden"><span class="poll-bar absolute inset-y-0 left-0 bg-burgundy/10 transition-all duration-500" style="width:0%"></span><span class="relative flex items-center justify-between gap-2"><span>Self-expression comes first</span><span class="poll-pct text-xs font-mono text-burgundy"></span></span></button>
+                        <button onclick="votePoll('select-style',1)" class="poll-btn w-full text-left border border-hairline bg-paper hover:border-burgundy px-4 py-3 text-sm text-ink transition-colors cursor-pointer relative overflow-hidden"><span class="poll-bar absolute inset-y-0 left-0 bg-burgundy/10 transition-all duration-500" style="width:0%"></span><span class="relative flex items-center justify-between gap-2"><span>Culture and trends shape us</span><span class="poll-pct text-xs font-mono text-burgundy"></span></span></button>
+                        <button onclick="votePoll('select-style',2)" class="poll-btn w-full text-left border border-hairline bg-paper hover:border-burgundy px-4 py-3 text-sm text-ink transition-colors cursor-pointer relative overflow-hidden"><span class="poll-bar absolute inset-y-0 left-0 bg-burgundy/10 transition-all duration-500" style="width:0%"></span><span class="relative flex items-center justify-between gap-2"><span>It is always a mix of both</span><span class="poll-pct text-xs font-mono text-burgundy"></span></span></button>
+                    </div><p class="poll-meta mt-3 text-[10px] uppercase tracking-[0.18em] text-muted">Click an option to vote</p></div>
+                </div>
+                <div class="mt-5 border-l-2 border-burgundy pl-5 py-2"><p class="font-serif text-xl italic text-ink">Have a topic you'd like us to discuss?</p><p class="text-sm text-muted mt-1">Reader questions and suggestions can inspire future ÉLAN conversations.</p></div>
+            </section>
+
+            <!-- THE ÉLAN LETTER -->
+            <section id="select-letter" class="mb-14 scroll-mt-24">
+                <div class="bg-ink text-paper p-7 sm:p-10 lg:p-12 grid grid-cols-1 md:grid-cols-5 gap-8 items-center">
+                    <div class="md:col-span-3"><span class="text-[9px] uppercase tracking-[0.25em] text-paper/60">A little ÉLAN in your inbox</span><h2 class="font-display text-4xl sm:text-5xl mt-3">THE ÉLAN <em class="font-serif text-[#C99AA4]">LETTER.</em></h2><p class="font-serif text-xl text-paper/80 mt-4">A thoughtful note on what to read, watch, hear and discover.</p><p class="text-xs text-paper/55 mt-3 leading-relaxed">A future editorial newsletter featuring new stories, monthly recommendations and notes from the ÉLAN desk.</p></div>
+                    <div class="md:col-span-2 border-t md:border-t-0 md:border-l border-white/20 pt-6 md:pt-0 md:pl-8"><label for="elanLetterEmail" class="block text-[9px] uppercase tracking-[0.2em] text-paper/70 mb-2">Your email address</label><input id="elanLetterEmail" type="email" placeholder="name@example.com" class="w-full bg-transparent border border-white/35 px-3 py-3 text-sm text-paper placeholder:text-paper/40 outline-none focus:border-[#C99AA4]"><button type="button" onclick="saveLetterInterest()" class="w-full mt-3 bg-paper text-ink hover:bg-[#C99AA4] px-4 py-3 text-[10px] uppercase tracking-[0.2em] font-semibold transition-colors">Register interest ↗</button><p id="elanLetterMessage" class="text-[10px] text-paper/55 mt-3 leading-relaxed">This preview saves your interest in this browser only. Email delivery will require a newsletter service connection.</p></div>
+                </div>
+            </section>
+            <div class="border-y border-ink py-7 text-center"><p class="font-serif italic text-2xl sm:text-3xl text-ink">“Curiosity is a good place to start.”</p><p class="text-[9px] uppercase tracking-[0.22em] text-burgundy mt-3">ÉLAN SELECTS • READ / LISTEN / MOVIE</p></div>
         </section>
 
         <!-- ================= VIEW 04: ASTROLOGY ================= -->
         <article id="view-astrology" class="view-section hidden editorial-fade max-w-4xl mx-auto">
             <div class="text-center mb-10">
-                <span class="inline-block text-[11px] uppercase tracking-[0.25em] text-burgundy font-semibold border-b border-burgundy pb-1 mb-6">04 — ASTROLOGY | ÉLAN</span>
+                <span class="inline-block text-[11px] uppercase tracking-[0.25em] text-burgundy font-semibold border-b border-burgundy pb-1 mb-6">04 — ASTROLOGY • ÉLAN</span>
                 <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl font-medium leading-[1.08] text-ink mb-6">Mercury Retrograde: Why Is Everyone Talking About It?</h2>
                 <p class="text-base sm:text-lg text-ink/85 italic leading-relaxed font-normal max-w-3xl mx-auto mb-6">
                     From communication breakdowns to unexpected reunions, astrology has become part of everyday conversations. But why are young people increasingly turning to the stars to understand themselves, their relationships and the world around them?
                 </p>
                 <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] uppercase tracking-[0.18em] text-muted border-y border-hairline py-3.5">
-                    <span>By <strong class="text-ink font-medium">Okan Ürkmez</strong></span><span class="text-burgundy">•</span><span>ÉLAN</span><span class="text-burgundy">•</span><span>December 2026</span><span class="text-burgundy">•</span><span>9 MIN READ</span>
+                    <span>By <strong class="text-ink font-medium">Okan Ürkmez</strong></span><span class="text-burgundy">•</span><span>ÉLAN</span><span class="text-burgundy">•</span><span>9 MIN READ</span>
                 </div>
                 <div class="no-print mt-4 flex flex-wrap items-center justify-center gap-2.5">
-                    <button onclick="toggleStoryAudio(this, 'astrology')" class="inline-flex items-center gap-2.5 border border-hairline bg-surface/60 hover:border-burgundy px-4 py-2 text-[10px] uppercase tracking-[0.2em] text-ink transition-colors cursor-pointer"><span class="audio-icon text-burgundy">▶</span><span class="audio-label">Listen to Briefing • ~0:30</span></button>
+                    <button onclick="toggleStoryAudio(this, 'astrology')" class="inline-flex items-center gap-2.5 border border-hairline bg-surface/60 hover:border-burgundy px-4 py-2 text-[10px] uppercase tracking-[0.2em] text-ink cursor-pointer"><span class="audio-icon text-burgundy">▶</span><span class="audio-label">Listen to Briefing • ~0:30</span></button>
                     <div class="inline-flex items-center border border-hairline bg-paper">
                         <button onclick="adjustFontSize(-1)" class="px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-ink hover:text-burgundy cursor-pointer border-r border-hairline">A−</button>
                         <button onclick="adjustFontSize(1)" class="px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-ink hover:text-burgundy cursor-pointer border-r border-hairline">A+</button>
@@ -585,52 +1290,41 @@
                 <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">What Is Mercury Retrograde?</h3>
                 <p>In astronomy, Mercury retrograde describes an optical illusion in which Mercury appears to move backwards in the sky when observed from Earth. The planet does not actually reverse its direction.</p>
                 <p>In astrology, however, Mercury is traditionally associated with communication, technology, travel and decision-making. For this reason, Mercury retrograde is often linked to misunderstandings, delays, technical problems and unexpected changes.</p>
-                <p>Some astrology enthusiasts also see this period as an opportunity to reconsider past decisions, revisit unfinished matters and reflect on personal experiences.</p>
-                <p>Although these interpretations are widely discussed, there is no established scientific evidence that Mercury retrograde directly causes problems in people’s everyday lives.</p>
+                <p>Some astrology enthusiasts also see this period as an opportunity to reconsider past decisions, revisit unfinished matters and reflect on personal experiences. Although these interpretations are widely discussed, there is no established scientific evidence that Mercury retrograde directly causes problems in people’s everyday lives.</p>
 
                 <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">Why Has Astrology Become So Popular?</h3>
                 <p>Social media has played a major role in bringing astrology into everyday conversations. Short videos, relatable memes and birth chart interpretations make astrological concepts easier to understand and share.</p>
-                <p>For many young people, astrology is also a way to explore their personalities, relationships and emotions. Rather than using it only to predict the future, some see it as a tool for self-reflection.</p>
-                <p>However, not everyone approaches astrology in the same way. While some people closely follow planetary movements, others remain sceptical or simply enjoy the subject as entertainment.</p>
+                <p>For many young people, astrology is also a way to explore their personalities, relationships and emotions. Rather than using it only to predict the future, some see it as a tool for self-reflection. However, not everyone approaches astrology in the same way. While some people closely follow planetary movements, others remain sceptical or simply enjoy the subject as entertainment.</p>
 
                 <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">Three Perspectives, One Obsession</h3>
-                <p>To understand why astrology attracts so much attention among young people, ÉLAN spoke to three 23-year-olds with different perspectives on the subject.</p>
-                <p>Their answers reveal that astrology is not necessarily about believing in the same things. For some, it offers a way to understand themselves. For others, it is simply an entertaining social trend.</p>
+                <p>To understand why astrology attracts so much attention among young people, ÉLAN spoke to three 23-year-olds with different perspectives on the subject. Their answers reveal that astrology is not necessarily about believing in the same things. For some, it offers a way to understand themselves. For others, it is simply an entertaining social trend.</p>
 
                 <h4 class="font-serif text-xl sm:text-2xl font-medium text-burgundy pt-2">The Skeptic: Is Astrology Really Scientific?</h4>
                 <p>Berkay Bilgin, 23, does not believe astrology has a scientific foundation. He argues that personality is shaped more by family, upbringing, life experiences and personal choices than by planetary positions.</p>
-                <blockquote class="my-8 border-l-[3px] border-burgundy pl-6 sm:pl-8 py-4 bg-surface/50">
+                <blockquote class="my-6 border-l-[3px] border-burgundy pl-6 sm:pl-8 py-4 bg-surface/50">
                     <p class="font-serif text-2xl sm:text-3xl italic text-ink leading-snug mb-2">“Sometimes horoscope descriptions may seem surprisingly accurate, but I believe this is mainly because they are usually quite general.”</p>
                     <footer class="text-xs uppercase tracking-[0.18em] text-muted not-italic">— Berkay Bilgin, 23</footer>
                 </blockquote>
-                <p>Bilgin also questions the tendency to blame everyday problems on Mercury retrograde. He believes that looking for an external explanation can sometimes feel easier than taking responsibility for what happens.</p>
-                <p>Despite his scepticism, he admits that he occasionally reads horoscopes for entertainment, particularly when they appear on social media or during conversations with friends.</p>
+                <p>Bilgin also questions the tendency to blame everyday problems on Mercury retrograde. He believes that looking for an external explanation can sometimes feel easier than taking responsibility for what happens. Despite his scepticism, he admits that he occasionally reads horoscopes for entertainment.</p>
 
                 <h4 class="font-serif text-xl sm:text-2xl font-medium text-burgundy pt-2">The Enthusiast: Understanding Ourselves Through the Stars</h4>
                 <p>For Derya Deniz Karakaya, 23, astrology is more than simply reading zodiac descriptions. Her interest began with zodiac signs before developing into an interest in birth charts and their different elements.</p>
-                <blockquote class="my-8 border-l-[3px] border-burgundy pl-6 sm:pl-8 py-4 bg-surface/50">
+                <blockquote class="my-6 border-l-[3px] border-burgundy pl-6 sm:pl-8 py-4 bg-surface/50">
                     <p class="font-serif text-2xl sm:text-3xl italic text-ink leading-snug mb-2">“I believe we need to look at the entire birth chart. Your rising sign, Moon sign, planets and houses are all important.”</p>
                     <footer class="text-xs uppercase tracking-[0.18em] text-muted not-italic">— Derya Deniz Karakaya, 23</footer>
                 </blockquote>
                 <p>Karakaya also sees Mercury retrograde as an opportunity for reflection rather than something negative. She associates the period with reconsidering decisions, revisiting unfinished matters and understanding oneself better.</p>
-                <p>For her, astrology can provide a different perspective on relationships and personal behaviour, although she also emphasises the importance of individual choices.</p>
 
                 <h4 class="font-serif text-xl sm:text-2xl font-medium text-burgundy pt-2">The Casual Follower: Astrology Beyond Social Media</h4>
                 <p>İpek Üstün, 23, approaches astrology from a slightly different perspective. Although she does not regularly follow horoscopes on social media, she enjoys exploring birth charts and learning about the connections between astrology and nature.</p>
-                <blockquote class="my-8 border-l-[3px] border-burgundy pl-6 sm:pl-8 py-4 bg-surface/50">
+                <blockquote class="my-6 border-l-[3px] border-burgundy pl-6 sm:pl-8 py-4 bg-surface/50">
                     <p class="font-serif text-2xl sm:text-3xl italic text-ink leading-snug mb-2">“People love analysing themselves and others. However, astrology is often used just to grab people’s attention.”</p>
                     <footer class="text-xs uppercase tracking-[0.18em] text-muted not-italic">— İpek Üstün, 23</footer>
                 </blockquote>
                 <p>Üstün also believes that other personal and social factors play a significant role in how people approach relationships, rather than zodiac signs alone.</p>
 
-                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">What Do These Different Perspectives Tell Us?</h3>
-                <p>The three interviews reveal different ways of approaching the same subject.</p>
-                <p>While Berkay Bilgin questions astrology’s scientific credibility, Derya Deniz Karakaya sees it as a way of understanding personality and behaviour. İpek Üstün, meanwhile, takes an interest in its symbolic relationship with nature and human experiences without relying heavily on social media horoscopes.</p>
-                <p>Despite their differences, all three perspectives highlight one common element: curiosity about human behaviour.</p>
-                <p>Perhaps astrology’s popularity is not simply about predicting the future. It may also reflect people’s desire to understand their identities, relationships and experiences.</p>
-
-                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-8 border-b-2 border-ink pb-2">Voices of a Generation</h3>
-                <p class="font-serif italic text-lg text-muted">Three young people. Three different perspectives. One shared cultural phenomenon.</p>
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">Voices of a Generation</h3>
+                <p class="italic text-muted">Three young people. Three different perspectives. One shared cultural phenomenon.</p>
 
                 <!-- INTERVIEW 01 -->
                 <div class="my-8 border border-hairline bg-surface/40 p-6 sm:p-8 space-y-5">
@@ -690,6 +1384,49 @@
                 <p class="text-xs uppercase tracking-[0.22em] text-burgundy font-semibold pt-2">ÉLAN — Stories Beyond the Surface.</p>
             </div>
 
+            <!-- Interactive Reader Polls (Astrology Edition) -->
+            <div class="no-print my-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="border border-hairline bg-surface/50 p-6" data-poll-id="astrology-belief">
+                    <p class="text-[10px] uppercase tracking-[0.24em] text-burgundy font-semibold mb-2">Reader Poll 01 / 02</p>
+                    <h4 class="font-serif text-2xl text-ink leading-snug mb-4">How do you view astrology?</h4>
+                    <div class="space-y-2.5 poll-options">
+                        <button onclick="votePoll('astrology-belief', 0)" class="poll-btn w-full text-left border border-hairline bg-paper hover:border-burgundy px-4 py-3 text-sm text-ink transition-colors cursor-pointer relative overflow-hidden">
+                            <span class="poll-bar absolute inset-y-0 left-0 bg-burgundy/10 transition-all duration-500" style="width: 0%;"></span>
+                            <span class="relative flex items-center justify-between gap-2"><span>I believe in birth charts &amp; transits</span><span class="poll-pct text-xs font-mono text-burgundy"></span></span>
+                        </button>
+                        <button onclick="votePoll('astrology-belief', 1)" class="poll-btn w-full text-left border border-hairline bg-paper hover:border-burgundy px-4 py-3 text-sm text-ink transition-colors cursor-pointer relative overflow-hidden">
+                            <span class="poll-bar absolute inset-y-0 left-0 bg-burgundy/10 transition-all duration-500" style="width: 0%;"></span>
+                            <span class="relative flex items-center justify-between gap-2"><span>Fun for self-reflection &amp; social media</span><span class="poll-pct text-xs font-mono text-burgundy"></span></span>
+                        </button>
+                        <button onclick="votePoll('astrology-belief', 2)" class="poll-btn w-full text-left border border-hairline bg-paper hover:border-burgundy px-4 py-3 text-sm text-ink transition-colors cursor-pointer relative overflow-hidden">
+                            <span class="poll-bar absolute inset-y-0 left-0 bg-burgundy/10 transition-all duration-500" style="width: 0%;"></span>
+                            <span class="relative flex items-center justify-between gap-2"><span>Skeptical — not scientific</span><span class="poll-pct text-xs font-mono text-burgundy"></span></span>
+                        </button>
+                    </div>
+                    <p class="poll-meta mt-3 text-[10px] uppercase tracking-[0.18em] text-muted">Click an option to vote</p>
+                </div>
+
+                <div class="border border-hairline bg-surface/50 p-6" data-poll-id="astrology-mercury">
+                    <p class="text-[10px] uppercase tracking-[0.24em] text-burgundy font-semibold mb-2">Reader Poll 02 / 02</p>
+                    <h4 class="font-serif text-2xl text-ink leading-snug mb-4">Have you ever blamed Mercury retrograde for something?</h4>
+                    <div class="space-y-2.5 poll-options">
+                        <button onclick="votePoll('astrology-mercury', 0)" class="poll-btn w-full text-left border border-hairline bg-paper hover:border-burgundy px-4 py-3 text-sm text-ink transition-colors cursor-pointer relative overflow-hidden">
+                            <span class="poll-bar absolute inset-y-0 left-0 bg-burgundy/10 transition-all duration-500" style="width: 0%;"></span>
+                            <span class="relative flex items-center justify-between gap-2"><span>Yes, more than once</span><span class="poll-pct text-xs font-mono text-burgundy"></span></span>
+                        </button>
+                        <button onclick="votePoll('astrology-mercury', 1)" class="poll-btn w-full text-left border border-hairline bg-paper hover:border-burgundy px-4 py-3 text-sm text-ink transition-colors cursor-pointer relative overflow-hidden">
+                            <span class="poll-bar absolute inset-y-0 left-0 bg-burgundy/10 transition-all duration-500" style="width: 0%;"></span>
+                            <span class="relative flex items-center justify-between gap-2"><span>Only jokingly with friends</span><span class="poll-pct text-xs font-mono text-burgundy"></span></span>
+                        </button>
+                        <button onclick="votePoll('astrology-mercury', 2)" class="poll-btn w-full text-left border border-hairline bg-paper hover:border-burgundy px-4 py-3 text-sm text-ink transition-colors cursor-pointer relative overflow-hidden">
+                            <span class="poll-bar absolute inset-y-0 left-0 bg-burgundy/10 transition-all duration-500" style="width: 0%;"></span>
+                            <span class="relative flex items-center justify-between gap-2"><span>Never</span><span class="poll-pct text-xs font-mono text-burgundy"></span></span>
+                        </button>
+                    </div>
+                    <p class="poll-meta mt-3 text-[10px] uppercase tracking-[0.18em] text-muted">Click an option to vote</p>
+                </div>
+            </div>
+
             <div class="no-print mt-12 pt-6 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
                 <div class="flex flex-wrap items-center gap-3">
                     <button onclick="toggleSaveArticle(this, 'astrology')" data-save-id="astrology" class="save-article-btn inline-flex items-center gap-2 border border-hairline bg-paper px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-ink hover:border-burgundy cursor-pointer"><span class="save-icon">＋</span><span class="save-label">Save for Later</span></button>
@@ -719,6 +1456,11 @@
                 </div>
                 <div class="no-print mt-4 flex flex-wrap items-center justify-center gap-2.5">
                     <button onclick="toggleStoryAudio(this, 'cinema')" class="inline-flex items-center gap-2.5 border border-hairline bg-surface/60 hover:border-burgundy px-4 py-2 text-[10px] uppercase tracking-[0.2em] text-ink cursor-pointer"><span class="audio-icon text-burgundy">▶</span><span class="audio-label">Listen to Briefing • ~0:30</span></button>
+                    <div class="inline-flex items-center border border-hairline bg-paper">
+                        <button onclick="adjustFontSize(-1)" class="px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-ink hover:text-burgundy cursor-pointer border-r border-hairline">A−</button>
+                        <button onclick="adjustFontSize(1)" class="px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-ink hover:text-burgundy cursor-pointer border-r border-hairline">A+</button>
+                        <button onclick="toggleFocusMode(this)" class="focus-mode-btn px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-ink hover:text-burgundy cursor-pointer">Focus</button>
+                    </div>
                 </div>
             </div>
 
@@ -731,28 +1473,84 @@
 
             <div class="space-y-6 text-[16px] sm:text-[17px] leading-[1.82] text-ink/90 font-light">
                 <p class="drop-cap">Hollywood continues to revisit familiar stories through sequels, remakes, reboots and adaptations. Established characters and fictional worlds remain a significant part of the film industry’s release calendar, attracting audiences who already have a connection with the original productions.</p>
-                <p>In 2024, nine of the ten highest-grossing worldwide film releases belonged to existing franchises, according to Variety. Interviews with six viewers explore how nostalgia, social media and expectations surrounding familiar stories influence their viewing habits.</p>
+                <p>In 2024, nine of the ten highest-grossing worldwide film releases belonged to existing franchises, according to Variety. Industry data also indicates that established intellectual property continues to attract considerable audience demand. Interviews with six viewers explore how nostalgia, social media and expectations surrounding familiar stories influence their viewing habits.</p>
 
                 <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">The Comfort of a Familiar Story</h3>
-                <p>Gözde Saka describes the <em>Harry Potter</em> films as a source of comfort, explaining that watching them makes her feel peaceful and safe. Dilan Şenoğlu identifies a similar connection with <em>Gilmore Girls</em>, describing the series as calming, safe and motivating. Ayça Sudagezen enjoys rewatching animated films she watched growing up in their original English language.</p>
+                <p>For some viewers, rewatching a film or television series is associated with emotional familiarity, personal memories and comfort.</p>
+                <p>Gözde Saka describes the <em>Harry Potter</em> films as a source of comfort, explaining that watching them makes her feel peaceful and safe. She associates returning to the films with reconnecting with the emotions she experienced when she first watched them.</p>
+                <p>Dilan Şenoğlu identifies a similar connection with <em>Gilmore Girls</em>. She relates to aspects of the characters and describes the series as calming, safe and motivating. When watching television alone, she often chooses familiar productions instead of starting something new.</p>
+                <p>Ayça Sudagezen also connects her viewing habits with childhood memories. She enjoys rewatching animated films she watched growing up, but now watches them in their original English language. This allows her to revisit familiar productions while practising the language.</p>
+                <p>These experiences demonstrate different ways in which audiences connect with older productions. For some, the appeal lies in familiar characters and settings, while others associate rewatching with childhood memories or personal routines.</p>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 my-8">
-                    <img id="preview-img-cinema-2" src="images/bd996d1d-ce05-4724-a565-607784cb8937 2_2.JPG" alt="Classic Animated DVDs" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')" class="w-full border border-hairline object-cover cursor-zoom-in">
-                    <img id="preview-img-cinema-3" src="images/IMG_5388_2.jpg" alt="The Devil Wears Prada 2" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')" class="w-full border border-hairline object-cover cursor-zoom-in">
-                    <img id="preview-img-cinema-4" src="images/IMG_5388_3.jpg" alt="The Devil Wears Prada 2 Screening" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')" class="w-full border border-hairline object-cover cursor-zoom-in">
-                    <img id="preview-img-cinema-5" src="images/IMG_9791_2.jpg" alt="Harry Potter DVD Set" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')" class="w-full border border-hairline object-cover cursor-zoom-in">
-                    <img id="preview-img-cinema-6" src="images/13715845-c4fc-4219-99df-afff76a113c1 2_2.jpg" alt="Dune Part Two" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')" class="w-full sm:col-span-2 border border-hairline object-cover cursor-zoom-in">
-                </div>
+                <figure class="my-8 max-w-2xl mx-auto">
+                    <img id="preview-img-cinema-2" src="images/bd996d1d-ce05-4724-a565-607784cb8937 2_2.JPG" alt="Classic Animated DVDs" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')" class="w-full max-h-[460px] border border-hairline object-contain cursor-zoom-in">
+                </figure>
 
                 <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">When Old Favourites Find a New Audience</h3>
-                <p>Zehra Akbaba points to the role of social media in bringing older productions back into public attention. Azra Ketenci describes discovering films through scenes shared on TikTok. For Ayşegül Yılmaz, revisiting older films is connected to watching classic productions in Beyoğlu cinemas.</p>
+                <p>Social media platforms have become another way for viewers to encounter older films and television series.</p>
+                <p>Zehra Akbaba points to the role of social media in bringing older productions back into public attention. She explains that costumes, dialogue and the atmosphere of a particular period can encourage viewers to discover films they have not previously watched.</p>
+                <p>Azra Ketenci also describes discovering films through scenes shared on TikTok. Short clips and edits can introduce her to productions that she might not otherwise have considered watching.</p>
+                <p>Dilan Şenoğlu says that edits of older television shows shared by friends can influence her viewing choices. These examples illustrate how content shared online can introduce familiar productions to younger audiences and encourage renewed interest in older titles.</p>
+                <p>Ayça Sudagezen notes that although she is interested in exploring classic films, she also frequently watches new releases. Her viewing habits include both older productions and contemporary entertainment.</p>
+                <p>For Ayşegül Yılmaz, revisiting older films is also connected to cinema culture. She enjoys watching classic productions in Beyoğlu cinemas, where screenings provide an opportunity to experience films from earlier periods on the big screen.</p>
+                <p>The interviews reveal different ways audiences encounter older productions, ranging from recommendations shared by friends to short-form video content and cinema screenings.</p>
 
                 <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">Hollywood Knows the Power of a Familiar Title</h3>
-                <p>According to Variety’s analysis of the 2024 worldwide box office, nine of the ten highest-grossing releases that year were part of existing franchises, including <em>Inside Out 2</em>, <em>Deadpool &amp; Wolverine</em>, <em>Despicable Me 4</em>, <em>Moana 2</em> and <em>Dune: Part Two</em>.</p>
-                <p>Azra Ketenci expresses interest in <em>The Devil Wears Prada 2</em>, released on May 1, 2026, emphasising the importance of having a strong storyline rather than relying only on a familiar cast.</p>
+                <p>Established film and television properties provide studios with stories and characters that already have recognition among audiences. Sequels and adaptations can build on this existing awareness, making familiar titles an important part of the entertainment industry’s commercial landscape.</p>
+                <p>According to Variety’s analysis of the 2024 worldwide box office, nine of the ten highest-grossing releases that year were part of existing franchises. These included <em>Inside Out 2</em>, <em>Deadpool &amp; Wolverine</em>, <em>Despicable Me 4</em>, <em>Moana 2</em> and <em>Dune: Part Two</em>.</p>
+                <p>The figures demonstrate the strong box-office presence of established film properties during that year. However, box-office performance alone does not explain why audiences choose to watch sequels or how they connect with familiar stories.</p>
+                <p>Audience interviews reveal different expectations surrounding continuations.</p>
+                <p>Dilan Şenoğlu describes the excitement of seeing familiar characters again as an opportunity to discover what has happened in their lives since the original story. She refers to <em>Gilmore Girls: A Year in the Life</em> as an example of a continuation that allowed her to revisit the characters and their town years later.</p>
+                <p>Azra Ketenci expresses interest in <em>The Devil Wears Prada 2</em>, particularly in the possibility of seeing how the fashion industry has changed. She also emphasises the importance of having a strong storyline rather than relying only on the return of a familiar cast. The sequel was released in cinemas on May 1, 2026.</p>
+                <figure class="my-8 max-w-2xl mx-auto">
+                    <img id="preview-img-cinema-3" src="images/IMG_5388.jpg" alt="The Devil Wears Prada 2" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')" class="w-full max-h-[460px] border border-hairline object-contain cursor-zoom-in">
+                </figure>
+                <p>Gözde Saka believes that a sequel should have a clear narrative purpose. She identifies <em>Harry Potter and the Prisoner of Azkaban</em> as an example of a continuation that develops the story while maintaining elements of the original fictional world.</p>
+                <p>The interviewees identify character development, continuity and the quality of the new narrative as important aspects of sequels.</p>
 
                 <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">A New Generation Enters the Wizarding World</h3>
-                <p>The new HBO <em>Harry Potter</em> television series, scheduled to debut in December 2026 in Turkey, raises questions about recasting and storytelling. While Gözde Saka and Zehra Akbaba welcome the opportunity for more book details, Azra Ketenci and Dilan Şenoğlu note how strongly viewers associate the characters with the original cast.</p>
+                <p>The new <em>Harry Potter</em> television adaptation has brought renewed attention to the relationship between original productions and new interpretations.</p>
+                <p>The upcoming series offers an opportunity to adapt the books in a television format, raising questions about casting, storytelling and the expectations of audiences familiar with the original films.</p>
+                <p>Gözde Saka says that a television format could provide more space for details from the books that were not included in the films. She also identifies the series as an opportunity for younger viewers to become familiar with the story.</p>
+                <p>Zehra Akbaba welcomes the possibility of a more detailed adaptation and views the new cast as an opportunity to reinterpret the characters. She also recognises the nostalgic connection that audiences may have with the original films.</p>
+                <p>Azra Ketenci is interested in seeing details from the books that were left out of the film adaptations. However, she expresses concern about replacing the original cast, explaining that viewers may associate the characters strongly with the actors who first portrayed them.</p>
+                <p>Dilan Şenoğlu also finds the idea of recasting familiar characters difficult. For her, seeing different actors in established roles may affect the connection audiences have developed with the original versions.</p>
+                <p>The interviews identify several expectations surrounding the adaptation, including the inclusion of additional book material, continuity with the original story and the introduction of the characters to a new audience.</p>
+                <p>The new series is scheduled to debut in December 2026 in Turkey, according to HBO Max’s official Turkish platform information.</p>
+                <figure class="my-8 max-w-2xl mx-auto">
+                    <img id="preview-img-cinema-5" src="images/IMG_9791.jpg" alt="Harry Potter DVD Set" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')" class="w-full max-h-[460px] border border-hairline object-contain cursor-zoom-in">
+                </figure>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">Are Familiar Stories Taking Over?</h3>
+                <p>The commercial performance of established franchises is one factor in the continued production of sequels and adaptations. However, the relationship between original productions and existing intellectual property is more complex than box-office figures alone suggest.</p>
+                <p>A 2025 analysis by Parrot Analytics, published by TheWrap, examined audience demand for films and television productions based on existing intellectual property, commonly referred to as IP. According to the analysis, more than 70% of the 100 most in-demand films in 2024 were based on existing IP. These properties include sequels, spin-offs, reboots and adaptations of previously established material.</p>
+                <p>The same analysis also reported that the share of new film and television premieres based on existing IP had declined from its peak in 2021. In addition, the demand share for original, non-IP-based films had been growing since 2020.</p>
+                <p>These findings present two different aspects of the industry. Although established properties continue to attract considerable audience demand, original productions remain part of the market and have also experienced growth in audience interest.</p>
+                <p>The interviewees offered different explanations for the industry’s reliance on familiar titles.</p>
+                <p>Gözde Saka believes that studios often return to previously successful productions because established stories may appear less risky than unfamiliar projects.</p>
+                <p>Zehra Akbaba also suggests that repeatedly revisiting known stories can reduce opportunities for new ideas.</p>
+                <p>Ayça Sudagezen describes the return of older titles as a commercial decision, suggesting that studios may prefer productions with an existing audience.</p>
+                <p>Azra Ketenci considers the influence of rapid technological change and fast content consumption. She suggests that studios may use familiar titles to attract established fan communities.</p>
+                <p>Dilan Şenoğlu offers a different perspective. She questions whether the industry is necessarily producing fewer original stories or whether audiences are more attached to the first versions of familiar productions.</p>
+                <p>The interview responses reflect different perspectives on the continued production of sequels and remakes, including commercial considerations, audience familiarity and the availability of original stories.</p>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">What Makes a Return Worthwhile?</h3>
+                <p>The interviewees also describe the qualities they expect from a successful sequel or remake.</p>
+                <p>Zehra Akbaba refers to <em>Dune: Part Two</em> as an example of a continuation that expands an established fictional world and develops its story.</p>
+                <figure class="my-8 max-w-2xl mx-auto">
+                    <img id="preview-img-cinema-6" src="images/13715845-c4fc-4219-99df-afff76a113c1 2_2.jpg" alt="Dune Part Two" onclick="openLightbox(this.src)" onerror="this.classList.add('hidden')" class="w-full max-h-[460px] border border-hairline object-contain cursor-zoom-in">
+                </figure>
+                <p>Gözde Saka says that a remake should understand the original production while introducing a different perspective rather than simply copying it.</p>
+                <p>Ayça Sudagezen emphasises the importance of acknowledging the passage of time. In her view, a continuation should reflect changes in the characters and their surroundings while maintaining a connection with the original story.</p>
+                <p>Dilan Şenoğlu places importance on the return of familiar characters. She values productions that allow audiences to reconnect with established characters but also expresses interest in original stories that offer something different from previous releases.</p>
+                <p>Across the interviews, several expectations emerge: narrative development, respect for the source material, continuity and a distinct creative approach.</p>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">Audiences, Nostalgia and the Future of Film</h3>
+                <p>The six interviews conducted for this report document different relationships with familiar films and television productions.</p>
+                <p>Gözde Saka and Dilan Şenoğlu describe familiar stories as sources of comfort and emotional connection. Ayça Sudagezen discusses the relationship between childhood viewing habits and discovering older productions again. Zehra Akbaba and Azra Ketenci describe the influence of social media on film discovery, while Ayşegül Yılmaz discusses the experience of watching classic films in cinema settings.</p>
+                <p>Industry data provides additional context for these experiences. Variety’s 2024 box-office analysis documents the commercial performance of established franchises, while Parrot Analytics’ research highlights the continuing audience demand for films based on existing intellectual property.</p>
+                <p>The findings and interviews present two connected aspects of the film industry: the commercial presence of familiar properties and the personal relationships audiences develop with established stories.</p>
+                <p>As sequels, remakes and adaptations continue to appear alongside original productions, the relationship between familiarity and new storytelling remains an important part of contemporary cinema culture.</p>
             </div>
 
             <!-- Interactive Reader Polls (Cinema Edition) -->
@@ -813,13 +1611,13 @@
 
             <div class="mt-10 border border-hairline bg-surface/60 p-6 sm:p-8">
                 <h4 class="text-[11px] uppercase tracking-[0.24em] text-burgundy font-semibold mb-4">Sources &amp; Interview Material</h4>
-                <ol class="list-decimal list-inside space-y-2 text-xs text-muted leading-relaxed">
-                    <li>Variety (2024). <em>How Disney Recaptured Its Dominance at the Box Office in 2024.</em></li>
-                    <li>Parrot Analytics / TheWrap (2025). <em>Demand for Original Movies Is on the Rise, But IP Still Reigns Supreme.</em></li>
-                    <li>HBO Max Türkiye. <em>Harry Potter ve Felsefe Taşı.</em></li>
-                    <li>20th Century Studios. <em>The Devil Wears Prada 2.</em></li>
+                <ol class="list-decimal list-inside space-y-2.5 text-xs text-muted leading-relaxed">
+                    <li>Variety. (2024). <em>How Disney Recaptured Its Dominance at the Box Office in 2024.</em> <a href="https://au.variety.com/2024/film/news/2024-box-office-disney-comeback-sequels-ruled-family-films-dominated-19379/" target="_blank" rel="noopener noreferrer" class="underline hover:text-burgundy break-all">au.variety.com</a></li>
+                    <li>Hamilton, C. (2025, June 13). <em>Demand for Original Movies Is on the Rise, But IP Still Reigns Supreme.</em> The Wrap / Parrot Analytics. <a href="https://www.thewrap.com/original-movies-demand-rising-vs-ip/" target="_blank" rel="noopener noreferrer" class="underline hover:text-burgundy break-all">thewrap.com</a></li>
+                    <li>HBO Max Türkiye. <em>Harry Potter ve Felsefe Taşı.</em> Official programme information. <a href="https://www.hbomax.com/tr/tr/show/9d3f89d6-da94-4780-88d1-d12a36887992" target="_blank" rel="noopener noreferrer" class="underline hover:text-burgundy break-all">hbomax.com</a></li>
+                    <li>20th Century Studios. <em>The Devil Wears Prada 2.</em> Official film information and release date. <a href="https://www.20thcenturystudios.com/movies/the-devil-wears-prada-2" target="_blank" rel="noopener noreferrer" class="underline hover:text-burgundy break-all">20thcenturystudios.com</a></li>
                 </ol>
-                <p class="mt-4 text-xs text-muted italic">Interviews conducted by Okan Ürkmez with Gözde Saka, Dilan Şenoğlu, Ayça Sudagezen, Zehra Akbaba, Azra Ketenci and Ayşegül Yılmaz.</p>
+                <p class="mt-4 text-xs text-muted italic">Interview material: Gözde Saka, Dilan Şenoğlu, Ayça Sudagezen, Zehra Akbaba, Azra Ketenci and Ayşegül Yılmaz. Interviews conducted by Okan Ürkmez.</p>
             </div>
         </article>
 
@@ -918,10 +1716,10 @@
     <div id="toast" class="no-print fixed bottom-6 right-6 z-50 bg-ink text-paper px-5 py-3 text-[11px] uppercase tracking-[0.18em] shadow-xl opacity-0 translate-y-3 pointer-events-none"></div>
 
     <script>
-        const navLabels = { home: '01 — HOME', fashion: '02 — FASHION', digital: '03 — POP CULTURE', reads: 'ÉLAN READS', astrology: '04 — ASTROLOGY', cinema: '05 — CINEMA', archive: 'VISUAL ARCHIVE' };
+        const navLabels = { home: '01 — HOME', fashion: '02 — FASHION', digital: '03 — ENTERTAINMENT', reads: 'ÉLAN READS', astrology: '04 — ASTROLOGY', cinema: '05 — CINEMA', archive: 'VISUAL ARCHIVE' };
         const articleMetaMap = {
             fashion: { section: '02 — FASHION', title: 'Behind the Runway: The Reality of Young Models' },
-            digital: { section: '03 — POP CULTURE', title: 'Behind the Decks: A DJ’s First Year (Hakan Ürkmez)' },
+            digital: { section: '03 — ENTERTAINMENT', title: 'Behind the Decks: A DJ’s First Year (Hakan Ürkmez)' },
             astrology: { section: '04 — ASTROLOGY', title: 'Mercury Retrograde: Why Is Everyone Talking About It?' },
             cinema: { section: '05 — CINEMA', title: 'Why Is Hollywood Bringing Back Familiar Stories?' }
         };
@@ -1030,7 +1828,13 @@
             c.innerHTML = entries.map(([id, m]) => `<button onclick="closeSearch(); navigate('${id}')" class="w-full text-left px-6 py-4 hover:bg-surface/60 cursor-pointer block"><span class="text-[10px] uppercase tracking-[0.2em] text-burgundy font-semibold block mb-1">${m.section}</span><span class="font-serif text-xl text-ink">${m.title}</span></button>`).join('');
         }
 
-        const savedArticles = new Set(JSON.parse(localStorage.getItem('elan_saved_articles') || '[]'));
+        let savedArticles = new Set();
+        try {
+            const storedArticles = JSON.parse(localStorage.getItem('elan_saved_articles') || '[]');
+            if (Array.isArray(storedArticles)) savedArticles = new Set(storedArticles);
+        } catch (error) {
+            console.warn('ÉLAN saved articles could not be read; starting with an empty list.', error);
+        }
         function syncSavedArticleUI() {
             const b = document.getElementById('savedArticlesBadge'); if (b) b.textContent = savedArticles.size;
             document.querySelectorAll('.save-article-btn').forEach(btn => {
@@ -1079,12 +1883,11 @@
                 { id: 'preview-img-dj-2', label: '03 — DJ (02/04)', caption: 'Live Set' },
                 { id: 'preview-img-dj-3', label: '03 — DJ (03/04)', caption: 'Crowd Energy' },
                 { id: 'preview-img-dj-4', label: '03 — DJ (04/04)', caption: 'Avalon Ankara' },
-                { id: 'preview-img-cinema', label: '05 — Cinema (01/06)', caption: 'Harry Potter HBO Original' },
-                { id: 'preview-img-cinema-2', label: '05 — Cinema (02/06)', caption: 'Classic Animated DVDs' },
-                { id: 'preview-img-cinema-3', label: '05 — Cinema (03/06)', caption: 'The Devil Wears Prada 2' },
-                { id: 'preview-img-cinema-4', label: '05 — Cinema (04/06)', caption: 'Screening Room' },
-                { id: 'preview-img-cinema-5', label: '05 — Cinema (05/06)', caption: 'Harry Potter DVD Set' },
-                { id: 'preview-img-cinema-6', label: '05 — Cinema (06/06)', caption: 'Dune: Part Two' }
+                { id: 'preview-img-cinema', label: '05 — Cinema (01/05)', caption: 'Harry Potter HBO Original' },
+                { id: 'preview-img-cinema-2', label: '05 — Cinema (02/05)', caption: 'Classic Animated DVDs' },
+                { id: 'preview-img-cinema-3', label: '05 — Cinema (03/05)', caption: 'The Devil Wears Prada 2' },
+                { id: 'preview-img-cinema-5', label: '05 — Cinema (04/05)', caption: 'Harry Potter DVD Set' },
+                { id: 'preview-img-cinema-6', label: '05 — Cinema (05/05)', caption: 'Dune: Part Two' }
             ];
             grid.innerHTML = slots.map(s => {
                 const el = document.getElementById(s.id), src = (el && el.src && !el.classList.contains('hidden')) ? el.src : '';
@@ -1093,7 +1896,15 @@
         }
 
         // Interactive Reader Polls
-        const pollDefaults = { 'cinema-pref': [18, 24, 31], 'cinema-hp': [27, 34, 15] };
+        const pollDefaults = {
+            'cinema-pref': [18, 24, 31],
+            'cinema-hp': [27, 34, 15],
+            'fashion-pay': [42, 19, 14],
+            'fashion-industry': [36, 21, 28],
+            'astrology-belief': [25, 39, 17],
+            'astrology-mercury': [29, 41, 16],
+            'select-style': [22, 18, 35]
+        };
         function getPollState(pollId) {
             try {
                 const saved = JSON.parse(localStorage.getItem('elan_polls') || '{}');
@@ -1123,15 +1934,35 @@
             const meta = box.querySelector('.poll-meta');
             if (meta) meta.textContent = state.voted !== null ? `Thank you for voting • ${total} total responses` : 'Click an option to vote';
         }
+        function saveLetterInterest() {
+            const input = document.getElementById('elanLetterEmail');
+            const message = document.getElementById('elanLetterMessage');
+            if (!input || !input.checkValidity() || !input.value.trim()) { input?.reportValidity(); return; }
+            try {
+                const list = JSON.parse(localStorage.getItem('elan_letter_interest') || '[]');
+                const email = input.value.trim().toLowerCase();
+                if (!list.includes(email)) list.push(email);
+                localStorage.setItem('elan_letter_interest', JSON.stringify(list));
+                if (message) message.textContent = 'Your interest is saved on this device. The newsletter is not connected to an email service yet.';
+                showToast('Interest saved on this device');
+                input.value = '';
+            } catch (e) {
+                if (message) message.textContent = 'Your browser could not save this locally. Please try again.';
+            }
+        }
+
         function votePoll(pollId, optionIdx) {
-            const saved = JSON.parse(localStorage.getItem('elan_polls') || '{}');
+            let saved = {};
+            try { saved = JSON.parse(localStorage.getItem('elan_polls') || '{}') || {}; }
+            catch (error) { console.warn('ÉLAN poll storage unavailable; using an empty poll store.', error); }
             const state = getPollState(pollId);
             if (state.voted === optionIdx) return;
             if (state.voted !== null && state.counts[state.voted] > 0) state.counts[state.voted]--;
             state.counts[optionIdx] = (state.counts[optionIdx] || 0) + 1;
             state.voted = optionIdx;
             saved[pollId] = state;
-            localStorage.setItem('elan_polls', JSON.stringify(saved));
+            try { localStorage.setItem('elan_polls', JSON.stringify(saved)); }
+            catch (error) { console.warn('ÉLAN could not persist this vote in local storage.', error); }
             renderPoll(pollId);
             showToast('Vote recorded!');
         }
@@ -1149,6 +1980,10 @@
         });
 
         window.addEventListener('DOMContentLoaded', () => {
+            const views = [...document.querySelectorAll('.view-section')];
+            if (views.length && views.every(view => view.classList.contains('hidden'))) {
+                document.getElementById('view-home')?.classList.remove('hidden');
+            }
             syncSavedArticleUI();
             updateIstanbulClock();
             setInterval(updateIstanbulClock, 1000);
@@ -1156,5 +1991,21 @@
             if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
         });
     </script>
+
+<script>
+function showReadReview(which) {
+  const ids = ['harry', 'circe', 'housemaid', 'witch'];
+  ids.forEach(id => {
+    const panel = document.getElementById('review-' + id);
+    if (panel) panel.classList.toggle('hidden', id !== which);
+  });
+  const index = document.getElementById('reads-book-index');
+  if (index) index.classList.toggle('hidden', false);
+  const target = document.getElementById('review-' + which);
+  if (target) {
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+</script>
 </body>
 </html>
