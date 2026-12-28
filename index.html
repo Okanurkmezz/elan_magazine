@@ -106,6 +106,15 @@
     .elan-reading-note{font-family:Georgia,serif;font-style:italic;color:#8a5c61}
     @media(prefers-reduced-motion:reduce){.elan-book-card{transition:none}.elan-book-card:hover{transform:none}}
 </style>
+
+<style>
+.poll-choice{display:flex;align-items:flex-start;gap:12px;border:1px solid #E2E0DC;background:#FAF9F6;padding:13px 15px;font-size:13px;line-height:1.55;color:#282522;cursor:pointer;transition:border-color .2s,background .2s}
+.poll-choice:hover{border-color:#7A1C2E;background:#fff}
+.poll-choice input{margin-top:3px;accent-color:#7A1C2E;flex:none;width:15px;height:15px}
+#elan-reader-poll fieldset{border:0;padding:0;margin:0}
+</style>
+
+<style>.elan-article-letter-form input:focus{outline:1px solid #6F2638;outline-offset:1px}.elan-article-letter-form button:disabled{opacity:.7;cursor:default}</style>
 </head>
 <body class="bg-paper text-ink min-h-screen flex flex-col">
 
@@ -322,7 +331,7 @@
                         <span class="font-serif italic text-4xl sm:text-5xl text-burgundy/85 shrink-0">04</span>
                         <div>
                             <span class="text-[10px] uppercase tracking-[0.26em] text-muted block mb-1">Astrology • Culture</span>
-                            <h4 class="font-serif text-2xl sm:text-4xl text-ink group-hover:text-burgundy transition-colors leading-tight">Mercury Retrograde: Why Is Everyone Talking About It?</h4>
+                            <h4 class="font-serif text-2xl sm:text-4xl text-ink group-hover:text-burgundy transition-colors leading-tight">Why Has Astrology Become Part of Our Everyday Lives?</h4>
                         </div>
                     </div>
                     <div class="flex items-center gap-6 pl-14 sm:pl-0 shrink-0">
@@ -384,6 +393,11 @@
                 <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] uppercase tracking-[0.18em] text-muted border-y border-hairline py-3.5">
                     <span>By <strong class="text-ink font-medium">Okan Ürkmez</strong></span><span class="text-burgundy">•</span><span>Istanbul, TR</span><span class="text-burgundy">•</span><span>October 2026</span><span class="text-burgundy">•</span><span>8 MIN READ</span>
                 </div>
+<div class="no-print mt-4 flex justify-center">
+  <button onclick="toggleSaveArticle(this, 'fashion')" data-save-id="fashion" class="save-article-btn inline-flex items-center gap-2 border border-hairline bg-paper px-5 py-2.5 text-[10px] uppercase tracking-[0.2em] text-ink hover:border-burgundy hover:text-burgundy transition-colors cursor-pointer" aria-label="Save this article for later">
+    <span class="save-icon text-burgundy">＋</span><span class="save-label">Save Article</span>
+  </button>
+</div>
                 <div class="no-print mt-4 flex flex-wrap items-center justify-center gap-2.5">
                     <button onclick="toggleStoryAudio(this, 'fashion')" class="inline-flex items-center gap-2.5 border border-hairline bg-surface/60 hover:border-burgundy px-4 py-2 text-[10px] uppercase tracking-[0.2em] text-ink transition-colors cursor-pointer"><span class="audio-icon text-burgundy">▶</span><span class="audio-label">Listen to Briefing • ~0:30</span></button>
                     <div class="inline-flex items-center border border-hairline bg-paper">
@@ -489,6 +503,13 @@
                 </figure>
 
                 <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">The Work Behind the Runway</h3>
+                <figure class="my-8 border border-hairline bg-ink/5 p-2 sm:p-3">
+                    <video class="w-full max-h-[720px] bg-black object-contain" controls playsinline preload="metadata" aria-label="Behind the Runway — original runway footage">
+                        <source src="media/behind-the-runway-h264.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <figcaption class="mt-2.5 text-xs text-muted italic">Behind the runway — original footage by Okan Ürkmez.</figcaption>
+                </figure>
                 <p>The demands of modelling are not limited to photoshoots. Fashion shows also require preparation, rehearsals and backstage coordination before models appear on the runway.</p>
                 <p>My own experience in modelling offered a closer look at this process. Last summer, I participated in a runway show at Istanbul Bilgi University, where rehearsals and coordination continued for hours before the final presentation.</p>
                 <p>The experience showed me how much preparation takes place before the audience sees the finished performance. While the final walk may last only a few moments, the work behind it involves organisation, timing and cooperation between different people.</p>
@@ -555,7 +576,7 @@
 
             <div class="no-print mt-12 pt-6 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
                 <div class="flex flex-wrap items-center gap-3">
-                    <button onclick="toggleSaveArticle(this, 'fashion')" data-save-id="fashion" class="save-article-btn inline-flex items-center gap-2 border border-hairline bg-paper px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-ink hover:border-burgundy cursor-pointer"><span class="save-icon">＋</span><span class="save-label">Save for Later</span></button>
+                    
                     <button onclick="copyArticleLink('fashion')" class="inline-flex items-center gap-2 border border-hairline bg-paper px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-ink hover:border-ink cursor-pointer"><span>Copy Link</span></button>
                     <button onclick="window.print()" class="inline-flex items-center gap-2 border border-ink bg-ink px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-paper hover:bg-burgundy cursor-pointer"><span>Print / Word Format</span></button>
                 </div>
@@ -566,6 +587,24 @@
                 <div><span class="text-[10px] uppercase tracking-[0.24em] text-burgundy font-semibold block mb-1.5">Next Story • 03 — POP CULTURE</span><h3 class="font-serif text-2xl sm:text-3xl text-ink group-hover:text-burgundy transition-colors">Behind the Decks: A DJ’s First Year (Hakan Ürkmez)</h3></div>
                 <span class="font-serif text-3xl text-burgundy group-hover:translate-x-1 transition-transform shrink-0">→</span>
             </button>
+        
+<section class="elan-article-letter no-print my-14 border-y border-ink/20 py-9 sm:py-11" aria-label="The ÉLAN Letter newsletter sign-up">
+  <div class="grid grid-cols-1 md:grid-cols-5 gap-7 md:gap-10 items-center">
+    <div class="md:col-span-3">
+      <span class="text-[10px] uppercase tracking-[0.25em] text-burgundy font-semibold">A NOTE FROM THE ÉLAN DESK</span>
+      <h3 class="font-display text-3xl sm:text-4xl text-ink mt-3">A LITTLE ÉLAN<br><em class="font-serif text-burgundy">IN YOUR INBOX.</em></h3>
+      <p class="font-serif text-lg sm:text-xl text-ink/80 mt-4">Stay curious. Stay in the conversation.</p>
+      <p class="text-sm text-muted mt-2 leading-relaxed">Get our latest stories, original interviews and carefully chosen culture recommendations — delivered in one thoughtful letter.</p>
+    </div>
+    <form class="elan-article-letter-form md:col-span-2 border-t md:border-t-0 md:border-l border-hairline pt-6 md:pt-0 md:pl-8" onsubmit="saveArticleLetterInterest(event, this)">
+      <label class="block text-[10px] uppercase tracking-[0.18em] text-muted mb-2">Your email address</label>
+      <input type="email" name="email" required autocomplete="email" placeholder="you@example.com" class="w-full bg-paper border border-hairline px-3 py-3 text-sm text-ink placeholder:text-muted/70 outline-none focus:border-burgundy" aria-label="Your email address">
+      <button type="submit" class="w-full mt-3 bg-ink text-paper hover:bg-burgundy px-4 py-3 text-[10px] uppercase tracking-[0.2em] font-semibold transition-colors">Join the ÉLAN Letter ↗</button>
+      <p class="elan-letter-feedback text-[10px] text-muted mt-3 leading-relaxed" aria-live="polite">Sign up to hear from ÉLAN. Your email is saved only in this browser preview; connect a newsletter service to collect subscriptions centrally.</p>
+    </form>
+  </div>
+</section>
+
         </article>
 
         <!-- ================= VIEW 03: ENTERTAINMENT / DJ ================= -->
@@ -579,6 +618,11 @@
                 <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] uppercase tracking-[0.18em] text-muted border-y border-hairline py-3.5">
                     <span>By <strong class="text-ink font-medium">Okan Ürkmez</strong></span><span class="text-burgundy">•</span><span>December 2026</span><span class="text-burgundy">•</span><span>5 MIN READ</span>
                 </div>
+<div class="no-print mt-4 flex justify-center">
+  <button onclick="toggleSaveArticle(this, 'digital')" data-save-id="digital" class="save-article-btn inline-flex items-center gap-2 border border-hairline bg-paper px-5 py-2.5 text-[10px] uppercase tracking-[0.2em] text-ink hover:border-burgundy hover:text-burgundy transition-colors cursor-pointer" aria-label="Save this article for later">
+    <span class="save-icon text-burgundy">＋</span><span class="save-label">Save Article</span>
+  </button>
+</div>
                 <div class="no-print mt-4 flex flex-wrap items-center justify-center gap-2.5">
                     <button onclick="toggleStoryAudio(this, 'digital')" class="inline-flex items-center gap-2.5 border border-hairline bg-surface/60 hover:border-burgundy px-4 py-2 text-[10px] uppercase tracking-[0.2em] text-ink cursor-pointer"><span class="audio-icon text-burgundy">▶</span><span class="audio-label">Listen to Briefing • ~0:30</span></button>
                     <div class="inline-flex items-center border border-hairline bg-paper">
@@ -715,7 +759,7 @@
 
             <div class="no-print mt-12 pt-6 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
                 <div class="flex flex-wrap items-center gap-3">
-                    <button onclick="toggleSaveArticle(this, 'digital')" data-save-id="digital" class="save-article-btn inline-flex items-center gap-2 border border-hairline bg-paper px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-ink hover:border-burgundy cursor-pointer"><span class="save-icon">＋</span><span class="save-label">Save for Later</span></button>
+                    
                     <button onclick="copyArticleLink('digital')" class="inline-flex items-center gap-2 border border-hairline bg-paper px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-ink hover:border-ink cursor-pointer"><span>Copy Link</span></button>
                     <button onclick="window.print()" class="inline-flex items-center gap-2 border border-ink bg-ink px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-paper hover:bg-burgundy cursor-pointer"><span>Print / Word Format</span></button>
                 </div>
@@ -723,9 +767,27 @@
             </div>
 
             <button onclick="navigate('astrology')" class="no-print group mt-10 w-full text-left border border-hairline bg-surface/40 hover:border-burgundy/60 p-6 sm:p-8 flex items-center justify-between gap-6 transition-colors cursor-pointer">
-                <div><span class="text-[10px] uppercase tracking-[0.24em] text-burgundy font-semibold block mb-1.5">Next Story • 04 — ASTROLOGY</span><h3 class="font-serif text-2xl sm:text-3xl text-ink group-hover:text-burgundy transition-colors">Mercury Retrograde: Why Is Everyone Talking About It?</h3></div>
+                <div><span class="text-[10px] uppercase tracking-[0.24em] text-burgundy font-semibold block mb-1.5">Next Story • 04 — ASTROLOGY</span><h3 class="font-serif text-2xl sm:text-3xl text-ink group-hover:text-burgundy transition-colors">Why Has Astrology Become Part of Our Everyday Lives?</h3></div>
                 <span class="font-serif text-3xl text-burgundy group-hover:translate-x-1 transition-transform shrink-0">→</span>
             </button>
+        
+<section class="elan-article-letter no-print my-14 border-y border-ink/20 py-9 sm:py-11" aria-label="The ÉLAN Letter newsletter sign-up">
+  <div class="grid grid-cols-1 md:grid-cols-5 gap-7 md:gap-10 items-center">
+    <div class="md:col-span-3">
+      <span class="text-[10px] uppercase tracking-[0.25em] text-burgundy font-semibold">A NOTE FROM THE ÉLAN DESK</span>
+      <h3 class="font-display text-3xl sm:text-4xl text-ink mt-3">A LITTLE ÉLAN<br><em class="font-serif text-burgundy">IN YOUR INBOX.</em></h3>
+      <p class="font-serif text-lg sm:text-xl text-ink/80 mt-4">Stay curious. Stay in the conversation.</p>
+      <p class="text-sm text-muted mt-2 leading-relaxed">Get our latest stories, original interviews and carefully chosen culture recommendations — delivered in one thoughtful letter.</p>
+    </div>
+    <form class="elan-article-letter-form md:col-span-2 border-t md:border-t-0 md:border-l border-hairline pt-6 md:pt-0 md:pl-8" onsubmit="saveArticleLetterInterest(event, this)">
+      <label class="block text-[10px] uppercase tracking-[0.18em] text-muted mb-2">Your email address</label>
+      <input type="email" name="email" required autocomplete="email" placeholder="you@example.com" class="w-full bg-paper border border-hairline px-3 py-3 text-sm text-ink placeholder:text-muted/70 outline-none focus:border-burgundy" aria-label="Your email address">
+      <button type="submit" class="w-full mt-3 bg-ink text-paper hover:bg-burgundy px-4 py-3 text-[10px] uppercase tracking-[0.2em] font-semibold transition-colors">Join the ÉLAN Letter ↗</button>
+      <p class="elan-letter-feedback text-[10px] text-muted mt-3 leading-relaxed" aria-live="polite">Sign up to hear from ÉLAN. Your email is saved only in this browser preview; connect a newsletter service to collect subscriptions centrally.</p>
+    </form>
+  </div>
+</section>
+
         </article>
 
         <!-- ================= VIEW 03B: ÉLAN READS ================= -->
@@ -1146,8 +1208,8 @@
                     .elan-vinyl:before{content:"";position:absolute;inset:31%;border-radius:50%;background:radial-gradient(circle,#d9b9a0 0 4%,#7a1c2e 5% 72%,#d9b9a0 73% 76%,#292126 77%);border:1px solid rgba(255,255,255,.2)}
                     .elan-vinyl:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#e9ded2;left:calc(50% - 3.5px);top:calc(50% - 3.5px)}
                     .elan-player-frame{border:1px solid rgba(255,255,255,.18);background:#100d0f;border-radius:3px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.28)}
-                    .elan-player-frame iframe{display:block;width:100%;height:190px;border:0}
-                    @media(max-width:640px){.elan-player-frame iframe{height:210px}}
+                    .elan-player-frame iframe{display:block;width:100%;height:352px;border:0}
+                    @media(max-width:640px){.elan-player-frame iframe{height:352px}}
                 </style>
                 <div class="elan-music-box p-6 sm:p-9 lg:p-11">
                     <div class="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-white/20 pb-4 mb-7"><span class="text-[9px] uppercase tracking-[0.28em] text-white/65">ÉLAN SELECTS · THE LISTENING ROOM</span><span class="text-[9px] uppercase tracking-[0.2em] text-white/55">VOL. 01 / WEEKLY SOUNDTRACK</span></div>
@@ -1162,9 +1224,9 @@
                         </div>
                         <div class="min-w-0">
                             <div class="flex items-center justify-between gap-3 mb-4"><div><span class="text-[9px] uppercase tracking-[0.25em] text-[#d9b6aa]">Track of the Week</span><p class="font-serif text-2xl mt-1">Press play to listen</p></div><span class="text-[9px] uppercase tracking-[0.18em] text-white/50">ÉLAN RADIO</span></div>
-                            <div class="elan-player-frame"><iframe title="Listen to Miley Cyrus — Bass Persuades" src="https://www.youtube-nocookie.com/embed/D70Ld2UoZVI?playsinline=1&rel=0&controls=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
-                            <p class="text-[11px] leading-relaxed text-white/55 mt-4">The track plays here on ÉLAN. Tap the play button in the player to start listening.</p>
-                            <div class="flex flex-wrap gap-5 mt-4"><a href="https://www.youtube.com/watch?v=D70Ld2UoZVI" target="_blank" rel="noopener noreferrer" class="text-[9px] uppercase tracking-[0.2em] text-[#e6c9bd] border-b border-[#e6c9bd]/60 pb-1 hover:text-white">YouTube ↗</a><a href="https://open.spotify.com/album/6x7zk5GeCgqRn0Yujq135L" target="_blank" rel="noopener noreferrer" class="text-[9px] uppercase tracking-[0.2em] text-[#e6c9bd] border-b border-[#e6c9bd]/60 pb-1 hover:text-white">Spotify ↗</a></div>
+                            <div class="elan-player-frame"><iframe title="Listen to Miley Cyrus — Bass Persuades on Spotify" src="https://open.spotify.com/embed/album/6x7zk5GeCgqRn0Yujq135L?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+                            <p class="text-[11px] leading-relaxed text-white/55 mt-4">Listen to the album in the embedded Spotify player below.</p>
+                            <div class="flex flex-wrap gap-5 mt-4"><a href="https://open.spotify.com/album/6x7zk5GeCgqRn0Yujq135L" target="_blank" rel="noopener noreferrer" class="text-[9px] uppercase tracking-[0.2em] text-[#e6c9bd] border-b border-[#e6c9bd]/60 pb-1 hover:text-white">Open on Spotify ↗</a></div>
                         </div>
                     </div>
                     <div class="relative z-10 flex flex-wrap justify-between gap-3 border-t border-white/20 pt-4 mt-8 text-[8px] uppercase tracking-[0.22em] text-white/40"><span>Curated by the ÉLAN editorial desk</span><span>Listen closely. Stay curious.</span></div>
@@ -1263,183 +1325,157 @@
 
         <!-- ================= VIEW 04: ASTROLOGY ================= -->
         <article id="view-astrology" class="view-section hidden editorial-fade max-w-4xl mx-auto">
-            <div class="text-center mb-10">
-                <span class="inline-block text-[11px] uppercase tracking-[0.25em] text-burgundy font-semibold border-b border-burgundy pb-1 mb-6">04 — ASTROLOGY • ÉLAN</span>
-                <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl font-medium leading-[1.08] text-ink mb-6">Mercury Retrograde: Why Is Everyone Talking About It?</h2>
-                <p class="text-base sm:text-lg text-ink/85 italic leading-relaxed font-normal max-w-3xl mx-auto mb-6">
-                    From communication breakdowns to unexpected reunions, astrology has become part of everyday conversations. But why are young people increasingly turning to the stars to understand themselves, their relationships and the world around them?
-                </p>
-                <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] uppercase tracking-[0.18em] text-muted border-y border-hairline py-3.5">
-                    <span>By <strong class="text-ink font-medium">Okan Ürkmez</strong></span><span class="text-burgundy">•</span><span>ÉLAN</span><span class="text-burgundy">•</span><span>9 MIN READ</span>
-                </div>
-                <div class="no-print mt-4 flex flex-wrap items-center justify-center gap-2.5">
-                    <button onclick="toggleStoryAudio(this, 'astrology')" class="inline-flex items-center gap-2.5 border border-hairline bg-surface/60 hover:border-burgundy px-4 py-2 text-[10px] uppercase tracking-[0.2em] text-ink cursor-pointer"><span class="audio-icon text-burgundy">▶</span><span class="audio-label">Listen to Briefing • ~0:30</span></button>
-                    <div class="inline-flex items-center border border-hairline bg-paper">
-                        <button onclick="adjustFontSize(-1)" class="px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-ink hover:text-burgundy cursor-pointer border-r border-hairline">A−</button>
-                        <button onclick="adjustFontSize(1)" class="px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-ink hover:text-burgundy cursor-pointer border-r border-hairline">A+</button>
-                        <button onclick="toggleFocusMode(this)" class="focus-mode-btn px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-ink hover:text-burgundy cursor-pointer">Focus</button>
-                    </div>
-                </div>
-            </div>
 
-            <div class="space-y-6 text-[16px] sm:text-[17px] leading-[1.82] text-ink/90 font-light">
-                <p class="drop-cap">There was a time when checking your horoscope was simply a way to start the day. Today, astrology has become much more than a daily prediction. From TikTok videos to Instagram posts, conversations about birth charts, zodiac signs and planetary movements are everywhere.</p>
-                <p>Among all astrological concepts, Mercury retrograde has become one of the most frequently discussed. When a message goes unanswered, a plan suddenly changes or an old relationship returns, someone will probably mention Mercury retrograde.</p>
-                <p>But what does it actually mean, and why has it become such a popular explanation for everyday experiences?</p>
+<div class="text-center mb-10">
+  <span class="inline-block text-[11px] uppercase tracking-[0.25em] text-burgundy font-semibold border-b border-burgundy pb-1 mb-6">04 — ASTROLOGY • CULTURE REPORT</span>
+  <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl font-medium leading-[1.08] text-ink mb-6">WHY HAS ASTROLOGY BECOME PART OF OUR EVERYDAY LIVES?</h2>
+  <p class="text-base sm:text-lg text-ink/85 italic leading-relaxed font-normal max-w-3xl mx-auto mb-6">From self-discovery to major life decisions, astrology has become more than just a daily horoscope. As Mars Retrograde approaches in 2027, we explore why people look to the stars for guidance.</p>
+  <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] uppercase tracking-[0.18em] text-muted border-y border-hairline py-3.5 mt-5">
+    <span>By <strong class="text-ink font-medium">Okan Ürkmez</strong></span><span class="text-burgundy">•</span><span>Istanbul, Türkiye</span><span class="text-burgundy">•</span><span>9 MIN READ</span>
+  </div>
+<div class="no-print mt-4 flex justify-center">
+  <button onclick="toggleSaveArticle(this, 'astrology')" data-save-id="astrology" class="save-article-btn inline-flex items-center gap-2 border border-hairline bg-paper px-5 py-2.5 text-[10px] uppercase tracking-[0.2em] text-ink hover:border-burgundy hover:text-burgundy transition-colors cursor-pointer" aria-label="Save this article for later">
+    <span class="save-icon text-burgundy">＋</span><span class="save-label">Save Article</span>
+  </button>
+</div>
+</div>
 
-                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">What Is Mercury Retrograde?</h3>
-                <p>In astronomy, Mercury retrograde describes an optical illusion in which Mercury appears to move backwards in the sky when observed from Earth. The planet does not actually reverse its direction.</p>
-                <p>In astrology, however, Mercury is traditionally associated with communication, technology, travel and decision-making. For this reason, Mercury retrograde is often linked to misunderstandings, delays, technical problems and unexpected changes.</p>
-                <p>Some astrology enthusiasts also see this period as an opportunity to reconsider past decisions, revisit unfinished matters and reflect on personal experiences. Although these interpretations are widely discussed, there is no established scientific evidence that Mercury retrograde directly causes problems in people’s everyday lives.</p>
+<div class="space-y-6 text-[16px] sm:text-[17px] leading-[1.82] text-ink/90 font-light">
+<p>Astrology has become more than a form of entertainment for many people. From checking daily horoscopes to considering planetary movements before making important decisions, people are increasingly including astrological ideas in their everyday lives. A survey conducted by ÉLAN in Türkiye found that 52% of respondents had postponed or changed an important decision at least once because of an astrological period. In addition, 60% said they sometimes or regularly consider retrograde periods when planning their lives.</p>
+<p>The survey, which included 25 participants aged 18 and above, also revealed that 84% believe social media has increased interest in astrology. These findings offer a closer look at how astrology has become part of modern culture. But why do people turn to the stars for guidance, and why has astrology become so important in everyday conversations?</p>
+<h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-7 border-b border-hairline pb-2">WHAT THE NUMBERS SAY</h3>
+<p>Astrology's popularity is also reflected in international research. According to a 2025 Pew Research Center report, based on a survey of 9,593 U.S. adults, 30% said they consulted astrology, tarot cards or fortune tellers at least once a year. More specifically, 27% said they believed that the positions of stars and planets could affect people's lives.</p>
+<p>However, using astrology does not always mean believing in it completely. Pew Research Center found that most people who use these practices do so mainly for entertainment. Only 1% of U.S. adults said they rely a lot on astrology, tarot cards or fortune tellers when making major life decisions, while another 5% said they rely on them a little.</p>
+<p>A 2024 Harris Poll survey of 2,069 U.S. adults found that 61% agreed that astrology provides comfort during uncertain times. This suggests that astrology can have an emotional and cultural role beyond predicting the future.</p>
+<h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-7 border-b border-hairline pb-2">WHAT OUR READERS THINK</h3>
+<p>To understand how astrology fits into everyday life in Türkiye, ÉLAN conducted its own reader survey among 25 participants aged 18 and above. The survey included people from different age groups, including respondents aged 55 and older. It explored people's interest in astrology, their everyday habits and the role of astrological beliefs in personal decisions.</p>
+<p>Among the respondents, 13 people (52%) said they had postponed or changed an important decision at least once because of an astrological period. Meanwhile, 15 participants (60%) said they sometimes or regularly consider retrograde periods when planning their daily lives.</p>
+<p>The survey also highlighted the role of social media. Twenty-one respondents (84%) believe that social media has increased interest in astrology. Instagram was the most frequently selected platform for following astrological content, followed by X and TikTok.</p>
+<p>When asked why astrology has become popular among young people, self-discovery and the need to understand uncertainty received the highest number of responses, with eight selections each (32%).</p>
+<p>The survey also explored astrology's emotional role. Nine respondents (36%) said they turn to astrological explanations during difficult or uncertain periods because these explanations provide comfort and a sense of security.</p>
+<p>The age distribution showed that 15 participants (60%) were between 18 and 24, while the remaining respondents represented older age groups, including people aged 55 and above.</p>
+<p>Although these findings offer an insight into the opinions of participants from different age groups in Türkiye, the survey includes only 25 respondents. Therefore, the results should not be considered representative of the entire Turkish population.</p>
+<h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-7 border-b border-hairline pb-2">WHY DO PEOPLE LOOK TO THE STARS?</h3>
+<p>One possible reason is the human desire to understand ourselves. People often search for explanations about their personalities, emotions and decisions. Astrology offers a system of symbols and interpretations that some people use for self-reflection.</p>
+<p>Another reason may be uncertainty. Questions about love, career, personal goals and the future do not always have clear answers. During difficult periods, some people turn to astrology because it gives them a framework through which they can interpret what is happening in their lives.</p>
+<p>For some, this can create a sense of comfort. It may help them feel that their experiences have meaning or that they are not alone in facing certain challenges.</p>
+<p>However, it is important to distinguish between personal belief and scientific evidence. Astrology may influence how people interpret their experiences, but this does not establish that planetary movements cause changes in human behaviour.</p>
+<h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-7 border-b border-hairline pb-2">DIFFERENT PERSPECTIVES: BELIEF, CURIOSITY AND DOUBT</h3>
+<p>Not everyone approaches astrology in the same way. While some people see it as a useful tool for self-reflection, others question its scientific foundation.</p>
+<p>Berkay Bilgin, 23, does not believe that astrology can explain human personality. He argues that personal experiences, family and individual choices have a greater influence on who people become.</p>
+<p>"Honestly, I don't think astrology has a scientific foundation. I find it difficult to believe that people's personalities are shaped by their birth dates or the positions of planets. I think family, upbringing, life experiences and personal choices have a much greater influence on who we become," he says.</p>
+<p>Bilgin also believes that people sometimes turn to astrology because they want explanations for difficult situations.</p>
+<p>"I think people sometimes want to find explanations for things they cannot understand in their lives. Especially when dealing with relationships, career decisions or difficult periods, believing in something can be comforting."</p>
+<p>For Derya Deniz Karakaya, 23, astrology is a way to explore personalities and relationships.</p><figure class="my-9 mx-auto max-w-2xl">
+  <div class="grid grid-cols-1 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-5 sm:gap-7 items-center border-y border-hairline py-5">
+    <div class="w-full max-w-[300px] mx-auto overflow-hidden bg-surface">
+      <img src="images/astrology-interview.webp" alt="Derya Deniz Karakaya during her interview with ÉLAN" class="block w-full h-auto object-contain cursor-zoom-in" loading="lazy" onclick="openLightbox(this.src)">
+    </div>
+    <figcaption class="text-center sm:text-left px-2">
+      <span class="block text-[10px] uppercase tracking-[0.22em] text-burgundy font-semibold mb-2">ÉLAN INTERVIEW</span>
+      <span class="font-serif text-xl sm:text-2xl text-ink">Derya Deniz Karakaya</span>
+      <span class="block text-xs text-muted mt-2 leading-relaxed">Discussing astrology, birth charts and personal perspectives.</span>
+    </figcaption>
+  </div>
+</figure><p> She became interested in the subject through zodiac signs and later developed an interest in birth charts.</p><figure class="my-9 mx-auto max-w-xl">
+  <div class="border-y border-hairline py-5">
+    <img src="images/birth-chart.jpeg" alt="Illustrated zodiac birth chart" class="block w-full max-h-[520px] object-contain mx-auto cursor-zoom-in" loading="lazy" onclick="openLightbox(this.src)">
+    <figcaption class="mt-3 text-center text-xs text-muted italic">A birth chart — one of the tools used in astrological interpretation.</figcaption>
+  </div>
+</figure>
+<p>Karakaya believes that astrology can encourage people to reflect on their behaviour and experiences. However, she also emphasises the importance of personal responsibility.</p>
+<p>"I think astrology can help people understand themselves better. It can encourage us to reflect on why we experience similar problems in relationships or why we react to certain situations in particular ways. However, I also believe our personal choices are extremely important."</p>
+<p>İpek Üstün, 23, approaches astrology from a slightly different perspective. She enjoys exploring birth charts and astrological interpretations, but also sees astrology as part of a wider social trend.</p>
+<p>"I think it is simply because astrology is fun, and people enjoy analysing themselves and others. However, I also think astrology is sometimes used on social media mainly as a way to attract attention."</p>
+<p>These different opinions show that astrology does not have the same meaning for everyone. It can be a personal belief, a source of entertainment, a social activity or a subject of curiosity.</p>
+<h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-7 border-b border-hairline pb-2">ASTROLOGY IN THE DIGITAL AGE</h3>
+<p>Social media has made astrology easier to access and share. Platforms such as Instagram, TikTok and YouTube are filled with zodiac videos, birth chart explanations and discussions about planetary movements.</p><figure class="my-9 mx-auto max-w-2xl">
+  <div class="bg-[#10121b] border border-hairline overflow-hidden">
+    <img src="images/astrology-moon-cropped.webp" alt="The Moon in the night sky" class="block w-full max-h-[380px] object-contain mx-auto cursor-zoom-in" loading="lazy" onclick="openLightbox(this.src)">
+  </div>
+  <figcaption class="mt-2 text-center text-xs text-muted italic">The Moon — an enduring symbol in astrology and popular culture.</figcaption>
+</figure>
+<p>This content allows people to explore astrology without needing specialist knowledge. Short videos, visual explanations and personal interpretations make the subject easier to understand and share. Users can compare their signs, discuss relationships and find others with similar interests.</p>
+<p>For some users, astrology has also become part of their online identity. Zodiac signs and birth charts are often used to describe personalities, relationship preferences and everyday experiences.</p>
+<p>The New Yorker explores this cultural change in its video about astrology's journey from ancient Mesopotamia to Instagram. The video looks at how astrology developed from ancient traditions into a modern digital phenomenon, including the role of social media and mobile applications.</p>
+<h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-7 border-b border-hairline pb-2">ASTROLOGY ON YOUR FOR YOU PAGE</h3>
+<p>From zodiac predictions to birth chart explanations, astrology has become a familiar topic on TikTok. A simple search can lead users to different types of content, including personal interpretations, astrological forecasts and educational videos. This variety shows how astrology has become part of everyday digital culture, especially through short-form content.</p>
+<figure class="my-8 mx-auto max-w-[380px]">
+  <div class="aspect-[9/16] w-full overflow-hidden bg-black border border-hairline shadow-sm">
+    <video class="w-full h-full object-contain" controls playsinline preload="metadata" poster="images/birth-chart.jpeg" aria-label="ÉLAN astrology TikTok screen recording">
+      <source src="video/astrology-tiktok.mp4" type="video/mp4">
+      Your browser does not support the video element.
+    </video>
+  </div>
+  <figcaption class="mt-2 text-center text-xs text-muted italic">ÉLAN’s TikTok screen recording. Add the video file as <code>video/astrology-tiktok.mp4</code>.</figcaption>
+</figure>
+<p>The popularity of astrological content also raises questions about how information is shared online. Not every interpretation is based on scientific evidence, and personal beliefs can sometimes be presented as established facts.</p>
+<h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-7 border-b border-hairline pb-2">MARS RETROGRADE 2027: A NEW CONVERSATION ABOUT MOTIVATION</h3>
+<p>One of the astrological events attracting attention in 2027 is Mars Retrograde. In astrology, Mars is traditionally associated with action, ambition, energy and motivation. Virgo is often linked with routines, organisation and work, while Leo is associated with confidence, creativity and self-expression.</p>
+<p>According to astrological calendars, Mars will begin its retrograde period on January 10, 2027, in Virgo. It will move back into Leo on February 21 and turn direct on April 1, 2027.</p>
+<p>Within astrological interpretations, this period is often discussed in relation to motivation, personal goals, ambition and the way people approach their responsibilities. Some astrologers describe it as a time for reviewing plans and reconsidering how energy is used.</p>
+<p>However, there is an important difference between astronomical events and astrological interpretations. Retrograde motion is an apparent change in a planet's direction across the sky. Mars does not physically move backwards in its orbit. This apparent movement occurs because of the relative positions and orbital motion of Earth and Mars.</p>
+<p>There is currently no established scientific evidence that Mars Retrograde causes changes in people's motivation or productivity. Nevertheless, the interest in this event offers an opportunity to understand why people connect planetary movements with their everyday experiences.</p>
+<h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-7 border-b border-hairline pb-2">WATCH: HOW ASTROLOGY EVOLVED, FROM MESOPOTAMIA TO INSTAGRAM</h3>
+<p>The New Yorker explores astrology's journey from ancient civilizations to modern digital culture, looking at how social media and mobile applications have helped bring the practice to a new generation.</p>
+<p class="text-[11px] uppercase tracking-[0.18em] text-muted"><strong><a href="https://www.newyorker.com/video/watch/the-backstory-why-we-gravitate-toward-astrology-in-uncertain-times" target="_blank" rel="noopener noreferrer" class="underline hover:text-burgundy">Watch the video on The New Yorker</a></strong></p>
+<h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-7 border-b border-hairline pb-2">LOOKING FOR MEANING IN THE STARS</h3>
+<p>Astrology continues to attract attention because it offers different things to different people. For some, it is a way to understand themselves. For others, it is a source of comfort, entertainment or connection with friends.</p>
+<p>Its popularity also raises questions about how people make decisions and where they look for guidance. While scientific research has not established that zodiac signs or planetary movements determine personality or life events, astrology remains an important part of modern popular culture.</p>
+<p>Perhaps the most interesting question is not whether the stars control our lives, but why so many people continue to look towards them when trying to understand their own.</p>
+</div>
 
-                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">Why Has Astrology Become So Popular?</h3>
-                <p>Social media has played a major role in bringing astrology into everyday conversations. Short videos, relatable memes and birth chart interpretations make astrological concepts easier to understand and share.</p>
-                <p>For many young people, astrology is also a way to explore their personalities, relationships and emotions. Rather than using it only to predict the future, some see it as a tool for self-reflection. However, not everyone approaches astrology in the same way. While some people closely follow planetary movements, others remain sceptical or simply enjoy the subject as entertainment.</p>
+<section id="elan-reader-poll" class="no-print mt-14 border border-hairline bg-surface/60 p-6 sm:p-9">
+  <div class="text-center mb-8">
+    <span class="text-[10px] uppercase tracking-[0.28em] text-burgundy font-semibold">ÉLAN READER POLL</span>
+    <h3 class="font-serif text-3xl sm:text-4xl text-ink mt-3 mb-3">YOUR TURN: WHAT DO YOU THINK ABOUT ASTROLOGY?</h3>
+    <p class="text-sm text-muted leading-relaxed max-w-2xl mx-auto">We explored why astrology has become part of everyday life. Now we want to hear from you!</p>
+  </div>
+  <form id="elanAstrologyPoll" class="max-w-2xl mx-auto space-y-8">
+    <fieldset>
+      <legend class="font-serif text-xl text-ink mb-4">1. How often do you follow astrology?</legend>
+      <div class="grid gap-3">
+        <label class="poll-choice"><input type="radio" name="frequency" value="Regularly" required><span><strong>Regularly</strong> – I follow horoscopes and astrological events.</span></label>
+        <label class="poll-choice"><input type="radio" name="frequency" value="Sometimes"><span><strong>Sometimes</strong> – Mostly out of curiosity or for fun.</span></label>
+        <label class="poll-choice"><input type="radio" name="frequency" value="Rarely"><span><strong>Rarely</strong> – I only check it occasionally.</span></label>
+        <label class="poll-choice"><input type="radio" name="frequency" value="Never"><span><strong>Never</strong> – Astrology is not part of my life.</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend class="font-serif text-xl text-ink mb-4">2. Has astrology ever influenced an important decision in your life?</legend>
+      <div class="grid gap-3">
+        <label class="poll-choice"><input type="radio" name="influence" value="Yes" required><span><strong>Yes</strong> – I have postponed or changed a decision because of astrology.</span></label>
+        <label class="poll-choice"><input type="radio" name="influence" value="Maybe"><span><strong>Maybe</strong> – It has made me think twice about a decision.</span></label>
+        <label class="poll-choice"><input type="radio" name="influence" value="No"><span><strong>No</strong> – I make decisions independently of astrology.</span></label>
+        <label class="poll-choice"><input type="radio" name="influence" value="Not sure"><span><strong>I'm not sure.</strong></span></label>
+      </div>
+    </fieldset>
+    <div class="text-center">
+      <button type="submit" class="inline-flex items-center justify-center bg-ink text-paper hover:bg-burgundy px-7 py-3 text-[10px] uppercase tracking-[0.22em] font-semibold transition-colors">Submit My Answers →</button>
+      <p id="elanPollThanks" class="hidden mt-5 text-sm font-serif italic text-burgundy" role="status">THANK YOU FOR SHARING YOUR THOUGHTS WITH ÉLAN!</p>
+      <p class="mt-3 text-[10px] text-muted">Your answers are processed in this browser only; this demo poll does not send or store responses on a server.</p>
+    </div>
+  </form>
+</section>
 
-                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">Three Perspectives, One Obsession</h3>
-                <p>To understand why astrology attracts so much attention among young people, ÉLAN spoke to three 23-year-olds with different perspectives on the subject. Their answers reveal that astrology is not necessarily about believing in the same things. For some, it offers a way to understand themselves. For others, it is simply an entertaining social trend.</p>
 
-                <h4 class="font-serif text-xl sm:text-2xl font-medium text-burgundy pt-2">The Skeptic: Is Astrology Really Scientific?</h4>
-                <p>Berkay Bilgin, 23, does not believe astrology has a scientific foundation. He argues that personality is shaped more by family, upbringing, life experiences and personal choices than by planetary positions.</p>
-                <blockquote class="my-6 border-l-[3px] border-burgundy pl-6 sm:pl-8 py-4 bg-surface/50">
-                    <p class="font-serif text-2xl sm:text-3xl italic text-ink leading-snug mb-2">“Sometimes horoscope descriptions may seem surprisingly accurate, but I believe this is mainly because they are usually quite general.”</p>
-                    <footer class="text-xs uppercase tracking-[0.18em] text-muted not-italic">— Berkay Bilgin, 23</footer>
-                </blockquote>
-                <p>Bilgin also questions the tendency to blame everyday problems on Mercury retrograde. He believes that looking for an external explanation can sometimes feel easier than taking responsibility for what happens. Despite his scepticism, he admits that he occasionally reads horoscopes for entertainment.</p>
+<section class="elan-article-letter no-print my-14 border-y border-ink/20 py-9 sm:py-11" aria-label="The ÉLAN Letter newsletter sign-up">
+  <div class="grid grid-cols-1 md:grid-cols-5 gap-7 md:gap-10 items-center">
+    <div class="md:col-span-3">
+      <span class="text-[10px] uppercase tracking-[0.25em] text-burgundy font-semibold">A NOTE FROM THE ÉLAN DESK</span>
+      <h3 class="font-display text-3xl sm:text-4xl text-ink mt-3">A LITTLE ÉLAN<br><em class="font-serif text-burgundy">IN YOUR INBOX.</em></h3>
+      <p class="font-serif text-lg sm:text-xl text-ink/80 mt-4">Stay curious. Stay in the conversation.</p>
+      <p class="text-sm text-muted mt-2 leading-relaxed">Get our latest stories, original interviews and carefully chosen culture recommendations — delivered in one thoughtful letter.</p>
+    </div>
+    <form class="elan-article-letter-form md:col-span-2 border-t md:border-t-0 md:border-l border-hairline pt-6 md:pt-0 md:pl-8" onsubmit="saveArticleLetterInterest(event, this)">
+      <label class="block text-[10px] uppercase tracking-[0.18em] text-muted mb-2">Your email address</label>
+      <input type="email" name="email" required autocomplete="email" placeholder="you@example.com" class="w-full bg-paper border border-hairline px-3 py-3 text-sm text-ink placeholder:text-muted/70 outline-none focus:border-burgundy" aria-label="Your email address">
+      <button type="submit" class="w-full mt-3 bg-ink text-paper hover:bg-burgundy px-4 py-3 text-[10px] uppercase tracking-[0.2em] font-semibold transition-colors">Join the ÉLAN Letter ↗</button>
+      <p class="elan-letter-feedback text-[10px] text-muted mt-3 leading-relaxed" aria-live="polite">Sign up to hear from ÉLAN. Your email is saved only in this browser preview; connect a newsletter service to collect subscriptions centrally.</p>
+    </form>
+  </div>
+</section>
 
-                <h4 class="font-serif text-xl sm:text-2xl font-medium text-burgundy pt-2">The Enthusiast: Understanding Ourselves Through the Stars</h4>
-                <p>For Derya Deniz Karakaya, 23, astrology is more than simply reading zodiac descriptions. Her interest began with zodiac signs before developing into an interest in birth charts and their different elements.</p>
-                <blockquote class="my-6 border-l-[3px] border-burgundy pl-6 sm:pl-8 py-4 bg-surface/50">
-                    <p class="font-serif text-2xl sm:text-3xl italic text-ink leading-snug mb-2">“I believe we need to look at the entire birth chart. Your rising sign, Moon sign, planets and houses are all important.”</p>
-                    <footer class="text-xs uppercase tracking-[0.18em] text-muted not-italic">— Derya Deniz Karakaya, 23</footer>
-                </blockquote>
-                <p>Karakaya also sees Mercury retrograde as an opportunity for reflection rather than something negative. She associates the period with reconsidering decisions, revisiting unfinished matters and understanding oneself better.</p>
-
-                <h4 class="font-serif text-xl sm:text-2xl font-medium text-burgundy pt-2">The Casual Follower: Astrology Beyond Social Media</h4>
-                <p>İpek Üstün, 23, approaches astrology from a slightly different perspective. Although she does not regularly follow horoscopes on social media, she enjoys exploring birth charts and learning about the connections between astrology and nature.</p>
-                <blockquote class="my-6 border-l-[3px] border-burgundy pl-6 sm:pl-8 py-4 bg-surface/50">
-                    <p class="font-serif text-2xl sm:text-3xl italic text-ink leading-snug mb-2">“People love analysing themselves and others. However, astrology is often used just to grab people’s attention.”</p>
-                    <footer class="text-xs uppercase tracking-[0.18em] text-muted not-italic">— İpek Üstün, 23</footer>
-                </blockquote>
-                <p>Üstün also believes that other personal and social factors play a significant role in how people approach relationships, rather than zodiac signs alone.</p>
-
-                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">Voices of a Generation</h3>
-                <p class="italic text-muted">Three young people. Three different perspectives. One shared cultural phenomenon.</p>
-
-                <!-- INTERVIEW 01 -->
-                <div class="my-8 border border-hairline bg-surface/40 p-6 sm:p-8 space-y-5">
-                    <div class="border-b border-hairline pb-4">
-                        <span class="text-[10px] uppercase tracking-[0.24em] text-burgundy font-semibold block mb-1">Interview 01 • Astrology Skeptic</span>
-                        <h4 class="font-serif text-2xl sm:text-3xl text-ink">Berkay Bilgin, 23</h4>
-                    </div>
-                    <div class="space-y-4 text-[15px] leading-relaxed">
-                        <div><p class="font-medium text-ink mb-1">1. Why don’t you believe in astrology?</p><p>Honestly, I don’t think astrology has a scientific foundation. I find it difficult to believe that people’s personalities are shaped by their birth dates or the positions of planets. I think family, upbringing, life experiences and personal choices have a much greater influence on who we become.</p></div>
-                        <div><p class="font-medium text-ink mb-1">2. Do you think zodiac signs can really describe someone’s personality?</p><p>I don’t think so. Sometimes horoscope descriptions may seem surprisingly accurate, but I believe this is mainly because they are usually quite general. Everyone can be emotional, indecisive or confident at different times. Therefore, it is not surprising that people sometimes see themselves in these descriptions.</p></div>
-                        <div><p class="font-medium text-ink mb-1">3. Why do you think people look for explanations in astrology?</p><p>I think people sometimes want to find explanations for things they cannot understand in their lives. Especially when dealing with relationships, career decisions or difficult periods, believing in something can be comforting. Astrology offers people an accessible way to understand themselves and the people around them.</p></div>
-                        <div><p class="font-medium text-ink mb-1">4. Have you ever checked your horoscope even though you don’t believe in it?</p><p>Yes, of course. Especially when I come across horoscope content on social media or when I’m with friends, I sometimes get curious and read it. I occasionally find it entertaining, but I don’t make decisions based on the assumption that what I read will actually happen. For me, it is more about entertainment and having something to talk about with friends.</p></div>
-                        <div><p class="font-medium text-ink mb-1">5. Do you think Mercury retrograde is sometimes used as an excuse for everyday problems?</p><p>Absolutely. Sometimes people associate almost every negative experience with Mercury retrograde. They might argue with someone, lose their phone or experience a problem at work, and immediately blame it on Mercury retrograde. I think sometimes it is easier to look for an external explanation than to take responsibility for what happens.</p></div>
-                        <div><p class="font-medium text-ink mb-1">6. Why do you think astrology attracts so many young people?</p><p>I think social media plays a huge role in this. Astrology-related content constantly appears on platforms like TikTok and Instagram. Astrology also gives people an identity they can relate to and a common topic to discuss. It has become an entertaining and easily shareable form of content, especially among young people. However, I don’t think its popularity necessarily makes it true.</p></div>
-                    </div>
-                </div>
-
-                <!-- INTERVIEW 02 -->
-                <div class="my-8 border border-hairline bg-surface/40 p-6 sm:p-8 space-y-5">
-                    <div class="border-b border-hairline pb-4">
-                        <span class="text-[10px] uppercase tracking-[0.24em] text-burgundy font-semibold block mb-1">Interview 02 • Astrology Enthusiast</span>
-                        <h4 class="font-serif text-2xl sm:text-3xl text-ink">Derya Deniz Karakaya, 23</h4>
-                    </div>
-                    <div class="space-y-4 text-[15px] leading-relaxed">
-                        <div><p class="font-medium text-ink mb-1">1. How did you first become interested in astrology?</p><p>I became interested in astrology gradually. At first, I was curious about zodiac signs, but later I discovered birth charts. I became interested in understanding people’s personalities, relationships and ways of thinking. Over time, astrology became more than just a hobby for me.</p></div>
-                        <div><p class="font-medium text-ink mb-1">2. Do you follow your daily or monthly horoscopes?</p><p>I don’t follow daily horoscopes very often because I don’t think astrology is only about your zodiac sign. I believe we need to look at the entire birth chart. Your rising sign, Moon sign, planets and houses are all important.</p></div>
-                        <div><p class="font-medium text-ink mb-1">3. What does Mercury retrograde mean to you?</p><p>For me, Mercury retrograde is associated with communication, thinking, technology and things from the past. I don’t see it as a negative period. Instead, I think it is a time to reflect, finish unfinished business and understand ourselves better.</p></div>
-                        <div><p class="font-medium text-ink mb-1">4. Have you ever experienced something that made you think Mercury retrograde was affecting your life?</p><p>Yes, I have had some experiences, especially involving communication. Sometimes misunderstandings happen, people from the past return, or old problems come up again. Of course, I don’t associate everything with Mercury retrograde, but I enjoy observing these periods.</p></div>
-                        <div><p class="font-medium text-ink mb-1">5. Do you believe planetary movements can influence relationships and communication?</p><p>Yes, I believe planetary movements can influence relationships and communication. For example, Venus is associated with love, Mars with our actions, and Mercury with communication. However, I think it is important to consider the entire birth chart rather than focusing on just one planet.</p></div>
-                        <div><p class="font-medium text-ink mb-1">6. Do you check someone’s birth chart before getting to know them?</p><p>Honestly, I sometimes become curious about someone’s birth chart after meeting them. I find it interesting to explore their personality from an astrological perspective. Sometimes, it helps me understand their behaviour better. However, I would never judge someone based only on their birth chart.</p></div>
-                        <div><p class="font-medium text-ink mb-1">7. Do you think astrology helps people understand themselves better?</p><p>Definitely. I think astrology can help people understand themselves better. It can encourage us to reflect on why we experience similar problems in relationships or why we react to certain situations in particular ways. However, I also believe our personal choices are extremely important.</p></div>
-                        <div><p class="font-medium text-ink mb-1">8. Why do you think astrology has become so popular among young people?</p><p>I think young people want to understand themselves and others better. Social media has also made astrology more popular and accessible. People constantly discuss zodiac signs, relationships and personality traits online. I believe astrology offers young people a different perspective on themselves and the world around them.</p></div>
-                    </div>
-                </div>
-
-                <!-- INTERVIEW 03 -->
-                <div class="my-8 border border-hairline bg-surface/40 p-6 sm:p-8 space-y-5">
-                    <div class="border-b border-hairline pb-4">
-                        <span class="text-[10px] uppercase tracking-[0.24em] text-burgundy font-semibold block mb-1">Interview 03 • Astrology as a Social Trend</span>
-                        <h4 class="font-serif text-2xl sm:text-3xl text-ink">İpek Üstün, 23</h4>
-                    </div>
-                    <div class="space-y-4 text-[15px] leading-relaxed">
-                        <div><p class="font-medium text-ink mb-1">1. Do you believe in astrology, or do you simply find it entertaining?</p><p>Considering its origins, I believe astrology has strong connections to the rhythms of nature and how they are reflected in our lives. For example, Cancer season begins around the summer solstice in the Northern Hemisphere, a period associated with growth, fertility, warmth and nourishment. Cancer is ruled by the Moon, which is traditionally associated with motherhood, cycles and emotions. I particularly appreciate the way astrology provides a framework for understanding certain situations and personality traits.</p></div>
-                        <div><p class="font-medium text-ink mb-1">2. Do you ever check your horoscope on social media?</p><p>No, I don’t usually check my horoscope on social media. However, I do enjoy looking at my birth chart whenever I come across interesting new information about astrology.</p></div>
-                        <div><p class="font-medium text-ink mb-1">3. Have you ever blamed Mercury retrograde for something going wrong?</p><p>Not really, but I do pay attention to certain actions during specific astrological periods. Mercury retrograde occurs three or four times a year, and it is traditionally considered a time to avoid important, life-changing decisions. Similarly, during Venus retrograde, people are often advised to avoid beauty procedures.</p></div>
-                        <div><p class="font-medium text-ink mb-1">4. Do you think zodiac signs influence how people see relationships?</p><p>I don’t think zodiac signs directly influence how people view relationships, as many other factors shape our perspectives on love and relationships.</p></div>
-                        <div><p class="font-medium text-ink mb-1">5. Have you ever judged someone based on their zodiac sign?</p><p>I wouldn’t necessarily call it judging, but when I look at someone’s birth chart, I feel that I can gain several insights into their personality and life. In my experience, many of these interpretations turn out to be accurate.</p></div>
-                        <div><p class="font-medium text-ink mb-1">6. Why do you think astrology is so popular on TikTok and Instagram?</p><p>I think it is simply because astrology is fun, and people enjoy analysing themselves and others. However, I also think astrology is sometimes used on social media mainly as a way to attract attention.</p></div>
-                    </div>
-                </div>
-
-                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink pt-4 border-b border-hairline pb-2">Beyond the Stars</h3>
-                <p>Whether people see astrology as a belief system, a personal interest or simply entertainment, its presence in modern culture is difficult to ignore.</p>
-                <p>For some, the stars offer a language for understanding emotions and relationships. For others, they are simply an interesting subject to discuss with friends.</p>
-                <p>Perhaps the real question is not whether Mercury retrograde changes our lives, but why we are so interested in finding meaning in the things that happen to us.</p>
-                <p class="font-serif italic text-xl sm:text-2xl text-ink pt-2">After all, sometimes looking at the stars is another way of looking at ourselves.</p>
-                <p class="text-xs uppercase tracking-[0.22em] text-burgundy font-semibold pt-2">ÉLAN — Stories Beyond the Surface.</p>
-            </div>
-
-            <!-- Interactive Reader Polls (Astrology Edition) -->
-            <div class="no-print my-12 grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="border border-hairline bg-surface/50 p-6" data-poll-id="astrology-belief">
-                    <p class="text-[10px] uppercase tracking-[0.24em] text-burgundy font-semibold mb-2">Reader Poll 01 / 02</p>
-                    <h4 class="font-serif text-2xl text-ink leading-snug mb-4">How do you view astrology?</h4>
-                    <div class="space-y-2.5 poll-options">
-                        <button onclick="votePoll('astrology-belief', 0)" class="poll-btn w-full text-left border border-hairline bg-paper hover:border-burgundy px-4 py-3 text-sm text-ink transition-colors cursor-pointer relative overflow-hidden">
-                            <span class="poll-bar absolute inset-y-0 left-0 bg-burgundy/10 transition-all duration-500" style="width: 0%;"></span>
-                            <span class="relative flex items-center justify-between gap-2"><span>I believe in birth charts &amp; transits</span><span class="poll-pct text-xs font-mono text-burgundy"></span></span>
-                        </button>
-                        <button onclick="votePoll('astrology-belief', 1)" class="poll-btn w-full text-left border border-hairline bg-paper hover:border-burgundy px-4 py-3 text-sm text-ink transition-colors cursor-pointer relative overflow-hidden">
-                            <span class="poll-bar absolute inset-y-0 left-0 bg-burgundy/10 transition-all duration-500" style="width: 0%;"></span>
-                            <span class="relative flex items-center justify-between gap-2"><span>Fun for self-reflection &amp; social media</span><span class="poll-pct text-xs font-mono text-burgundy"></span></span>
-                        </button>
-                        <button onclick="votePoll('astrology-belief', 2)" class="poll-btn w-full text-left border border-hairline bg-paper hover:border-burgundy px-4 py-3 text-sm text-ink transition-colors cursor-pointer relative overflow-hidden">
-                            <span class="poll-bar absolute inset-y-0 left-0 bg-burgundy/10 transition-all duration-500" style="width: 0%;"></span>
-                            <span class="relative flex items-center justify-between gap-2"><span>Skeptical — not scientific</span><span class="poll-pct text-xs font-mono text-burgundy"></span></span>
-                        </button>
-                    </div>
-                    <p class="poll-meta mt-3 text-[10px] uppercase tracking-[0.18em] text-muted">Click an option to vote</p>
-                </div>
-
-                <div class="border border-hairline bg-surface/50 p-6" data-poll-id="astrology-mercury">
-                    <p class="text-[10px] uppercase tracking-[0.24em] text-burgundy font-semibold mb-2">Reader Poll 02 / 02</p>
-                    <h4 class="font-serif text-2xl text-ink leading-snug mb-4">Have you ever blamed Mercury retrograde for something?</h4>
-                    <div class="space-y-2.5 poll-options">
-                        <button onclick="votePoll('astrology-mercury', 0)" class="poll-btn w-full text-left border border-hairline bg-paper hover:border-burgundy px-4 py-3 text-sm text-ink transition-colors cursor-pointer relative overflow-hidden">
-                            <span class="poll-bar absolute inset-y-0 left-0 bg-burgundy/10 transition-all duration-500" style="width: 0%;"></span>
-                            <span class="relative flex items-center justify-between gap-2"><span>Yes, more than once</span><span class="poll-pct text-xs font-mono text-burgundy"></span></span>
-                        </button>
-                        <button onclick="votePoll('astrology-mercury', 1)" class="poll-btn w-full text-left border border-hairline bg-paper hover:border-burgundy px-4 py-3 text-sm text-ink transition-colors cursor-pointer relative overflow-hidden">
-                            <span class="poll-bar absolute inset-y-0 left-0 bg-burgundy/10 transition-all duration-500" style="width: 0%;"></span>
-                            <span class="relative flex items-center justify-between gap-2"><span>Only jokingly with friends</span><span class="poll-pct text-xs font-mono text-burgundy"></span></span>
-                        </button>
-                        <button onclick="votePoll('astrology-mercury', 2)" class="poll-btn w-full text-left border border-hairline bg-paper hover:border-burgundy px-4 py-3 text-sm text-ink transition-colors cursor-pointer relative overflow-hidden">
-                            <span class="poll-bar absolute inset-y-0 left-0 bg-burgundy/10 transition-all duration-500" style="width: 0%;"></span>
-                            <span class="relative flex items-center justify-between gap-2"><span>Never</span><span class="poll-pct text-xs font-mono text-burgundy"></span></span>
-                        </button>
-                    </div>
-                    <p class="poll-meta mt-3 text-[10px] uppercase tracking-[0.18em] text-muted">Click an option to vote</p>
-                </div>
-            </div>
-
-            <div class="no-print mt-12 pt-6 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
-                <div class="flex flex-wrap items-center gap-3">
-                    <button onclick="toggleSaveArticle(this, 'astrology')" data-save-id="astrology" class="save-article-btn inline-flex items-center gap-2 border border-hairline bg-paper px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-ink hover:border-burgundy cursor-pointer"><span class="save-icon">＋</span><span class="save-label">Save for Later</span></button>
-                    <button onclick="copyArticleLink('astrology')" class="inline-flex items-center gap-2 border border-hairline bg-paper px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-ink hover:border-ink cursor-pointer"><span>Copy Link</span></button>
-                    <button onclick="window.print()" class="inline-flex items-center gap-2 border border-ink bg-ink px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-paper hover:bg-burgundy cursor-pointer"><span>Print / Word Format</span></button>
-                </div>
-                <span class="text-[11px] uppercase tracking-[0.18em] text-muted">ÉLAN® • Report 04/05</span>
-            </div>
-
-            <button onclick="navigate('cinema')" class="no-print group mt-10 w-full text-left border border-hairline bg-surface/40 hover:border-burgundy/60 p-6 sm:p-8 flex items-center justify-between gap-6 transition-colors cursor-pointer">
-                <div><span class="text-[10px] uppercase tracking-[0.24em] text-burgundy font-semibold block mb-1.5">Next Story • 05 — CINEMA</span><h3 class="font-serif text-2xl sm:text-3xl text-ink group-hover:text-burgundy transition-colors">Why Is Hollywood Bringing Back Familiar Stories?</h3></div>
-                <span class="font-serif text-3xl text-burgundy group-hover:translate-x-1 transition-transform shrink-0">→</span>
-            </button>
         </article>
 
         <!-- ================= VIEW 05: CINEMA ================= -->
@@ -1454,6 +1490,11 @@
                 <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] uppercase tracking-[0.18em] text-muted border-y border-hairline py-3.5">
                     <span>By <strong class="text-ink font-medium">Okan Ürkmez</strong></span><span class="text-burgundy">•</span><span>Istanbul, TR</span><span class="text-burgundy">•</span><span>November 2026</span><span class="text-burgundy">•</span><span>7 MIN READ</span>
                 </div>
+<div class="no-print mt-4 flex justify-center">
+  <button onclick="toggleSaveArticle(this, 'cinema')" data-save-id="cinema" class="save-article-btn inline-flex items-center gap-2 border border-hairline bg-paper px-5 py-2.5 text-[10px] uppercase tracking-[0.2em] text-ink hover:border-burgundy hover:text-burgundy transition-colors cursor-pointer" aria-label="Save this article for later">
+    <span class="save-icon text-burgundy">＋</span><span class="save-label">Save Article</span>
+  </button>
+</div>
                 <div class="no-print mt-4 flex flex-wrap items-center justify-center gap-2.5">
                     <button onclick="toggleStoryAudio(this, 'cinema')" class="inline-flex items-center gap-2.5 border border-hairline bg-surface/60 hover:border-burgundy px-4 py-2 text-[10px] uppercase tracking-[0.2em] text-ink cursor-pointer"><span class="audio-icon text-burgundy">▶</span><span class="audio-label">Listen to Briefing • ~0:30</span></button>
                     <div class="inline-flex items-center border border-hairline bg-paper">
@@ -1600,7 +1641,7 @@
             <div class="no-print mt-8 border border-hairline bg-surface/40 p-5 sm:p-6">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                     <p class="text-[10px] uppercase tracking-[0.24em] text-burgundy font-semibold">Mood / Soundtrack — Cinema Edition</p>
-                    <span class="text-[10px] uppercase tracking-[0.16em] text-muted">audio/Hedwig.mp3 • Dune.mp3 • Madonna.mp3</span>
+                    <span class="text-[10px] uppercase tracking-[0.16em] text-muted">audio/Hedwig.mp3 • audio/Dune.mp3 • audio/Madonna.mp3</span>
                 </div>
                 <div class="space-y-4">
                     <div class="border border-hairline bg-paper p-3.5"><p class="text-xs font-medium text-ink mb-2">Hedwig’s Theme — John Williams</p><audio id="audio-hedwig" controls preload="metadata" class="w-full h-9"><source src="audio/Hedwig.mp3" type="audio/mpeg"></audio></div>
@@ -1619,6 +1660,24 @@
                 </ol>
                 <p class="mt-4 text-xs text-muted italic">Interview material: Gözde Saka, Dilan Şenoğlu, Ayça Sudagezen, Zehra Akbaba, Azra Ketenci and Ayşegül Yılmaz. Interviews conducted by Okan Ürkmez.</p>
             </div>
+        
+<section class="elan-article-letter no-print my-14 border-y border-ink/20 py-9 sm:py-11" aria-label="The ÉLAN Letter newsletter sign-up">
+  <div class="grid grid-cols-1 md:grid-cols-5 gap-7 md:gap-10 items-center">
+    <div class="md:col-span-3">
+      <span class="text-[10px] uppercase tracking-[0.25em] text-burgundy font-semibold">A NOTE FROM THE ÉLAN DESK</span>
+      <h3 class="font-display text-3xl sm:text-4xl text-ink mt-3">A LITTLE ÉLAN<br><em class="font-serif text-burgundy">IN YOUR INBOX.</em></h3>
+      <p class="font-serif text-lg sm:text-xl text-ink/80 mt-4">Stay curious. Stay in the conversation.</p>
+      <p class="text-sm text-muted mt-2 leading-relaxed">Get our latest stories, original interviews and carefully chosen culture recommendations — delivered in one thoughtful letter.</p>
+    </div>
+    <form class="elan-article-letter-form md:col-span-2 border-t md:border-t-0 md:border-l border-hairline pt-6 md:pt-0 md:pl-8" onsubmit="saveArticleLetterInterest(event, this)">
+      <label class="block text-[10px] uppercase tracking-[0.18em] text-muted mb-2">Your email address</label>
+      <input type="email" name="email" required autocomplete="email" placeholder="you@example.com" class="w-full bg-paper border border-hairline px-3 py-3 text-sm text-ink placeholder:text-muted/70 outline-none focus:border-burgundy" aria-label="Your email address">
+      <button type="submit" class="w-full mt-3 bg-ink text-paper hover:bg-burgundy px-4 py-3 text-[10px] uppercase tracking-[0.2em] font-semibold transition-colors">Join the ÉLAN Letter ↗</button>
+      <p class="elan-letter-feedback text-[10px] text-muted mt-3 leading-relaxed" aria-live="polite">Sign up to hear from ÉLAN. Your email is saved only in this browser preview; connect a newsletter service to collect subscriptions centrally.</p>
+    </form>
+  </div>
+</section>
+
         </article>
 
         <!-- ================= VIEW 06: VISUAL ARCHIVE ================= -->
@@ -1720,7 +1779,7 @@
         const articleMetaMap = {
             fashion: { section: '02 — FASHION', title: 'Behind the Runway: The Reality of Young Models' },
             digital: { section: '03 — ENTERTAINMENT', title: 'Behind the Decks: A DJ’s First Year (Hakan Ürkmez)' },
-            astrology: { section: '04 — ASTROLOGY', title: 'Mercury Retrograde: Why Is Everyone Talking About It?' },
+            astrology: { section: '04 — ASTROLOGY', title: 'Why Has Astrology Become Part of Our Everyday Lives?' },
             cinema: { section: '05 — CINEMA', title: 'Why Is Hollywood Bringing Back Familiar Stories?' }
         };
 
@@ -1840,7 +1899,7 @@
             document.querySelectorAll('.save-article-btn').forEach(btn => {
                 const isSaved = savedArticles.has(btn.getAttribute('data-save-id'));
                 btn.querySelector('.save-icon').textContent = isSaved ? '✓' : '＋';
-                btn.querySelector('.save-label').textContent = isSaved ? 'Saved' : 'Save for Later';
+                btn.querySelector('.save-label').textContent = isSaved ? 'Saved' : 'Save Article';
             });
         }
         function toggleSaveArticle(btn, id) { savedArticles.has(id) ? savedArticles.delete(id) : savedArticles.add(id); localStorage.setItem('elan_saved_articles', JSON.stringify([...savedArticles])); syncSavedArticleUI(); showToast(savedArticles.has(id) ? 'Saved for later reading' : 'Removed from Saved Articles'); }
@@ -1934,6 +1993,26 @@
             const meta = box.querySelector('.poll-meta');
             if (meta) meta.textContent = state.voted !== null ? `Thank you for voting • ${total} total responses` : 'Click an option to vote';
         }
+        function saveArticleLetterInterest(event, form) {
+            event.preventDefault();
+            const input = form.querySelector('input[name="email"]');
+            const feedback = form.querySelector('.elan-letter-feedback');
+            if (!input || !input.checkValidity()) { input?.reportValidity(); return; }
+            const email = input.value.trim().toLowerCase();
+            if (!email) return;
+            try {
+                const list = JSON.parse(localStorage.getItem('elan_letter_interest') || '[]');
+                if (!list.includes(email)) list.push(email);
+                localStorage.setItem('elan_letter_interest', JSON.stringify(list));
+                if (feedback) feedback.textContent = 'Thank you for joining the ÉLAN conversation. Your interest has been saved on this device; email delivery will begin once our newsletter service is connected.';
+                form.querySelector('button[type="submit"]').textContent = 'THANK YOU ✓';
+                form.querySelector('button[type="submit"]').disabled = true;
+                input.value = '';
+            } catch (error) {
+                if (feedback) feedback.textContent = 'Your browser could not save this locally. Please try again.';
+            }
+        }
+
         function saveLetterInterest() {
             const input = document.getElementById('elanLetterEmail');
             const message = document.getElementById('elanLetterMessage');
@@ -2007,5 +2086,24 @@ function showReadReview(which) {
   }
 }
 </script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const poll = document.getElementById('elanAstrologyPoll');
+  if (!poll) return;
+  poll.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (!poll.reportValidity()) return;
+    const thanks = document.getElementById('elanPollThanks');
+    if (thanks) {
+      thanks.classList.remove('hidden');
+      thanks.scrollIntoView({behavior:'smooth', block:'nearest'});
+    }
+    poll.querySelector('button[type="submit"]').disabled = true;
+    poll.querySelector('button[type="submit"]').textContent = 'ANSWERS SUBMITTED ✓';
+  });
+});
+</script>
+
 </body>
 </html>
